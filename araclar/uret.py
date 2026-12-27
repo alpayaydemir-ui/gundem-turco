@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Denetimden geçen bölümü videoya çevirir: denetim → ses → video → meta.json (yükleyicinin beklediği klasör).
 
-  python araclar/uret.py --bekleyen                       son 2 günün yüklenmemiş bölümleri (bulut işi böyle çağırır)
+  python araclar/uret.py --bekleyen                       bugünün yüklenmemiş bölümleri (bulut işi böyle çağırır)
   python araclar/uret.py gunluk/2026-12-27/rakam.json [--ses edge|emel|chatterbox] [--cikti videolar] [--sessiz-denetim]
 Biri hata verirse diğerleri yine üretilir; çıkış kodu 1 olur.
 """
@@ -38,9 +38,8 @@ def meta(b, tarih):
 
 
 def bekleyen(kok, bugun, kayit):
-    """Son 2 günün, yükleme kaydında olmayan bölümleri. Eski bölüm üretilmez: bayat haber yayınlanmaz."""
-    return [y for y in sorted((kok / "gunluk").glob("20*-*-*/*.json")) if y.stem in denetle.DIZI and f"{y.parent.name}-{y.stem}" not in kayit
-            and timedelta(0) <= bugun - date.fromisoformat(y.parent.name) <= timedelta(days=1)]
+    """Bugünün, yükleme kaydında olmayan bölümleri. Eski bölüm üretilmez: bayat haber yayınlanmaz, ortak YouTube kotası dolmaz."""
+    return [y for y in sorted((kok / "gunluk").glob("20*-*-*/*.json")) if y.stem in denetle.DIZI and f"{y.parent.name}-{y.stem}" not in kayit and y.parent.name == bugun.isoformat()]
 
 
 def govde_metni(sayfa):

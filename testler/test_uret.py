@@ -24,7 +24,7 @@ class Akis(unittest.TestCase):
                 (p := Path(t) / "gunluk" / f"{y}.json").parent.mkdir(parents=True, exist_ok=True)
                 p.write_text("{}")
             b = uret.bekleyen(Path(t), date(2026, 12, 27), {"2026-12-27-skor": {}})
-            self.assertEqual([f"{y.parent.name}/{y.stem}" for y in b], ["2026-12-26/dunya", "2026-12-27/rakam"])
+            self.assertEqual([f"{y.parent.name}/{y.stem}" for y in b], ["2026-12-27/rakam"])
 
     def test_veri_dalinda_ozet_ve_suclama_yok(self):
         o = {"baslik": "A", "kaynak": "K", "url": "u", "zaman": "z", "ilgi": 1, "ozet": "gizli"}
