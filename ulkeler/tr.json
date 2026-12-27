@@ -1,5 +1,5 @@
 {
- "ad": "Gündem Turco", "dil": "tr", "ses": "belgesel",
+ "ad": "Gündem Turco", "dil": "tr", "ses": "belgesel-mit",
  "sabit_konuk": ["Ümit Özdağ"],
  "akis": {
   "ekonomi": [["TRT Haber", "https://www.trthaber.com/ekonomi_articles.rss", false], ["NTV", "https://www.ntv.com.tr/ekonomi.rss", false],

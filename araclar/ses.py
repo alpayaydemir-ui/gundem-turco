@@ -1,7 +1,7 @@
 """Sahne sözlerini seslendirir ve doğru okunduğunu geri dinleyerek (faster-whisper) denetler. Ücretsiz; GitHub'ın sunucusunda çalışır.
 
-  belgesel      Belgesel sesi, XTTS v2 ile (KeyfiZar'ın düzeni). XTTS lisansı ticari kullanıma kapalıdır.
-  belgesel-mit  Belgesel sesi, Chatterbox Multilingual ile (MIT lisansı)
+  belgesel-mit  Varsayılan: belgesel sesi, Chatterbox Multilingual ile (MIT lisansı, ticari kullanıma açık)
+  belgesel      Belgesel sesi, yedek: XTTS v2 ile (KeyfiZar'ın düzeni). XTTS lisansı ticari kullanıma kapalıdır.
   edge          Microsoft Edge okuma sesi (yedek; saniyeler sürer)
 
 Belgesel sesinin kaydı depoya konmaz: bulutta SES_REF_* gizli anahtarlarından gelir (SES_REF = dosya yolu), bilgisayarda masaüstünden okunur.

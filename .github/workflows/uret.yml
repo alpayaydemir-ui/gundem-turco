@@ -13,8 +13,8 @@ on:
         default: ""
       ses:
         type: choice
-        options: [belgesel, belgesel-mit, edge]
-        default: belgesel
+        options: [belgesel-mit, belgesel, edge]
+        default: belgesel-mit
       yukle:
         description: "YouTube'a gizli yükle (kapalıysa video 1 günlük dosya olarak kalır)"
         type: boolean
