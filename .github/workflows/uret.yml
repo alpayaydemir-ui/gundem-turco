@@ -21,7 +21,7 @@ on:
         default: false
 
 concurrency:
-  group: youtube-yukle
+  group: ${{ (github.event_name == 'push' || inputs.yukle) && 'youtube-yukle' || github.run_id }}      # örnek üretimi yükleme sırasını beklemez
   cancel-in-progress: false
 
 permissions:

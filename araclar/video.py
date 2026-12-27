@@ -18,9 +18,9 @@ W, H, FPS = 1080, 1920, 30
 SOL, GEN, DAR = 64, 952, 824            # sol kenar, üst bölüm genişliği, düğmelerin yanındaki genişlik
 YAZI = Path(__file__).resolve().parent.parent / "varliklar" / "yazi"
 KOYU, KART, BEYAZ, SOLUK, TURKUAZ, MERCAN, KEHRIBAR, YESIL, KAGIT = "#0A141F", "#13222F", "#F6F3EC", "#8DA3AF", "#1FD1C3", "#FF6257", "#FFC145", "#9BE15D", "#F3EEE2"
-RENK = {"dunya": KEHRIBAR, "rakam": TURKUAZ, "skor": YESIL, "karar": "#B8A1FF"}
-DIZI_AD = {"dunya": "DÜNYA TÜRKİYE'Yİ NASIL YAZDI?", "rakam": "RAKAMLA TÜRKİYE", "skor": "SKOR MASASI", "karar": "BUGÜN NE KARAR ALINDI?"}
-UYARI = {"dunya": "Haberler kısaltılarak aktarılmıştır; görüşler kaynaklara aittir.", "rakam": "Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.", "skor": "Bilgilendirme amaçlıdır; veriler yayın günündeki durumdur.", "karar": "Bilgilendirme amaçlıdır; hukuki danışmanlık değildir."}
+RENK = {"dunya": KEHRIBAR, "rakam": TURKUAZ, "skor": YESIL, "karar": "#B8A1FF", "soz": "#8FC7FF"}
+DIZI_AD = {"dunya": "DÜNYA TÜRKİYE'Yİ NASIL YAZDI?", "rakam": "RAKAMLA TÜRKİYE", "skor": "SKOR MASASI", "karar": "BUGÜN NE KARAR ALINDI?", "soz": "KİM NE DEDİ?"}
+UYARI = {"dunya": "Haberler kısaltılarak aktarılmıştır; görüşler kaynaklara aittir.", "rakam": "Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.", "skor": "Bilgilendirme amaçlıdır; veriler yayın günündeki durumdur.", "karar": "Bilgilendirme amaçlıdır; hukuki danışmanlık değildir.", "soz": "Sözler sahiplerine aittir; kaynaklar açıklamada."}
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 
@@ -205,7 +205,24 @@ def belge(renk):
     return ciz
 
 
-RESIM = {"dunya": kure, "rakam": sutunlar, "skor": saha, "karar": belge}
+def balonlar(renk):
+    def ciz(d, t):
+        for i, (x, y, en, boy, sol) in enumerate(((SOL, 1500, 430, 150, True), (586, 1570, 430, 170, False), (150, 1720, 480, 170, True))):
+            p = ease((t - 0.2 - i * 0.5) / 0.5)
+            if p <= 0:
+                continue
+            y += (1 - p) * 120 + 6 * math.sin(t * 1.4 + i * 2)
+            c = "#24405A" if i == 1 else "#1B2F42"
+            d.rounded_rectangle((x, y, x + en, y + boy), 44, fill=c)
+            k = x + 80 if sol else x + en - 80
+            d.polygon(((k - 26, y + boy - 4), (k + 26, y + boy - 4), (k - 40 if sol else k + 40, y + boy + 44)), fill=c)
+            for n in range(3):                                                       # yazıyor noktaları
+                r = 11 + 4 * math.sin(t * 5 - n * 0.9 + i)
+                d.ellipse((x + en / 2 - 60 + n * 60 - r, y + boy / 2 - r, x + en / 2 - 60 + n * 60 + r, y + boy / 2 + r), fill="#6C93B5")
+    return ciz
+
+
+RESIM = {"dunya": kure, "rakam": sutunlar, "skor": saha, "karar": belge, "soz": balonlar}
 
 
 def haber(S, s, b, veri, renk):
@@ -234,6 +251,27 @@ def haber(S, s, b, veri, renk):
         S.koy(kutu(8, len(st) * ff.size * 1.25, renk, 3), SOL, y + 44, t0, "sil")
         for n, x in enumerate(st):
             S.yazi(x, SOL + 34, y + 38 + n * ff.size * 1.25, ff, BEYAZ, t0 + 0.12 * n)
+
+
+def alinti(S, s, b, veri, renk):
+    """Bütün partilerde aynı kart: renk, amblem ve fotoğraf yok."""
+    k = b["kaynaklar"][s["kaynak"]]
+    S.yazi("“", SOL - 8, 262, font(230), renk, 0)
+    f, st = sigdir(s["alinti"], GEN, 520, 84, 44)
+    y, i, adim = 440, 0, min(0.12, S.sure * 0.4 / len(s["alinti"].split()))
+    for n, x in enumerate(st):
+        sx = SOL
+        for w in x.split():
+            S.yazi(w, sx, y + n * f.size * 1.2, f, BEYAZ, 0.15 + i * adim)
+            sx += f.getlength(w + " ")
+            i += 1
+    y += len(st) * f.size * 1.2 + 40
+    S.koy(kutu(120, 7, renk, 3), SOL, y, 0.1, "sil")
+    fk, _ = sigdir(s["kisi"], DAR, 80, 58, 40)
+    S.yazi(s["kisi"], SOL, y + 26, fk, renk, 0.15)
+    fg, _ = sigdir(s["gorev"], DAR, 56, 40, 28, kalin=False, agirlik=600)
+    S.yazi(s["gorev"], SOL, y + 104, fg, BEYAZ, 0.25)
+    S.yazi(" · ".join(x for x in (s.get("yer"), tarih(s.get("gun", k["tarih"])), k["ad"]) if x), SOL, y + 158, font(32, False, 500), SOLUK, 0.35)
 
 
 def sayi(S, s, b, veri, renk):
@@ -369,7 +407,7 @@ def kapanis(S, s, b, veri, renk):
     S.yazi("Bağlantılar açıklamada", SOL, 1160, font(38, False, 500), SOLUK, 0.8)
 
 
-CIZ = {"kapak": kapak, "haber": haber, "sayi": sayi, "grafik": grafik, "tablo": tablo, "skor": skor, "cubuk": cubuk, "baglam": baglam, "kapanis": kapanis}
+CIZ = {"kapak": kapak, "haber": haber, "alinti": alinti, "sayi": sayi, "grafik": grafik, "tablo": tablo, "skor": skor, "cubuk": cubuk, "baglam": baglam, "kapanis": kapanis}
 
 
 # ── ortak katman ──

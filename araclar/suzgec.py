@@ -37,11 +37,16 @@ SARI["siyaset"] = (
 YANLI = r"skandal|rezalet|rezil|diktator|yandas|hezimet|ihanet|sozde\b|kukla|algi operasyonu|zulum|fasist|bozgun|haddini bildir|tokat gibi|ezdi gecti"
 NOT = {"yargı": "Kesinleşmiş mahkeme kararı olmadan kimse suçlu sayılmaz.", "doğrulanmamış": "İddialar, haberi yapan kaynağa aittir."}
 SUCLAMA = r"suclu(dur|lar)?\b(?! (sayil|bulun|degil|ilan))|katil\b|hirsiz\b|rusvetci|yolsuzluk yapti|sapik\b|cani\b"
-ATIF = r"\b(gore|yazdi|aktardi|acikladi|duyurdu|bildirdi|haberine|yer verdi)\b"
+ATIF = r"\b(gore|dedi|yazdi|aktardi|acikladi|duyurdu|bildirdi|haberine|yer verdi)\b"
 
 
 def duz(metin):
     return re.sub(r"\s+", " ", (metin or "").translate(HARF).lower())
+
+
+def harf(metin):
+    """Yalnız harf ve rakam: tırnak, kesme işareti ve boşluk farkı alıntı karşılaştırmasını bozmasın."""
+    return re.sub(r"[^a-z0-9]", "", duz(metin))
 
 
 def _bul(gruplar, s):
@@ -57,14 +62,16 @@ def siniflandir(metin):
     return ("sari" if n else "yesil"), n
 
 
-def kosullar(metin, soz, resmi):
-    """Sarı konularda eksik kalan koşullar (boşsa haber olur). En az iki kaynak ya da bir resmî kaynak kuralını denetle.py her bölümde ayrıca arar."""
+def kosullar(metin, soz, resmi, bizim=None):
+    """Sarı konularda eksik kalan koşullar (boşsa haber olur). En az iki kaynak ya da bir resmî kaynak kuralını denetle.py her bölümde ayrıca arar.
+
+    bizim: alıntılar çıkarılmış metin. Taraf tutan söz yalnız bizim cümlemizde yasaktır; siyasetçi tırnak içinde söyleyebilir."""
     s, n, out = duz(metin), siniflandir(metin)[1], []
     if "terör" in n and not resmi:
         out.append("terör haberi resmî kaynak ister (gov.tr)")
     if "yargı" in n and (m := re.search(rf"\b(?:{SUCLAMA})", s)):
         out.append(f"kişiyi suçlu ilan eden söz: {m[0]}")
-    if {"yargı", "siyaset", "savaş ve güvenlik"} & set(n) and (m := re.search(rf"\b(?:{YANLI})", s)):
+    if {"yargı", "siyaset", "savaş ve güvenlik"} & set(n) and (m := re.search(rf"\b(?:{YANLI})", duz(metin if bizim is None else bizim))):
         out.append(f"taraf tutan söz: {m[0]}")
     if {"yargı", "doğrulanmamış", "terör", "siyaset"} & set(n) and not re.search(ATIF, duz(soz)):
         out.append("bilginin kime ait olduğu söylenmiyor (…'a göre, açıkladı, duyurdu)")

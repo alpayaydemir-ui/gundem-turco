@@ -104,6 +104,7 @@ BOLUM = {"dizi": "rakam", "baslik": "Dolar yılı nasıl kapatıyor?", "ozet": "
     {"tip": "grafik", "seri": "usd", "soz": DOLGU}, {"tip": "baglam", "baslik": "Ne demek?", "metin": "İthal ürünler pahalanır.", "soz": "Bu, ithal ürünlerin maliyetini etkiler."}],
     "kaynaklar": [{"ad": "Merkez Bankası", "url": "https://www.tcmb.gov.tr/kurlar/today.xml", "tarih": "2026-12-25", "baslik": "Gösterge kurlar", "kanit": "Dolar satış 51,5492"}]}
 GUN = date(2026, 12, 27)
+SOZ = {"tip": "alinti", "kisi": "Ayşe Yılmaz", "gorev": "A Partisi Genel Başkanı", "parti": "A Partisi", "kaynak": 0, "alinti": "Bu karar rezalettir, sandıkta cevap vereceğiz", "soz": "Yılmaz konuştu."}
 
 
 class Denetim(unittest.TestCase):
@@ -133,11 +134,20 @@ class Denetim(unittest.TestCase):
             ("kaynak adı söylenmiyor", lambda b: b["sahneler"].insert(1, {**haber, "soz": "Bir gazete yazdı."}), "kaynağın adı geçmiyor"),
             ("yabancı değil", lambda b: (b.update(dizi="dunya"), b["sahneler"].insert(1, {**haber, "soz": "Merkez Bankası yazdı."})), "yabancı basın değil"),
             ("kopya", lambda b: b["kaynaklar"].append({**yabanci, "baslik": DOLGU}), "olduğu gibi okunuyor"),
+            ("tek parti", lambda b: (b.update(dizi="soz"), b["sahneler"].insert(1, SOZ)), "en az iki ayrı partiden"),
+            ("sahipsiz söz", lambda b: b["sahneler"].insert(1, {**SOZ, "soz": "Bir lider konuştu."}), "sözün sahibi geçmiyor"),
+            ("uzun alıntı", lambda b: b["sahneler"].insert(1, {**SOZ, "alinti": "kelime " * 31}), "en çok 30 kelime"),
+            ("tırnakta alıntı olmayan söz", lambda b: b["sahneler"][3].update(soz="Bakan “böyle bir şey asla olmaz” dedi."), "bir alıntı sahnesinde yok"),
+            ("taraf tutan cümlemiz", lambda b: (b["sahneler"].insert(1, SOZ), b["sahneler"][4].update(metin="CHP'nin skandal kararı")), "taraf tutan söz"),
+            ("alıntıda hakaret", lambda b: b["sahneler"].insert(1, {**SOZ, "alinti": "Bu şerefsiz karar"}), "süzgeç kirmizi"),
             ("bilinmeyen tip", lambda b: b["sahneler"][1].update(tip="film"), "bilinmeyen tip"),
             ("bilinmeyen dizi", lambda b: b.update(dizi="siyaset"), "dizi şunlardan biri"),
         ):
             with self.subTest(ad):
                 self.assertIn(beklenen, self.hata(degis))
+
+    def test_lider_sert_konusabilir(self):
+        self.assertEqual(self.hata(lambda b: b["sahneler"].insert(1, {**SOZ, "soz": f"Yılmaz şöyle dedi: “{SOZ['alinti']}”"})), "")
 
     def test_veri_yoksa_grafik_gecmez(self):
         self.assertIn("serisi yok", self.hata(veri=None))

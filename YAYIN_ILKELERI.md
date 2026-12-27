@@ -7,6 +7,7 @@ Kaynaklı, kısa ve taraf tutmayan günlük özet. Hedef izleyici Türkiye'de ya
 |---|---|---|
 | Rakamla Türkiye | `rakam.json` | kur, maaş, zam, fatura, kira, vergi, fiyat |
 | Bugün Ne Karar Alındı? | `karar.json` | Resmî Gazete, Meclis, bakanlık ve mahkeme kararları; siyaset gündemi |
+| Kim Ne Dedi? | `soz.json` | parti genel başkanlarının o günkü açıklamaları, kendi sözleriyle |
 | Dünya Türkiye'yi Nasıl Yazdı? | `dunya.json` | yabancı basında Türkiye |
 | Skor Masası | `skor.json` | puan durumu, sonuçlar, sıradaki maçlar |
 
@@ -16,6 +17,7 @@ Zor konu atlanmaz, doğru anlatılır. Yargı, afet, savaş, siyaset, inanç ve 
 - Bilginin kime ait olduğu söylenir ("…'a göre", "bakanlık duyurdu").
 - Kesinleşmiş karar yoksa kimse suçlu ilan edilmez; varsa kendi açıklaması da verilir.
 - İktidar ve muhalefet aynı ölçüyle verilir; sıfat, alay ve yorum yoktur.
+- Parti liderlerinin sözü tırnak içinde, değiştirilmeden, yeri ve tarihiyle verilir. Her videoda en az iki parti bulunur; hafta içinde Meclis'teki partilere dengeli yer ayrılır. Unvan ve parti adı o günkü haberden alınır. Söz, kaynak sayfada kelimesi kelimesine bulunmazsa video üretilmez. Lider sesi ya da görüntüsü taklit edilmez.
 - Afette kesinleşmemiş can kaybı sayısı verilmez; ölen ve yaralananın adı yazılmaz.
 
 Yayınlanmaz: terör örgütü övgüsü ya da açıklaması, 18 yaşından küçüklerin ve cinsel suç mağdurlarının kimliği, intihar, hakaret, özel hayat, bahis, "al/sat" önerisi, yayın yasağı olan konu.

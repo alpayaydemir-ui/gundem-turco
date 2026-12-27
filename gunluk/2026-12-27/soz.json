@@ -1,0 +1,109 @@
+{
+ "dizi": "soz",
+ "baslik": "Liderler ne dedi? Erdoğan, Özel, Bahçeli, Dervişoğlu",
+ "ozet": "Dört parti genel başkanının 26 ve 27 Aralık'taki açıklamalarından birer cümle, kendi sözleriyle ve kaynaklarıyla.",
+ "etiketler": [
+  "siyaset",
+  "Erdoğan",
+  "Özgür Özel",
+  "Devlet Bahçeli",
+  "Müsavat Dervişoğlu"
+ ],
+ "kaynaklar": [
+  {
+   "ad": "TRT Haber",
+   "ulke": "Türkiye",
+   "url": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-yarisi-bizden-kampanyamizi-izmirde-de-baslatiyoruz-967977.html",
+   "tarih": "2026-12-26",
+   "baslik": "Cumhurbaşkanı Erdoğan: Yarısı Bizden kampanyamızı İzmir'de de başlatıyoruz",
+   "kanit": "İzmir Konak Meydanı'ndaki toplu açılış töreni konuşması"
+  },
+  {
+   "ad": "Hürriyet",
+   "ulke": "Türkiye",
+   "url": "https://www.hurriyet.com.tr/gundem/ozgur-ozel-millet-kararini-verdi-43428305",
+   "tarih": "2026-12-27",
+   "baslik": "Özgür Özel: Millet kararını verdi",
+   "kanit": "Kırşehir Cacabey Meydanı konuşması, 26 Aralık"
+  },
+  {
+   "ad": "TRT Haber",
+   "ulke": "Türkiye",
+   "url": "https://www.trthaber.com/haber/gundem/bahceli-2027-baris-yili-olsun-ilk-adima-talibiz-968012.html",
+   "tarih": "2026-12-27",
+   "baslik": "Bahçeli: 2027 barış yılı olsun, ilk adıma talibiz",
+   "kanit": "Türkgün gazetesinde yayımlanan barış belgesi"
+  },
+  {
+   "ad": "BirGün",
+   "ulke": "Türkiye",
+   "url": "https://www.birgun.net/haber/dervisoglu-iyi-parti-secim-startini-verdi-754310",
+   "tarih": "2026-12-27",
+   "baslik": "Dervişoğlu: İYİ Parti seçim startını verdi",
+   "kanit": "İl başkanları toplantısı kapanış konuşması"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "Dört lider, dört cümle",
+   "vurgu": "dört cümle",
+   "alt": "Hafta sonu kim ne dedi?",
+   "soz": "Dört parti lideri hafta sonu ne dedi? Kendi cümleleriyle."
+  },
+  {
+   "tip": "alinti",
+   "kisi": "Recep Tayyip Erdoğan",
+   "gorev": "Cumhurbaşkanı, AK Parti Genel Başkanı",
+   "parti": "AK Parti",
+   "kaynak": 0,
+   "yer": "İzmir",
+   "alinti": "'Yarısı Bizden' kampanyamızı İzmir'de de başlatıyoruz.",
+   "soz": "Cumhurbaşkanı Erdoğan İzmir'de evini yenileyeceklere seslendi: 'Yarısı Bizden' kampanyamızı İzmir'de de başlatıyoruz."
+  },
+  {
+   "tip": "alinti",
+   "kisi": "Özgür Özel",
+   "gorev": "YENİ Parti Genel Başkanı",
+   "parti": "YENİ Parti",
+   "kaynak": 1,
+   "yer": "Kırşehir",
+   "gun": "2026-12-26",
+   "alinti": "İktidara gelmemiz bir sandık mesafesidir.",
+   "soz": "YENİ Parti Genel Başkanı Özgür Özel, Kırşehir'de seçimi işaret etti: İktidara gelmemiz bir sandık mesafesidir."
+  },
+  {
+   "tip": "alinti",
+   "kisi": "Devlet Bahçeli",
+   "gorev": "MHP Genel Başkanı",
+   "parti": "MHP",
+   "kaynak": 2,
+   "yer": "Yazılı açıklama",
+   "alinti": "İlk adımı atmaya, ilk eli uzatmaya, sorumluluk üstlenmeye talibiz.",
+   "soz": "MHP Genel Başkanı Bahçeli barış çağrısı yaptı: İlk adımı atmaya, ilk eli uzatmaya, sorumluluk üstlenmeye talibiz."
+  },
+  {
+   "tip": "alinti",
+   "kisi": "Müsavat Dervişoğlu",
+   "gorev": "İYİ Parti Genel Başkanı",
+   "parti": "İYİ Parti",
+   "kaynak": 3,
+   "yer": "İl başkanları toplantısı",
+   "alinti": "Tarihi kim belirlerse belirlesin, sonucu millet belirleyecek",
+   "soz": "İYİ Parti Genel Başkanı Dervişoğlu da seçimden söz etti: Tarihi kim belirlerse belirlesin, sonucu millet belirleyecek."
+  },
+  {
+   "tip": "baglam",
+   "baslik": "İki lider seçim, iki lider başka gündem",
+   "vurgu": "seçim,",
+   "metin": "Muhalefetin iki lideri sandığı öne çıkardı. Erdoğan ev yenileme desteğini, Bahçeli barış çağrısını anlattı.",
+   "soz": "Özetle muhalefetin iki lideri sandığı, Erdoğan ev yenileme desteğini, Bahçeli barış çağrısını öne çıkardı."
+  }
+ ],
+ "okunus": {
+  "MHP": "me he pe",
+  "AK Parti": "ak parti",
+  "YENİ Parti": "Yeni Parti",
+  "İYİ Parti": "İyi Parti"
+ }
+}

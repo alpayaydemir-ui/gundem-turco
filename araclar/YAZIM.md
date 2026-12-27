@@ -1,6 +1,6 @@
 # Günlük yazım rehberi
 
-Her gün 2 bölüm yazılır (maç haftasında 3): biri `rakam` ya da `karar`, biri `dunya`; `skor` yalnız yeni hafta bittiyse. Hepsi `gunluk/<tarih>/<dizi>.json`.
+Her gün 2 bölüm yazılır (maç haftasında 3): biri `rakam`, `karar` ya da `soz`, biri `dunya`; `skor` yalnız yeni hafta bittiyse. Hepsi `gunluk/<tarih>/<dizi>.json`.
 
 1. `git fetch origin main veri`; `git show origin/veri:veri.json` ve `origin/veri:adaylar.json` oku. `yuklenenler.json` ve son 7 günün `gunluk/*/` dosyalarındaki başlıklara bak, konu tekrarlama.
 2. Konuyu Türkiye'de yaşayanın sorusuyla seç: "Bana ne faydası var, cebimden ne çıkar, hayatımda ne değişir?" `ilgi` değeri yüksek adaylar öndedir. `dikkat` yazan konu yasak değildir; `YAYIN_ILKELERI.md` koşullarıyla yazılır.
@@ -14,6 +14,7 @@ Her gün 2 bölüm yazılır (maç haftasında 3): biri `rakam` ya da `karar`, b
 - **sahneler (4–9, sonuncusu `baglam`):** her birinde `soz` (okunan metin) bulunur.
   - `kapak`: `baslik`, `vurgu`, `buyuk` (büyük sayı), `alt`
   - `haber`: `kaynak` (sıra no), `baslik` (Türkçeye uyarlanmış), `vurgu`, `not`; `soz` içinde kaynağın adı geçer
+  - `alinti` (`soz` dizisi): `kisi`, `gorev`, `parti`, `alinti` (sayfadan harfi harfine, ≤30 kelime), `kaynak`, `yer`, `gun`; en az iki parti, iktidar ve muhalefet dengeli. Hakaret ya da birini suçlu ilan eden cümle seçilmez, aynı konuşmadan başka cümle alınır. Unvanı ezberden yazma, haberde ne yazıyorsa o
   - `sayi`: `etiket`, `deger`, `birim`, `alt`
   - `cubuk`: `etiket`, `satirlar` [[ad, sayı, "görünen"]]
   - `grafik`: `seri` (usd/eur), `baslik`

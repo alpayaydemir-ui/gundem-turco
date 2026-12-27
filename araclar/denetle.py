@@ -17,12 +17,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import okunus  # noqa: E402
 import suzgec  # noqa: E402
 
-DIZI = {"dunya": "Dünya Türkiye'yi Nasıl Yazdı?", "rakam": "Rakamla Türkiye", "skor": "Skor Masası", "karar": "Bugün Ne Karar Alındı?"}
+DIZI = {"dunya": "Dünya Türkiye'yi Nasıl Yazdı?", "rakam": "Rakamla Türkiye", "skor": "Skor Masası", "karar": "Bugün Ne Karar Alındı?", "soz": "Kim Ne Dedi?"}
 RESMI = ("gov.tr", "tff.org", "uefa.com", "fifa.com", "tvf.org.tr", "tbf.org.tr", "koeri.boun.edu.tr", "europa.eu", "un.org", "worldbank.org", "imf.org", "oecd.org")
 TURK = ("tr", "aa.com.tr", "trthaber.com", "bloomberght.com", "hurriyetdailynews.com", "dailysabah.com", "turkishminute.com", "duvarenglish.com", "bianet.org")
 TIP = {"kapak": ("baslik",), "haber": ("kaynak", "baslik"), "sayi": ("etiket", "deger"), "grafik": ("seri",), "tablo": (), "skor": (), "cubuk": ("etiket", "satirlar"),
-       "baglam": ("baslik", "metin")}
+       "baglam": ("baslik", "metin"), "alinti": ("kisi", "gorev", "parti", "alinti", "kaynak")}
 KELIME = (55, 115)      # ≈25–50 sn
+AZAMI_ALINTI = 30       # kelime; uzun söz kısaltılmaz, başka cümle seçilir
 AZAMI_AYNI = 7          # kaynak başlığından art arda bu kadar kelime alınırsa kopya sayılır
 
 
@@ -56,6 +57,12 @@ def ekran_metni(s):
 
 def tum_metin(b):
     return " ".join([b["baslik"], b.get("ozet", ""), *(f"{s['soz']} {ekran_metni(s)}" for s in b["sahneler"]), *b.get("etiketler", [])])
+
+
+def alintisiz(metin, sahneler):
+    for s in sahneler:
+        metin = metin.replace(s["alinti"], " ")
+    return metin
 
 
 def denetle(b, veri=None, gun=None):
@@ -109,16 +116,31 @@ def denetle(b, veri=None, gun=None):
                 h.append(f"{i}. sahne: anlatımda kaynağın adı geçmiyor ({k['ad']})")
             if b["dizi"] == "dunya" and alanda(urlparse(k["url"]).netloc, TURK):
                 h.append(f"{i}. sahne: {k['ad']} yabancı basın değil")
+        if s["tip"] == "alinti":
+            if not isinstance(s["kaynak"], int) or not 0 <= s["kaynak"] < len(kaynak):
+                h.append(f"{i}. sahne: kaynak numarası yok")
+            if len(s["alinti"].split()) > AZAMI_ALINTI:
+                h.append(f"{i}. sahne: alıntı en çok {AZAMI_ALINTI} kelime")
+            if s["parti"] not in s["gorev"]:
+                h.append(f"{i}. sahne: görevde parti adı geçmiyor ({s['parti']})")
+            if suzgec.duz(s["kisi"]).split()[-1] not in suzgec.duz(s["soz"]):
+                h.append(f"{i}. sahne: anlatımda sözün sahibi geçmiyor ({s['kisi']})")
         if s["tip"] in ("grafik",) and not (veri or {}).get("kur", {}).get(s["seri"]):
             h.append(f"{i}. sahne: veri.json'da {s['seri']} serisi yok")
         if s["tip"] in ("tablo", "skor") and not (veri or {}).get("lig"):
             h.append(f"{i}. sahne: veri.json'da lig yok")
+    alinti = [s for s in sahne if s["tip"] == "alinti"]
+    if b["dizi"] == "soz" and len({s["parti"] for s in alinti}) < 2:
+        h.append("en az iki ayrı partiden söz olmalı")
+    for x in re.findall(r"[“\"]([^”\"]{12,})[”\"]", soz):
+        if not any(suzgec.harf(x) in suzgec.harf(s["alinti"]) for s in alinti):
+            h.append(f"tırnak içindeki söz bir alıntı sahnesinde yok: {x[:50]}")
     # risk
     metin = tum_metin(b)
     renk, neden = suzgec.siniflandir(metin)
     if renk == "kirmizi":
         h.append(f"süzgeç {renk}: " + "; ".join(f"{a}: {x}" for a, x in neden.items()))
-    h += suzgec.kosullar(metin, soz, any(alanda(a, ("gov.tr",)) for a in alan))
+    h += suzgec.kosullar(metin, soz + (" dedi." if alinti else ""), any(alanda(a, ("gov.tr",)) for a in alan), alintisiz(metin, alinti))
     # sayılar
     izin = veri_sayilari(veri or {}) | {x for k in kaynak for x in sayilar(k.get("kanit", ""))}
     izin |= {float(x) for k in kaynak for x in re.findall(r"\d+", k.get("tarih", ""))} | {float((gun or date.today()).year + i) for i in (-1, 0, 1)}

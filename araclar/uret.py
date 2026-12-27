@@ -6,7 +6,9 @@
 Biri hata verirse diğerleri yine üretilir; çıkış kodu 1 olur.
 """
 import argparse
+import html
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -18,6 +20,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / "araclar"))
 import denetle  # noqa: E402
 import suzgec  # noqa: E402
+import topla  # noqa: E402
 
 KAPANIS = "Kaynaklar açıklamada. Gündem Turco."
 ARA, SON = 0.32, 0.9        # sahne arası ve kapanış payı (sn)
@@ -38,6 +41,30 @@ def bekleyen(kok, bugun, kayit):
     """Son 2 günün, yükleme kaydında olmayan bölümleri. Eski bölüm üretilmez: bayat haber yayınlanmaz."""
     return [y for y in sorted((kok / "gunluk").glob("20*-*-*/*.json")) if y.stem in denetle.DIZI and f"{y.parent.name}-{y.stem}" not in kayit
             and timedelta(0) <= bugun - date.fromisoformat(y.parent.name) <= timedelta(days=1)]
+
+
+def govde_metni(sayfa):
+    """Başlık, bağlantı ve betikler atılmış yazı: editörün kısalttığı başlık, kişinin sözü sayılmaz."""
+    return html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style|title|h1|h2|h3|a|nav|header|footer)\b.*?</\1>", " ", sayfa, flags=re.S | re.I)))
+
+
+def alintilari_dogrula(b, cek):
+    """Tırnak içindeki her söz, sahibinin soyadı ve (ilk) unvanı kaynak sayfada kelimesi kelimesine geçmeli. Uydurma ya da değiştirilmiş alıntı böyle durur."""
+    hata = []
+    for s in b["sahneler"]:
+        if s["tip"] != "alinti":
+            continue
+        k = b["kaynaklar"][s["kaynak"]]
+        try:
+            ham = cek(k["url"]).decode("utf-8", "replace")
+            govde, sayfa = suzgec.harf(govde_metni(ham)), suzgec.harf(html.unescape(re.sub(r"<[^>]+>", " ", ham)))
+        except OSError as e:
+            hata.append(f"{s['kisi']}: kaynak açılamadı ({k['ad']}: {type(e).__name__})")
+            continue
+        for ne, x, yer in (("söz", s["alinti"], govde), ("soyadı", s["kisi"].split()[-1], sayfa), ("unvan", s["gorev"].split(",")[0], sayfa)):
+            if suzgec.harf(x) not in yer:
+                hata.append(f"{s['kisi']}: {ne} kaynakta geçmiyor ({k['ad']}): {x[:60]}")
+    return hata
 
 
 def main():
@@ -66,7 +93,7 @@ def uret(yol, a):
     gun = yol.parent.name
     b, v = json.loads(yol.read_text(encoding="utf-8")), yol.parent / "veri.json"
     veri = json.loads(v.read_text(encoding="utf-8")) if v.exists() else {}
-    if hata := denetle.denetle(b, veri, date.fromisoformat(gun)):
+    if hata := denetle.denetle(b, veri, date.fromisoformat(gun)) or alintilari_dogrula(b, topla.cek):
         print(f"✗ {yol}\n   - " + "\n   - ".join(hata))
         return 1
     import numpy as np

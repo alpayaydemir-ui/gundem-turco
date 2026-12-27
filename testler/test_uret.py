@@ -32,6 +32,19 @@ class Akis(unittest.TestCase):
         self.assertEqual([x["baslik"] for x in s["haber"]["karar"]], ["A", "B"])
         self.assertNotIn("gizli", json.dumps(s))
 
+    def test_alinti_sayfada_aynen_aranir_baslik_sayilmaz(self):
+        sayfa = "<title>Yılmaz: Hazırız</title><h1>Yılmaz: Hazırız biz</h1><p><a href=x>A Partisi</a> Genel Başkanı Ayşe Yılmaz, &quot;İzmir&#8217;de <b>kazanacağız</b>&quot; dedi.</p>"
+        b = lambda **k: {"kaynaklar": [{"ad": "K", "url": "https://k"}], "sahneler": [{"tip": "alinti", "kaynak": 0, "kisi": "Ayşe Yılmaz", "gorev": "A Partisi Genel Başkanı", "alinti": "İzmir'de kazanacağız", **k}]}      # noqa: E731
+        bak = lambda **k: " ".join(uret.alintilari_dogrula(b(**k), lambda u: sayfa.encode()))      # noqa: E731
+        self.assertEqual(bak(), "")
+        self.assertIn("söz kaynakta geçmiyor", bak(alinti="Hazırız biz"))
+        self.assertIn("söz kaynakta geçmiyor", bak(alinti="Ankara'da kazanacağız"))
+        self.assertIn("unvan kaynakta geçmiyor", bak(gorev="B Partisi Genel Başkanı"))
+
+        def kapali(u):
+            raise OSError
+        self.assertIn("kaynak açılamadı", uret.alintilari_dogrula(b(), kapali)[0])
+
     def test_ornek_bolumler_denetimden_gecer(self):
         veri = json.loads((ORNEK / "veri.json").read_text(encoding="utf-8"))
         for dizi in denetle.DIZI:
