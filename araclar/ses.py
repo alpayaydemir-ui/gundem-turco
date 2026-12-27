@@ -15,7 +15,7 @@ import okunus
 import suzgec
 
 HZ = 48000
-ESIK, DENEME = 0.80, 3
+ESIK, DENEME = 0.90, 3      # 0,81 alan kapanışta kanal adı yanlış okunmuştu
 
 
 def coz(veri=None, yol=None):
@@ -87,6 +87,6 @@ def seslendir(soz, motor, ek=None, denet=True):
             break
     x, b, duyulan = en_iyi
     print(f"  ses {b:.2f}  {len(x) / HZ:4.1f} sn  {soz[:60]}" + (f"\n        duyulan: {duyulan}" if b < 0.9 else ""), flush=True)
-    if b < ESIK - 0.1:
+    if b < ESIK - 0.05:
         raise RuntimeError(f"cümle anlaşılır okunamadı ({b:.2f}): {soz}")
     return x, b
