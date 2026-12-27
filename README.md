@@ -3,7 +3,7 @@
 **Gündem Turco** (@GundemTurco) kanalının videolarını YouTube'a otomatik yükleyen depo.
 
 **Bu depo herkese açıktır** (Alpay kararı 27.12.2026: Actions ücretsiz çalışsın diye). Gönderilen video yayın saatinden önce de
-görülebilir, depodan çıkarılsa bile git geçmişinde kalır. YouTube anahtarları GitHub Secrets'tadır, görünmez.
+görülebilir, depodan çıkarılsa bile git geçmişinde kalır (günlük haber videoları depoya hiç girmez). YouTube anahtarları GitHub Secrets'tadır, görünmez.
 
 ## Nasıl çalışır?
 1. Her video kendi klasörüne konur: `videolar/<sıra>-<ad>/video.mp4` + `meta.json` (şablon: `araclar/ornek-meta.json`).
@@ -12,6 +12,15 @@ görülebilir, depodan çıkarılsa bile git geçmişinde kalır. YouTube anahta
 
 **Kanal kilidi:** anahtar @GundemTurco'ya ait değilse hiçbir işlem yapılmaz (`yukle.py` → `KANAL_ID`).
 
+## Günlük haber hattı
+| İş | Ne yapar |
+|---|---|
+| **Haber topla** (`topla.yml`, günde 6 kez) | kur, lig, Resmî Gazete ve başlıklar → `veri` dalı |
+| Claude'un günlük bulut görevi | `araclar/YAZIM.md`'ye göre `gunluk/<tarih>/<dizi>.json` yazar |
+| **Bölümleri üret, gizli yükle** (`uret.yml`) | denetim → alıntı doğrulama → ses → video → YouTube (gizli) |
+
+Örnek üretmek: Actions → **Bölümleri üret, gizli yükle** → bölüm yolu ve ses seçilir, `yukle` kapalı bırakılır; video 1 gün dosya olarak durur.
+
 ## meta.json alanları
 | Alan | Zorunlu | Açıklama |
 |---|---|---|
@@ -19,7 +28,7 @@ görülebilir, depodan çıkarılsa bile git geçmişinde kalır. YouTube anahta
 | `aciklama` | ✓ | En çok 5000 bayt. |
 | `tur` | | `short` (varsayılan; dikey, ≤60 sn) ya da `video` (yatay; `kapak.jpg` konabilir). |
 | `etiketler` | | Liste; toplam 500 karakter. |
-| `kategori` | | `egitim` (varsayılan), `haber`, `eglence`, `insanlar`, `komedi` |
+| `kategori` | | `egitim` (varsayılan), `haber`, `spor`, `eglence`, `insanlar`, `komedi` |
 | `gizlilik` | | `public` (varsayılan), `unlisted`, `private` |
 | `yapay_icerik` | | Varsayılan `true`. |
 | `oynatma_listesi` | | Adı; yoksa oluşturulur. |
