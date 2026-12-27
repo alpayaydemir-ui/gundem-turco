@@ -2,7 +2,7 @@
 """Denetimden geçen bölümü videoya çevirir: denetim → ses → video → meta.json (yükleyicinin beklediği klasör).
 
   python araclar/uret.py --bekleyen                       bugünün yüklenmemiş bölümleri (bulut işi böyle çağırır)
-  python araclar/uret.py gunluk/2026-12-27/rakam.json [--ses edge|emel|chatterbox] [--cikti videolar] [--sessiz-denetim]
+  python araclar/uret.py gunluk/2026-12-27/rakam.json [--ses belgesel|belgesel-mit|edge] [--cikti videolar] [--sessiz-denetim]
 Biri hata verirse diğerleri yine üretilir; çıkış kodu 1 olur.
 """
 import argparse

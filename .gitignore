@@ -1,6 +1,7 @@
 sonuc.json
 __pycache__/
 *.wav
+*.flac
 client_secret*.json
 token*.json
 .env

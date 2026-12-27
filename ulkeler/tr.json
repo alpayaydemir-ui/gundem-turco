@@ -1,5 +1,5 @@
 {
- "ad": "Gündem Turco", "dil": "tr", "ses": "edge",
+ "ad": "Gündem Turco", "dil": "tr", "ses": "belgesel",
  "akis": {
   "ekonomi": [["TRT Haber", "https://www.trthaber.com/ekonomi_articles.rss", false], ["NTV", "https://www.ntv.com.tr/ekonomi.rss", false],
    ["Bloomberg HT", "https://www.bloomberght.com/rss", false], ["Anadolu Ajansı", "https://www.aa.com.tr/tr/rss/default?cat=ekonomi", false]],

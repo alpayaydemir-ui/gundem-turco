@@ -13,8 +13,8 @@ on:
         default: ""
       ses:
         type: choice
-        options: [edge, emel, chatterbox]
-        default: edge
+        options: [belgesel, belgesel-mit, edge]
+        default: belgesel
       yukle:
         description: "YouTube'a gizli yükle (kapalıysa video 1 günlük dosya olarak kalır)"
         type: boolean
@@ -30,7 +30,7 @@ permissions:
 jobs:
   uret:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       DAL: ${{ github.ref_name }}
       BOLUM: ${{ inputs.bolum }}
@@ -54,18 +54,44 @@ jobs:
         run: python -m unittest discover -s testler
       - name: Bağımlılıklar
         run: |
+          SES="${SES:-$(python -c 'import json; print(json.load(open("ulkeler/tr.json"))["ses"])')}"
+          echo "SES=$SES" >> "$GITHUB_ENV"
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           pip install -q -r gereksinim.txt
-          if [ "$SES" = chatterbox ]; then pip install -q "chatterbox-tts==0.1.7" "setuptools<81" --extra-index-url https://download.pytorch.org/whl/cpu; fi
+          CPU="--extra-index-url https://download.pytorch.org/whl/cpu"
+          case "$SES" in
+            belgesel) pip install -q "torch==2.5.1" "torchaudio==2.5.1" "coqui-tts==0.25.3" "transformers==4.46.2" six $CPU ;;
+            belgesel-mit) pip install -q "chatterbox-tts==0.1.7" "setuptools<81" $CPU ;;
+          esac
       - name: Çizim ve ses testleri
         run: python -m unittest testler.test_uret
       - uses: actions/cache@v4
         with:
-          path: ~/.cache/huggingface
-          key: hf-${{ inputs.ses == 'chatterbox' && 'chatterbox-0.1.7' || 'whisper' }}-small
+          path: |
+            ~/.cache/huggingface
+            ~/.local/share/tts
+          key: ses-${{ env.SES }}-1
+      - name: Belgesel sesinin kaydı (gizli anahtarlardan; depoya ve çıktıya girmez)
+        if: env.SES != 'edge'
+        env:
+          P1: ${{ secrets.SES_REF_1 }}
+          P2: ${{ secrets.SES_REF_2 }}
+          P3: ${{ secrets.SES_REF_3 }}
+          P4: ${{ secrets.SES_REF_4 }}
+          P5: ${{ secrets.SES_REF_5 }}
+          P6: ${{ secrets.SES_REF_6 }}
+          P7: ${{ secrets.SES_REF_7 }}
+          P8: ${{ secrets.SES_REF_8 }}
+        run: |
+          printf '%s' "$P1$P2$P3$P4$P5$P6$P7$P8" | base64 -d > "$RUNNER_TEMP/ses.flac"
+          ffmpeg -loglevel error -y -i "$RUNNER_TEMP/ses.flac" "$RUNNER_TEMP/ses.wav"
+          echo "SES_REF=$RUNNER_TEMP/ses.wav" >> "$GITHUB_ENV"
       - name: Üret
         id: uret
         continue-on-error: true      # biri düşerse diğerleri yine yüklenir; iş sonda kırmızı olur
+        env:
+          COQUI_TOS_AGREED: "1"
+          MALLOC_ARENA_MAX: "2"
         run: |
           if [ -n "$BOLUM" ]; then
             [[ "$BOLUM" =~ ^gunluk/20[0-9-]{8}/[a-z]+\.json$ ]] || { echo "geçersiz yol"; exit 1; }

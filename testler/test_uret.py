@@ -96,6 +96,42 @@ class Cizim(unittest.TestCase):
         self.assertGreater(ses.benzerlik("Dolar 51,55 lira.", "dolar elli bir virgül elli beş lira"), 0.98)
         self.assertLess(ses.benzerlik("Dolar 51,55 lira.", "euro kırk iki lira oldu"), 0.6)
 
+    def test_metin_cumlelere_ayrilir_kisa_cumle_tek_kalmaz(self):
+        import ses
+        self.assertEqual(ses.parcala("Kaynaklar açıklamada. Gündem Turco."), ["Kaynaklar açıklamada. Gündem Turco."])
+        c = ["Dolar bir yılda yüzde yirmi arttı ve elli bir liraya geldi.", "Euro ise aynı dönemde daha sakin kaldı."]
+        self.assertEqual(ses.parcala(" ".join(c)), c)
+        uzun = ses.parcala(", ".join(["bu uzun cümlenin bir parçası"] * 12) + ".")
+        self.assertGreater(len(uzun), 1)
+        self.assertLessEqual(max(map(len, uzun)), 200)
+
+    def test_belgesel_sesi_yanlis_okuyunca_yeniden_dener(self):
+        from unittest import mock
+
+        import numpy as np
+
+        import ses
+        ton = np.concatenate([np.sin(np.arange(ses.HZ) / 20) * 0.5, np.zeros(ses.HZ // 2)]).astype(np.float32)
+        metin, denenen = "Merkez Bankası faiz kararını açıkladı.", []
+
+        def motor(m, i):
+            denenen.append(i)
+            return ton
+        cevap = iter([("bambaşka bir söz", [("söz", 0.5)]), (metin, [("açıkladı.", 0.5)])])
+        with mock.patch.dict(ses.MOTOR, {"belgesel": motor}), mock.patch.object(ses, "duy", lambda x: next(cevap)):
+            x, b = ses.seslendir(metin, "belgesel")
+        self.assertEqual((denenen, b), ([0, 1], 1.0))
+        self.assertLess(len(x), 1.2 * ses.HZ)
+        with mock.patch.dict(ses.MOTOR, {"belgesel": motor}), mock.patch.object(ses, "duy", lambda x: ("alakasız", [("alakasız", 0.1)])), self.assertRaises(RuntimeError):
+            ses.seslendir(metin, "belgesel")
+
+    def test_ses_kaydi_yoksa_baska_sese_gecmez(self):
+        from unittest import mock
+
+        import ses
+        with mock.patch.dict("os.environ", {"SES_REF": "/yok/ses.flac"}), self.assertRaisesRegex(RuntimeError, "bulunamadı"):
+            ses.referans()
+
 
 if __name__ == "__main__":
     unittest.main()
