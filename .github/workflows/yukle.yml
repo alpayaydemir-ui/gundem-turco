@@ -1,0 +1,109 @@
+name: YouTube'a yükle
+
+on:
+  push:
+    branches: [main]
+    paths: ["videolar/**"]
+  schedule:
+    - cron: "47 15 * * *"   # günlük: kalan işler + yayınlanmış zamanlı videoların ertelenen yorumları (cron saatlerce gecikebilir; yayın saatini YouTube tutar)
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "yukle = bekleyen videoları yükle, dogrula = yalnız anahtarları denetle, liste = eklenemeyen oynatma listelerini onar, esitle = videoları meta.json'daki listeye taşı, denetim = kanalı kayıtla karşılaştır (salt okunur), tekrar-sil = onaylanan tekrarları sil"
+        type: choice
+        options: [yukle, dogrula, liste, esitle, denetim, tekrar-sil]
+        default: yukle
+      idler:
+        description: "tekrar-sil: boşlukla ayrılmış video kimlikleri (Alpay'ın onayladığı liste)"
+        type: string
+        default: ""
+
+concurrency:
+  group: youtube-yukle
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # olayın commit'i değil en güncel kayıt: sıradaki koşu öncekinin yüklediğini görür, videoyu tekrar yüklemez
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bağımlılıklar
+        run: pip install -q google-api-python-client google-auth
+      - name: Kodla üretilen videoları oluştur (olustur.py olan klasörler)
+        if: github.event_name != 'workflow_dispatch' || inputs.mod == 'yukle'
+        run: |
+          python - <<'EOF' > olusturulacak.txt
+          import json, pathlib
+          k = json.load(open("yuklenenler.json", encoding="utf-8")) if pathlib.Path("yuklenenler.json").exists() else {}
+          for d in sorted(pathlib.Path("videolar").iterdir()):
+              if d.is_dir() and (d / "olustur.py").exists() and not (d / "video.mp4").exists() and d.name not in k:
+                  print(d)
+          EOF
+          if [ -s olusturulacak.txt ]; then
+            command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+            pip install -q numpy scipy opencv-python-headless
+            nproc
+            while read d; do
+              echo "::group::$d"
+              python "$d/muzik.py" "$d/ses.m4a"
+              python "$d/olustur.py" "$d" --preset faster
+              ls -la "$d"
+              echo "::endgroup::"
+            done < olusturulacak.txt
+          fi
+      - name: Yükleyici testleri
+        run: python -m unittest discover -s testler
+      - name: Yükle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IDLER: ${{ inputs.idler }}
+          MOD: ${{ inputs.mod }}
+        run: |
+          case "$MOD" in
+            denetim) python araclar/kanal_denetimi.py | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}" ;;
+            tekrar-sil) read -ra L <<< "$IDLER"; for i in "${L[@]}"; do [[ "$i" =~ ^[A-Za-z0-9_-]{11}$ ]] || { echo "geçersiz kimlik"; exit 1; }; done
+                        python araclar/kanal_denetimi.py --tekrar-sil "${L[@]}"; exit $? ;;
+          esac
+          python araclar/yukle.py ${{ inputs.mod == 'dogrula' && '--dogrula' || inputs.mod == 'liste' && '--liste' || inputs.mod == 'esitle' && '--esitle' || '' }}
+      - name: Özet
+        run: |
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s = json.load(open("sonuc.json", encoding="utf-8"))
+          print("## YouTube yükleme sonucu")
+          for y in s["yuklenen"]:
+              plan = f", {y['yayin_zamani']} UTC'de otomatik yayınlanacak" if y.get("yayin_zamani") else ""
+              print(f"- ✅ **{y['video']}** → {y['url']} (durum: {y['gizlilik']}{plan})")
+          for h in s["hata"]:
+              print(f"- ❌ **{h['video']}**: {'; '.join(h['neden'])}")
+          for k in s.get("kanal", []):
+              print(f"- 🔑 Anahtarlar geçerli — kanal: **{k['kanal']}**")
+          for ad in s.get("sirada", []):
+              print(f"- ⏸️ **{ad}**: günlük kota sınırı, sonraki çalışmada yüklenecek")
+          for g in s.get("gizlilik", []):
+              print(f"- 👁️ **{g}**: görünürlük değişti")
+          for ad in s.get("yorum", []):
+              print(f"- 💬 **{ad}**: ertelenen yorum yazıldı")
+          if not s["yuklenen"] and not s["hata"] and not s.get("kanal") and not s.get("yorum") and not s.get("gizlilik"):
+              print("Bekleyen video yok.")
+          EOF
+      - name: Kaydı işle, yüklenen videoları depodan çıkar
+        if: always() && inputs.mod != 'dogrula' && inputs.mod != 'denetim' && inputs.mod != 'tekrar-sil'
+        run: |
+          git config user.name "yukleyici-bot"
+          git config user.email "yukleyici-bot@users.noreply.github.com"
+          python araclar/kaydi_gonder.py
+      - name: Hata varsa işi kırmızı göster
+        run: |
+          python -c "import json,sys; sys.exit(1 if json.load(open('sonuc.json'))['hata'] else 0)"

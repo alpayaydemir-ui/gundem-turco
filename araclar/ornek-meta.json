@@ -1,0 +1,12 @@
+{
+ "tur": "short",
+ "baslik": "Örnek başlık (en çok 100 karakter)",
+ "aciklama": "Kanca cümlesi.\n\nKaynak: …\n\nSeslendirme yapay zekâ ile üretilmiştir.",
+ "etiketler": ["Gundem Turco"],
+ "kategori": "haber",
+ "gizlilik": "public",
+ "yapay_icerik": true,
+ "oynatma_listesi": null,
+ "yorum": null,
+ "yayin_zamani": "2027-01-01T19:00:00+03:00"
+}
