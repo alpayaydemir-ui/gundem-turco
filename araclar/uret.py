@@ -19,6 +19,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / "araclar"))
 import denetle  # noqa: E402
+import portre  # noqa: E402
 import suzgec  # noqa: E402
 import topla  # noqa: E402
 
@@ -31,7 +32,8 @@ def meta(b, tarih):
     from video import UYARI, tarih as yaz
     kaynak = "\n".join(f"• {k['ad']}" + (f", {yaz(k['tarih'])}" if not k.get("arka_plan") else "") + f": {k['url']}" for k in b["kaynaklar"])
     notlar = [UYARI[b["dizi"]], *suzgec.notlar(denetle.tum_metin(b))]
-    a = (f"{b['ozet']}\n\nKaynaklar:\n{kaynak}\n\n{' '.join(notlar)}\nSeslendirme yapay zekâ ile üretilmiştir; grafikler kanalımıza aittir.\n"
+    foto = "".join(f"{x}\n" for x in ["Arşiv fotoğrafları (Wikimedia Commons):", *portre.kunyeler(b)]) + "\n" if portre.kisiler(b) else ""
+    a = (f"{b['ozet']}\n\nKaynaklar:\n{kaynak}\n\n{foto}{' '.join(notlar)}\nSeslendirme yapay zekâ ile üretilmiştir; grafikler kanalımıza aittir.\n"
          f"Düzeltme ve cevap hakkı için yorumlardan bize yazabilirsiniz.\n\n{denetle.DIZI[b['dizi']]} · {yaz(tarih)}\n#GündemTurco #haber")
     return {"tur": "short", "baslik": b["baslik"], "aciklama": a.replace("<", "‹").replace(">", "›"), "etiketler": ["Gündem Turco", denetle.DIZI[b["dizi"]], *b["etiketler"]],
             "kategori": "spor" if b["dizi"] == "skor" else "haber", "gizlilik": "private", "yapay_icerik": True, "oynatma_listesi": None, "yorum": None}
@@ -96,6 +98,7 @@ def uret(yol, a):
         print(f"✗ {yol}\n   - " + "\n   - ".join(hata))
         return 1
     import numpy as np
+    import canli
     import ses
     import video
     b |= {"tarih": gun, "kapanis_soz": KAPANIS}
@@ -103,14 +106,16 @@ def uret(yol, a):
     klasor.mkdir(parents=True, exist_ok=True)
     parca, sureler = [], []
     for soz in [*(s["soz"] for s in b["sahneler"]), KAPANIS]:
-        x, _ = ses.seslendir(soz, a.ses, b.get("okunus"), not a.sessiz_denetim)
+        x, _, kelime = ses.seslendir(soz, a.ses, b.get("okunus"), not a.sessiz_denetim)
         pay = SON if soz is KAPANIS else ARA
         parca += [x, np.zeros(int(pay * ses.HZ), np.float32)]
-        sureler.append(((len(x) + len(parca[-1])) / ses.HZ, len(x) / ses.HZ))
+        sureler.append(((len(x) + len(parca[-1])) / ses.HZ, len(x) / ses.HZ, kelime))
+    x = np.concatenate(parca)
+    x += canli.efekt(b, sureler, ses.HZ)[: len(x)] * float(np.percentile(np.abs(x), 99.5)) * 1.6      # efekt konuşmanın çok altında kalır
     with tempfile.TemporaryDirectory() as t:
         wav = Path(t) / "ses.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(ses.HZ), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(ses.HZ), str(wav)],
-                       input=np.concatenate(parca).tobytes(), check=True)
+                       input=x.tobytes(), check=True)
         sure = video.olustur(b, veri, sureler, wav, klasor / "video.mp4")
     if not 15 <= sure <= 60:
         raise RuntimeError(f"süre {sure:.1f} sn; 15–60 olmalı")

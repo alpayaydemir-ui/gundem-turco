@@ -4,8 +4,10 @@ import re
 BIR = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
 ON = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
 BUYUK = ["", "bin", "milyon", "milyar", "trilyon"]
-SOZLUK = {"TL": "lira", "ABD": "a be de", "AB": "a be", "TCMB": "Merkez Bankası", "TÜİK": "tü ik", "TFF": "te fe fe", "UEFA": "uefa", "NBA": "en bi ey",
-          "BBC": "bi bi si", "CNBC": "si en bi si", "FT": "Faynenşıl Tayms", "Financial Times": "Faynenşıl Tayms", "New York Times": "Nev York Tayms",
+# Harf adları bitişik yazılır ("Mehepe"): ayrı yazılınca ("me he pe") ses motoru heceleri uzatıyor.
+SOZLUK = {"TL": "lira", "ABD": "Abede", "AB": "Avrupa Birliği", "TCMB": "Merkez Bankası", "TÜİK": "Tüik", "UEFA": "Uefa", "NBA": "Enbiey", "CNN": "Sienen", "NTV": "Enteve",
+          "AKP": "Akepe", "AK Parti": "Ak Parti", "İYİ Parti": "İyi Parti", "YENİ Parti": "Yeni Parti", "DEM Parti": "Dem Parti", "TİP": "Tip", "ÖTV": "Öteve", "EYT": "Eyete", "AYM": "Anayasa Mahkemesi",
+          "BM": "Birleşmiş Milletler", "THY": "Türk Hava Yolları", "TV": "televizyon", "SMS": "esemes", "DW": "Doyçe Vele", "BBC": "Bibisi", "CNBC": "Sienbisi", "FT": "Faynenşıl Tayms", "Financial Times": "Faynenşıl Tayms", "New York Times": "Nev York Tayms",
           "The Guardian": "Gardiyan", "Guardian": "Gardiyan", "Deutsche Welle": "Doyçe Vele", "Le Monde": "Lö Mond", "Reuters": "Royters",
           "Tagesschau": "Tagesşau", "Al Jazeera": "El Cezire", "Archaeology Magazine": "Arkioloci dergisi", "km": "kilometre", "GWh": "gigavat saat", "kWh": "kilovat saat", "&": "ve"}
 SIRA = {"a": "ıncı", "ı": "ıncı", "e": "inci", "i": "inci", "o": "uncu", "u": "uncu", "ö": "üncü", "ü": "üncü"}      # son ünlüye göre
@@ -42,6 +44,14 @@ def sirali(n):
     return s + (ek[1:] if s[-1] in SIRA else ek)
 
 
+HARF = {**{h: h + "e" for h in "BCÇDFGĞHJLMNPRSŞTVYZ"}, "K": "Ka"}
+
+
+def harf_harf(k):
+    """Sessiz harflerden oluşan kısaltma: MHP → Mehepe, TBMM → Tebememe, YSK → Yeseka"""
+    return "".join(HARF[h] for h in k).capitalize()
+
+
 SAYI = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?"
 
 
@@ -49,6 +59,7 @@ def oku(metin, ek=None):
     s = metin
     for a, b in sorted({**SOZLUK, **(ek or {})}.items(), key=lambda x: -len(x[0])):
         s = re.sub(rf"(?<!\w){re.escape(a)}(?!\w)", b, s)
+    s = re.sub(r"(?<!\w)[BCÇDFGĞHJKLMNPRSŞTVYZ]{2,5}(?!\w)", lambda m: harf_harf(m[0]), s)
     s = re.sub(rf"%\s?({SAYI})", lambda m: "yüzde " + sayi(m[1]), s)
     s = re.sub(r"(?<![\d,.])(\d{1,2})-(\d{1,2})(?![\d,])", lambda m: f"{tam(int(m[1]))} {tam(int(m[2]))}", s)       # skor
     s = re.sub(r"(?<![\d,.])(\d{1,3})\.(?= [a-zçğıöşü])", lambda m: sirali(int(m[1])), s)                            # 16. hafta

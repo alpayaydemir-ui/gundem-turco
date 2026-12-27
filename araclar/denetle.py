@@ -15,8 +15,10 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import okunus  # noqa: E402
+import portre  # noqa: E402
 import suzgec  # noqa: E402
 
+SABIT_KONUK = json.loads((Path(__file__).resolve().parent.parent / "ulkeler" / "tr.json").read_text(encoding="utf-8")).get("sabit_konuk", [])
 DIZI = {"dunya": "Dünya Türkiye'yi Nasıl Yazdı?", "rakam": "Rakamla Türkiye", "skor": "Skor Masası", "karar": "Bugün Ne Karar Alındı?", "soz": "Kim Ne Dedi?"}
 RESMI = ("gov.tr", "tff.org", "uefa.com", "fifa.com", "tvf.org.tr", "tbf.org.tr", "koeri.boun.edu.tr", "europa.eu", "un.org", "worldbank.org", "imf.org", "oecd.org")
 TURK = ("tr", "aa.com.tr", "trthaber.com", "bloomberght.com", "hurriyetdailynews.com", "dailysabah.com", "turkishminute.com", "duvarenglish.com", "bianet.org")
@@ -129,9 +131,22 @@ def denetle(b, veri=None, gun=None):
             h.append(f"{i}. sahne: veri.json'da {s['seri']} serisi yok")
         if s["tip"] in ("tablo", "skor") and not (veri or {}).get("lig"):
             h.append(f"{i}. sahne: veri.json'da lig yok")
+        if s.get("konu") and s["konu"] not in portre.KONU:
+            h.append(f"{i}. sahne: konu şunlardan biri olmalı: {', '.join(portre.KONU)}")
+        if s.get("carpici") and suzgec.harf(s["carpici"]) not in suzgec.harf(s.get("alinti", "")):
+            h.append(f"{i}. sahne: çarpıcı söz alıntının içinde geçmiyor")
+        if s.get("kisi") and s["tip"] != "alinti":                         # haberin yanındaki fotoğraf
+            if s["kisi"] not in portre.KUNYE:
+                h.append(f"{i}. sahne: fotoğraf kütüphanesinde yok ({s['kisi']}); kisi alanını sil")
+            if suzgec.duz(s["kisi"]).split()[-1] not in suzgec.duz(f"{s['soz']} {s.get('baslik', '')}"):
+                h.append(f"{i}. sahne: fotoğraftaki kişi haberde geçmiyor ({s['kisi']})")
+            if n := {"yargı", "terör"} & set(suzgec.siniflandir(f"{s['soz']} {ekran_metni(s)}")[1]):
+                h.append(f"{i}. sahne: {'/'.join(sorted(n))} haberine kişi fotoğrafı konmaz")
     alinti = [s for s in sahne if s["tip"] == "alinti"]
-    if b["dizi"] == "soz" and len({s["parti"] for s in alinti}) < 2:
-        h.append("en az iki ayrı partiden söz olmalı")
+    if b["dizi"] == "soz":
+        if len({s["parti"] for s in alinti}) < 3:
+            h.append("en az üç ayrı partiden söz olmalı")
+        h += [f"her sayının konuğu eksik: {k} (yeni sözü yoksa konuk_yok alanına nedeni yazılır)" for k in SABIT_KONUK if k not in [s["kisi"] for s in alinti] and not (b.get("konuk_yok") or {}).get(k)]
     for x in re.findall(r"[“\"]([^”\"]{12,})[”\"]", soz):
         if not any(suzgec.harf(x) in suzgec.harf(s["alinti"]) for s in alinti):
             h.append(f"tırnak içindeki söz bir alıntı sahnesinde yok: {x[:50]}")

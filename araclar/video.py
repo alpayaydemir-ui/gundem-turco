@@ -1,4 +1,5 @@
-"""Bölümü (JSON + sahne sesleri) 1080×1920 dikey videoya çizer. Fotoğraf/ajans görüntüsü yoktur: telif gerektirmeyen, kodla çizilen grafikler.
+"""Bölümü (JSON + sahne sesleri) 1080×1920 dikey videoya çizer. Grafikler kodla çizilir; tek fotoğraf kaynağı lisanslı lider kütüphanesidir (portre.py).
+"Kim Ne Dedi?" sahneleri, geçiş ve ses efektleri: canli.py
 
 Yazılar YouTube'un kendi düğmelerinin altında kalmasın diye içerik y 150–1420 arasında, alt yarıda x < 896 tutulur.
 """
@@ -13,6 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import okunus
+import portre
 
 W, H, FPS = 1080, 1920, 30
 SOL, GEN, DAR = 64, 952, 824            # sol kenar, üst bölüm genişliği, düğmelerin yanındaki genişlik
@@ -57,7 +59,8 @@ def sar(metin, f, en):
     return out + [satir] if satir else out
 
 
-def sigdir(metin, en, boy_ust, azami, en_kucuk=34, **k):
+@lru_cache(4096)
+def _sigdir(metin, en, boy_ust, azami, en_kucuk=34, **k):
     """Kutuya sığan en büyük yazı: (font, satırlar)."""
     for b in range(azami, en_kucuk - 1, -4):
         f = font(b, **k)
@@ -65,6 +68,11 @@ def sigdir(metin, en, boy_ust, azami, en_kucuk=34, **k):
         if len(s) * b * 1.16 <= boy_ust and all(f.getlength(x) <= en for x in s):
             return f, s
     raise ValueError(f"yazı kutuya sığmıyor: {metin[:60]}")
+
+
+def sigdir(metin, en, boy_ust, azami, en_kucuk=34, **k):
+    f, s = _sigdir(metin, en, boy_ust, azami, en_kucuk, **k)
+    return f, list(s)
 
 
 def ease(p):
@@ -76,7 +84,7 @@ class Sahne:
     """Katmanlar: (görsel, x, y, başlangıç sn, giriş) ve her karede çalışan çizim işlevleri."""
 
     def __init__(self, sure):
-        self.sure, self.katman, self.canli = sure, [], []
+        self.sure, self.konusma, self.katman, self.resim, self.canli = sure, sure, [], [], []
 
     def koy(self, im, x, y, t=0.0, giris="yukari"):
         self.katman.append((im, int(x), int(y), t, giris))
@@ -115,6 +123,8 @@ class Sahne:
                 continue
             dx, dy = (int((1 - p) * 90), 0) if giris == "sagdan" else (0, int((1 - p) * 46))
             kare.paste(im, (x + dx, y + dy), im.getchannel("A").point(lambda a, p=p: int(a * p)))
+        for f in self.resim:      # kareye görsel yapıştıranlar
+            f(kare, t)
         for f in self.canli:
             f(ImageDraw.Draw(kare), t)
 
@@ -227,8 +237,9 @@ RESIM = {"dunya": kure, "rakam": sutunlar, "skor": saha, "karar": belge, "soz": 
 
 def haber(S, s, b, veri, renk):
     k = b["kaynaklar"][s["kaynak"]]
-    f, satir = sigdir(s["baslik"], GEN - 110, 520, 78)
-    boy = 300 + len(satir) * f.size * 1.2
+    kisi = s.get("kisi") if s.get("kisi") in portre.KUNYE else None      # haberin öznesi: gazete fotoğrafı
+    f, satir = sigdir(s["baslik"], GEN - 110 - (300 if kisi else 0), 520, 78)
+    boy = max(300 + len(satir) * f.size * 1.2, 660 if kisi else 0)
     S.koy(kutu(GEN, boy, KAGIT, 18), SOL, 300, 0, "sagdan")
     fk, _ = sigdir(k["ad"], GEN - 110, 90, 68)
     S.yazi(k["ad"], SOL + 54, 334, fk, "#16212B", 0.12)
@@ -243,8 +254,13 @@ def haber(S, s, b, veri, renk):
                 S.koy(kutu(en + 16, f.size * 1.02, renk, 6), sx - 8, y + f.size * 0.12, 1.0 + 0.12 * n, "sil")
             S.yazi(w, sx, y, f, "#16212B", 0.4 + 0.1 * n)
             sx += f.getlength(w + " ")
+    if kisi:
+        import canli
+        S.koy(canli.foto(kisi, 270, 350, 0.40).convert("RGBA"), SOL + GEN - 54 - 270, 512, 0.35, "sagdan")
+        S.yazi(f"Arşiv · {portre.KUNYE[kisi]['yazar'][:22]}", SOL + GEN - 54 - 270, 868, font(20, False, 500), "#7B878D", 0.6)
     y = 300 + boy
-    S.yazi("Başlık Türkçeye uyarlanmıştır", SOL + 54, y - 62, font(28, False, 500), "#7B878D", 0.6)
+    if k.get("ulke") != "Türkiye":
+        S.yazi("Başlık Türkçeye uyarlanmıştır", SOL + 54, y - 62, font(28, False, 500), "#7B878D", 0.6)
     if s.get("not"):
         ff, st = sigdir(s["not"], DAR - 40, 1150 - y, 50, 32, kalin=False, agirlik=600)
         t0 = min(1.6, S.sure * 0.35)
@@ -411,6 +427,7 @@ CIZ = {"kapak": kapak, "haber": haber, "alinti": alinti, "sayi": sayi, "grafik":
 
 
 # ── ortak katman ──
+@lru_cache(8)
 def zemin(renk):
     """Yavaş kayan büyük halkalı zemin (kareden geniş çizilir, her karede farklı yerinden kesilir)."""
     y, x = np.mgrid[0:(H + 200) // 2, 0:(W + 200) // 2].astype(np.float32) * 2
@@ -423,8 +440,8 @@ def zemin(renk):
     return Image.fromarray(np.clip(ana * (1 - k) + vurgu * k, 0, 255).astype(np.uint8)).resize((W + 200, H + 200), Image.BILINEAR)
 
 
-def altyazi(soz, t0, t1, azami=26):
-    """Sözü kısa parçalara böler; süre okunuş uzunluğuyla orantılı → [(başlangıç, bitiş, metin)]"""
+def altyazi(soz, kelime, azami=26):
+    """Sözü kısa parçalara böler. kelime: sözün kelime zamanları → [(başlangıç, bitiş, [(başlangıç, bitiş, kelime)])]"""
     parca = []
     for cumle in re.findall(r".+?(?:[!?:;]|(?<!\d)\.|\d\.(?=\s+[A-ZÇĞİÖŞÜ]|$))(?=\s|$)|.+$", soz):
         kalan = cumle.split()
@@ -433,29 +450,37 @@ def altyazi(soz, t0, t1, azami=26):
             while kalan and (not simdi or n == 1 or len(" ".join(simdi + kalan[:1])) <= min(hedef + 4, azami + 4)):
                 simdi.append(kalan.pop(0))
             if simdi:
-                parca.append(" ".join(simdi))
-    agir = [len(okunus.oku(p)) + (5 if p[-1] in ".!?:;" else 2 if p[-1] == "," else 0) for p in parca]
-    out, t = [], t0
-    for p, a in zip(parca, agir):
-        d = (t1 - t0) * a / sum(agir)
-        out.append((t, t + d, p))
-        t += d
-    return out
+                parca.append(len(simdi))
+    out, i = [], 0
+    for n in parca:
+        k = kelime[i:i + n]
+        out.append([k[0][0] if i else 0.0, k[-1][1] + 0.3, k])
+        i += n
+    for a, b in zip(out, out[1:]):
+        a[1] = b[0]
+    return [tuple(x) for x in out]
 
 
 def olustur(b, veri, sureler, ses, cikti, kareler=()):
-    """sureler: sahne başına (toplam, konuşma) sn. kareler: yalnız bu saniyeleri PNG yazar (ön izleme)."""
-    renk = RENK[b["dizi"]]
+    """sureler: sahne başına (toplam, konuşma[, kelime zamanları]) sn. kareler: yalnız bu saniyeleri PNG yazar (ön izleme)."""
+    import canli
+    renk, lider = RENK[b["dizi"]], b["dizi"] == "soz"
     sahneler, zaman, alt, t = [], [], [], 0.0
-    for s, (top, soz) in zip([*b["sahneler"], {"tip": "kapanis", "soz": b["kapanis_soz"]}], sureler, strict=True):
-        S = Sahne(top)
-        CIZ[s["tip"]](S, s, b, veri, renk)
+    for s, sure in zip([*b["sahneler"], {"tip": "kapanis", "soz": b["kapanis_soz"]}], sureler, strict=True):
+        S = Sahne(sure[0])
+        S.konusma, S.kelime = sure[1], canli.soz_zamani(s["soz"], sure)
+        (canli.CIZ if lider and s["tip"] in canli.CIZ else CIZ)[s["tip"]](S, s, b, veri, renk)
         sahneler.append(S)
         zaman.append(t)
-        if s["tip"] != "kapanis":
-            alt += altyazi(s["soz"], t, t + soz)
-        t += top
-    toplam, z, resim = t, zemin(renk), RESIM[b["dizi"]](renk)
+        if lider and s["tip"] == "alinti" and (g := canli.giris_sozu(s)) is not None:       # alıntının kendisi balonda okunur
+            n = altyazi(g, S.kelime[:len(g.split())]) if g else []
+            alt += [(t + a, t + min(o, S.alinti_ani), [(t + x, t + y, w) for x, y, w in k]) for a, o, k in n]
+        elif s["tip"] != "kapanis":
+            alt += [(t + a, t + o, [(t + x, t + y, w) for x, y, w in k]) for a, o, k in altyazi(s["soz"], S.kelime)]
+        t += sure[0]
+    toplam, z = t, zemin(renk)
+    resim = canli.dalga(renk, canli.zarf(ses, t)) if lider else RESIM[b["dizi"]](renk)
+    zeminler = [zemin(canli.PALET[canli.sozler(b).index(s) % 4]) if lider and s["tip"] == "alinti" else z for s in b["sahneler"]] + [z]      # her liderde başka renk
     ust = Sahne(1)
     ust.yazi(DIZI_AD[b["dizi"]], SOL, 196, font(34), renk)
     ust.yazi(tarih(b["tarih"]), SOL, 240, font(30, False, 500), SOLUK)
@@ -465,11 +490,18 @@ def olustur(b, veri, sureler, ses, cikti, kareler=()):
     def kare(t):
         i = max(j for j, x in enumerate(zaman) if x <= t + 1e-6)
         ox, oy = int(100 + 90 * math.sin(t * 0.16)), int(100 + 90 * math.cos(t * 0.13))
-        k = z.crop((ox, oy, ox + W, oy + H))
+        k = zeminler[i].crop((ox, oy, ox + W, oy + H))
         resim(ImageDraw.Draw(k), t)
         ust.ciz(k, 9)
         sahneler[i].ciz(k, t - zaman[i])
         d, n = ImageDraw.Draw(k), len(sahneler)
+        for j, x in enumerate(zaman[1:], 1):                                          # sahne geçişi: eğik renk perdesi
+            u = (t - x + 0.17) / 0.34
+            if 0 < u < 1:
+                a = W + 100 - u * (W * 2.25 + 300)
+                r = canli.PALET[(j - 1) % 4] if lider and j < n - 2 else renk
+                for q, c in ((0, r), (60, KOYU), (100, r)):
+                    d.polygon(((a + q + 80, 0), (a + W * 1.25 + 80, 0), (a + W * 1.25 - 80, H), (a + q - 80, H)), fill=c)
         en = (GEN - 10 * (n - 1)) / n
         for j in range(n):
             x, p = SOL + j * (en + 10), min(1, max(0, (t - zaman[j]) / sahneler[j].sure))
@@ -478,10 +510,15 @@ def olustur(b, veri, sureler, ses, cikti, kareler=()):
                 d.rounded_rectangle((x, 156, x + max(8, en * p), 164), 4, fill=BEYAZ)
         for a, o, m in alt:
             if a <= t < o and sahneler[i] is not sahneler[-1]:
-                f, st = sigdir(m, DAR - 60, 80, 56, 30, kalin=False, agirlik=700)
+                f, st = sigdir(" ".join(w for *_, w in m), DAR - 60, 80, 56, 30, kalin=False, agirlik=700)
                 ge = f.getlength(st[0])
                 d.rounded_rectangle((SOL, 1262, SOL + ge + 56, 1352), 20, fill=BEYAZ)
-                d.text((SOL + 28, 1262 + (90 - f.size * 1.28) / 2), st[0], font=f, fill=KOYU)
+                x, y = SOL + 28, 1262 + (90 - f.size * 1.28) / 2
+                for a2, o2, w in m:                            # okunan kelime renklenir
+                    if a2 <= t < o2:
+                        d.rounded_rectangle((x - 7, y + 2, x + f.getlength(w) + 7, y + f.size * 1.24), 10, fill=renk)
+                    d.text((x, y), w, font=f, fill=KOYU)
+                    x += f.getlength(w + " ")
         return k
 
     if kareler:

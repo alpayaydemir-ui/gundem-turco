@@ -1,13 +1,13 @@
 {
  "dizi": "soz",
- "baslik": "Liderler ne dedi? Erdoğan, Özel, Bahçeli, Dervişoğlu",
- "ozet": "Dört parti genel başkanının 26 ve 27 Aralık'taki açıklamalarından birer cümle, kendi sözleriyle ve kaynaklarıyla.",
+ "baslik": "Liderler ne dedi? Erdoğan, Özel, Bahçeli, Özdağ",
+ "ozet": "Dört parti genel başkanının 25, 26 ve 27 Aralık'taki açıklamalarından birer cümle, kendi sözleriyle ve kaynaklarıyla.",
  "etiketler": [
   "siyaset",
   "Erdoğan",
   "Özgür Özel",
   "Devlet Bahçeli",
-  "Müsavat Dervişoğlu"
+  "Ümit Özdağ"
  ],
  "kaynaklar": [
   {
@@ -35,21 +35,20 @@
    "kanit": "Türkgün gazetesinde yayımlanan barış belgesi"
   },
   {
-   "ad": "BirGün",
+   "ad": "Cumhuriyet",
    "ulke": "Türkiye",
-   "url": "https://www.birgun.net/haber/dervisoglu-iyi-parti-secim-startini-verdi-754310",
-   "tarih": "2026-12-27",
-   "baslik": "Dervişoğlu: İYİ Parti seçim startını verdi",
-   "kanit": "İl başkanları toplantısı kapanış konuşması"
+   "url": "https://www.cumhuriyet.com.tr/siyaset/umit-ozdag-dan-asgari-ucret-tepkisi-maasa-yuzde-30-salataliga-yuzde-62-zam-2568058",
+   "tarih": "2026-12-25",
+   "baslik": "Ümit Özdağ'dan 'asgari ücret' tepkisi: Maaşa yüzde 30, salatalığa yüzde 62 zam!",
+   "kanit": "Sosyal medya açıklaması, 25 Aralık"
   }
  ],
  "sahneler": [
   {
    "tip": "kapak",
-   "baslik": "Dört lider, dört cümle",
-   "vurgu": "dört cümle",
-   "alt": "Hafta sonu kim ne dedi?",
-   "soz": "Dört parti lideri hafta sonu ne dedi? Kendi cümleleriyle."
+   "baslik": "Bir hafta, dört lider, dört gündem",
+   "vurgu": "dört gündem",
+   "soz": "Aynı hafta, dört lider, dört ayrı gündem. Kim sandık dedi, kim pazar filesi?"
   },
   {
    "tip": "alinti",
@@ -59,7 +58,9 @@
    "kaynak": 0,
    "yer": "İzmir",
    "alinti": "'Yarısı Bizden' kampanyamızı İzmir'de de başlatıyoruz.",
-   "soz": "Cumhurbaşkanı Erdoğan İzmir'de evini yenileyeceklere seslendi: 'Yarısı Bizden' kampanyamızı İzmir'de de başlatıyoruz."
+   "soz": "Cumhurbaşkanı Erdoğan'ın gündemi evler: 'Yarısı Bizden' kampanyamızı İzmir'de de başlatıyoruz.",
+   "konu": "ev",
+   "carpici": "Yarısı Bizden"
   },
   {
    "tip": "alinti",
@@ -70,7 +71,9 @@
    "yer": "Kırşehir",
    "gun": "2026-12-26",
    "alinti": "İktidara gelmemiz bir sandık mesafesidir.",
-   "soz": "YENİ Parti Genel Başkanı Özgür Özel, Kırşehir'de seçimi işaret etti: İktidara gelmemiz bir sandık mesafesidir."
+   "soz": "Özgür Özel ise Kırşehir'de sandığı gösterdi: İktidara gelmemiz bir sandık mesafesidir.",
+   "konu": "sandik",
+   "carpici": "bir sandık mesafesidir"
   },
   {
    "tip": "alinti",
@@ -80,30 +83,29 @@
    "kaynak": 2,
    "yer": "Yazılı açıklama",
    "alinti": "İlk adımı atmaya, ilk eli uzatmaya, sorumluluk üstlenmeye talibiz.",
-   "soz": "MHP Genel Başkanı Bahçeli barış çağrısı yaptı: İlk adımı atmaya, ilk eli uzatmaya, sorumluluk üstlenmeye talibiz."
+   "soz": "MHP Genel Başkanı Bahçeli'den barış çağrısı: İlk adımı atmaya, ilk eli uzatmaya, sorumluluk üstlenmeye talibiz.",
+   "konu": "baris",
+   "carpici": "sorumluluk üstlenmeye talibiz"
   },
   {
    "tip": "alinti",
-   "kisi": "Müsavat Dervişoğlu",
-   "gorev": "İYİ Parti Genel Başkanı",
-   "parti": "İYİ Parti",
+   "kisi": "Ümit Özdağ",
+   "gorev": "Zafer Partisi Genel Başkanı",
+   "parti": "Zafer Partisi",
    "kaynak": 3,
-   "yer": "İl başkanları toplantısı",
-   "alinti": "Tarihi kim belirlerse belirlesin, sonucu millet belirleyecek",
-   "soz": "İYİ Parti Genel Başkanı Dervişoğlu da seçimden söz etti: Tarihi kim belirlerse belirlesin, sonucu millet belirleyecek."
+   "yer": "Sosyal medya",
+   "gun": "2026-12-25",
+   "alinti": "Pazara giden emekli, eskiden kilo kilo aldığı sebzeleri artık tane hesabıyla alıyor.",
+   "soz": "Peki ya mutfak? Zafer Partisi Genel Başkanı Özdağ pazarı anlattı: Pazara giden emekli, eskiden kilo kilo aldığı sebzeleri artık tane hesabıyla alıyor.",
+   "konu": "pazar",
+   "carpici": "tane hesabıyla"
   },
   {
    "tip": "baglam",
-   "baslik": "İki lider seçim, iki lider başka gündem",
-   "vurgu": "seçim,",
-   "metin": "Muhalefetin iki lideri sandığı öne çıkardı. Erdoğan ev yenileme desteğini, Bahçeli barış çağrısını anlattı.",
-   "soz": "Özetle muhalefetin iki lideri sandığı, Erdoğan ev yenileme desteğini, Bahçeli barış çağrısını öne çıkardı."
+   "baslik": "Sizin gündeminiz hangisi?",
+   "vurgu": "hangisi?",
+   "metin": "Erdoğan ev yenileme desteğini, Özel seçimi, Bahçeli barışı, Özdağ gıda fiyatlarını öne çıkardı.",
+   "soz": "Ev, seçim, barış, geçim. Sizin gündeminiz hangisi? Yorumlara yazın."
   }
- ],
- "okunus": {
-  "MHP": "me he pe",
-  "AK Parti": "ak parti",
-  "YENİ Parti": "Yeni Parti",
-  "İYİ Parti": "İyi Parti"
- }
+ ]
 }

@@ -55,14 +55,43 @@ class Akis(unittest.TestCase):
 @unittest.skipUnless(CIZIM, "numpy/pillow yok")
 class Cizim(unittest.TestCase):
     def test_altyazi_butun_kelimeler_sirayla_ve_bosluksuz(self):
+        import canli
         import video
         soz = "Fenerbahçe ise 28 puanla 6. sırada. Dolar 51,55 lira: artış sürüyor, ama yavaş."
-        p = video.altyazi(soz, 2.0, 8.0)
+        p = [(a, o, " ".join(w for *_, w in k)) for a, o, k in video.altyazi(soz, canli.kelimeler(soz, 0.0, 6.0))]
         self.assertEqual(" ".join(m for _, _, m in p), soz)
-        self.assertEqual((p[0][0], round(p[-1][1], 6)), (2.0, 8.0))
+        self.assertEqual((p[0][0], round(p[-1][1], 6)), (0.0, 6.3))
         self.assertTrue(all(a[1] == b[0] for a, b in zip(p, p[1:])))
         self.assertIn("6. sırada.", " ".join(m for _, _, m in p if "sırada" in m))
         self.assertLessEqual(max(len(m) for _, _, m in p), 32)
+
+    def test_fotograf_kutuphanesi_lisansli_ve_kunyeli(self):
+        import portre
+        from PIL import Image
+        self.assertEqual({f.name for f in portre.KLASOR.glob("*.jpg")}, {k["dosya"] for k in portre.KUNYE.values()})
+        for kisi, k in portre.KUNYE.items():
+            with self.subTest(kisi):
+                self.assertRegex(k["lisans"], r"^(CC BY(-SA)? [234]\.0|CC0|kamu malı)")
+                self.assertNotRegex(k["lisans"], r"NC|ND")          # ticari kullanıma ve kırpmaya kapalı lisans olmaz
+                self.assertTrue(k["yazar"] and k["yil"] and k["sayfa"].startswith("https://commons.wikimedia.org/"))
+                with Image.open(portre.KLASOR / k["dosya"]) as im:
+                    self.assertGreater(k["odak"][2] * im.height, 120)          # yüz bulanık olmayacak kadar büyük
+        b = json.loads((ORNEK / "soz.json").read_text(encoding="utf-8"))
+        m = uret.meta(b, "2026-12-27")["aciklama"]
+        for k in portre.kisiler(b):
+            self.assertIn(portre.KUNYE[k]["yazar"], m)
+            self.assertIn(portre.KUNYE[k]["sayfa"], m)
+
+    def test_alinti_giris_sozunden_ayrilir_ve_efekt_konusmayi_uzatmaz(self):
+        import canli
+        b = json.loads((ORNEK / "soz.json").read_text(encoding="utf-8"))
+        for s in canli.sozler(b):
+            g = canli.giris_sozu(s)
+            self.assertTrue(g and g.endswith(":"), s["soz"])
+            k = canli.kelimeler(s["soz"], 0, 6.0)
+            self.assertTrue(0.5 < canli.alinti_ani(s, k) < 5.0)
+        x = canli.efekt(b, [(5.0, 4.5)] * (len(b["sahneler"]) + 1), 8000)
+        self.assertTrue(0 < abs(x).max() < 0.2)
 
     def test_her_dizi_cizilir_ve_guvenli_alanda_kalir(self):
         import numpy as np
@@ -117,12 +146,15 @@ class Cizim(unittest.TestCase):
         def motor(m, i):
             denenen.append(i)
             return ton
-        cevap = iter([("bambaşka bir söz", [("söz", 0.5)]), (metin, [("açıkladı.", 0.5)])])
+        uzun = [("MHP", 0.0, 1.2), (" açıkladı.", 1.2, 1.9)]
+        cevap = iter([("bambaşka bir söz", [("söz", 0.5, 0.9)]), (metin, uzun), (metin, [("Merkez", 0.1, 0.4), ("açıkladı.", 0.5, 1.0)])])
         with mock.patch.dict(ses.MOTOR, {"belgesel": motor}), mock.patch.object(ses, "duy", lambda x: next(cevap)):
-            x, b = ses.seslendir(metin, "belgesel")
-        self.assertEqual((denenen, b), ([0, 1], 1.0))
+            x, b, kelime = ses.seslendir(metin, "belgesel")
+        self.assertEqual((denenen, b), ([0, 1, 2], 1.0))          # yanlış okuma ve hecesi uzayan okuma elenir
+        self.assertEqual([w for *_, w in kelime], metin.split())
+        self.assertEqual(sorted(kelime), kelime)
         self.assertLess(len(x), 1.2 * ses.HZ)
-        with mock.patch.dict(ses.MOTOR, {"belgesel": motor}), mock.patch.object(ses, "duy", lambda x: ("alakasız", [("alakasız", 0.1)])), self.assertRaises(RuntimeError):
+        with mock.patch.dict(ses.MOTOR, {"belgesel": motor}), mock.patch.object(ses, "duy", lambda x: ("alakasız", [("alakasız", 0.1, 0.5)])), self.assertRaises(RuntimeError):
             ses.seslendir(metin, "belgesel")
 
     def test_ses_kaydi_yoksa_baska_sese_gecmez(self):

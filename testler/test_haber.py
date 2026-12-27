@@ -89,7 +89,8 @@ class Okunus(unittest.TestCase):
     def test_metin(self):
         for a, b in {"Dolar 51,55 TL": "Dolar elli bir virgül elli beş lira", "%0,08": "yüzde sıfır virgül sıfır sekiz", "1.234,05": "bin iki yüz otuz dört virgül sıfır beş",
                      "2026'da 16. hafta 3-0 bitti": "iki bin yirmi altıda on altıncı hafta üç sıfır bitti", "5,61 trilyon": "beş virgül altmış bir trilyon", "1.000.000": "bir milyon",
-                     "40 kaldı. 2 oldu": "kırk kaldı. iki oldu"}.items():
+                     "40 kaldı. 2 oldu": "kırk kaldı. iki oldu",
+                     "MHP Genel Başkanı, CHP'nin TBMM'deki sözü": "Mehepe Genel Başkanı, Cehepenin Tebememedeki sözü", "AK Parti ve İYİ Parti": "Ak Parti ve İyi Parti", "YSK, NATO": "Yeseka, NATO"}.items():
             self.assertEqual(okunus.oku(a), b)
 
     def test_sira(self):
@@ -134,17 +135,27 @@ class Denetim(unittest.TestCase):
             ("kaynak adı söylenmiyor", lambda b: b["sahneler"].insert(1, {**haber, "soz": "Bir gazete yazdı."}), "kaynağın adı geçmiyor"),
             ("yabancı değil", lambda b: (b.update(dizi="dunya"), b["sahneler"].insert(1, {**haber, "soz": "Merkez Bankası yazdı."})), "yabancı basın değil"),
             ("kopya", lambda b: b["kaynaklar"].append({**yabanci, "baslik": DOLGU}), "olduğu gibi okunuyor"),
-            ("tek parti", lambda b: (b.update(dizi="soz"), b["sahneler"].insert(1, SOZ)), "en az iki ayrı partiden"),
+            ("tek parti", lambda b: (b.update(dizi="soz"), b["sahneler"].insert(1, SOZ)), "en az üç ayrı partiden"),
+            ("sabit konuk yok", lambda b: (b.update(dizi="soz"), b["sahneler"].insert(1, SOZ)), "konuğu eksik: Ümit Özdağ"),
             ("sahipsiz söz", lambda b: b["sahneler"].insert(1, {**SOZ, "soz": "Bir lider konuştu."}), "sözün sahibi geçmiyor"),
             ("uzun alıntı", lambda b: b["sahneler"].insert(1, {**SOZ, "alinti": "kelime " * 31}), "en çok 30 kelime"),
             ("tırnakta alıntı olmayan söz", lambda b: b["sahneler"][3].update(soz="Bakan “böyle bir şey asla olmaz” dedi."), "bir alıntı sahnesinde yok"),
             ("taraf tutan cümlemiz", lambda b: (b["sahneler"].insert(1, SOZ), b["sahneler"][4].update(metin="CHP'nin skandal kararı")), "taraf tutan söz"),
             ("alıntıda hakaret", lambda b: b["sahneler"].insert(1, {**SOZ, "alinti": "Bu şerefsiz karar"}), "süzgeç kirmizi"),
+            ("bilinmeyen konu", lambda b: b["sahneler"].insert(1, {**SOZ, "konu": "uzay"}), "konu şunlardan biri"),
+            ("uydurma çarpıcı söz", lambda b: b["sahneler"].insert(1, {**SOZ, "carpici": "hiç söylemedi"}), "çarpıcı söz alıntının içinde geçmiyor"),
+            ("fotoğrafı olmayan kişi", lambda b: b["sahneler"].insert(1, {**haber, "kisi": "Ali Veli"}), "fotoğraf kütüphanesinde yok"),
+            ("haberde geçmeyen kişi", lambda b: b["sahneler"].insert(1, {**haber, "kisi": "Özgür Özel"}), "kişi haberde geçmiyor"),
+            ("yargı haberinde fotoğraf", lambda b: b["sahneler"].insert(1, {**haber, "kisi": "Özgür Özel", "soz": "Reuters'a göre Özel hakkında dava açıldı."}), "haberine kişi fotoğrafı konmaz"),
             ("bilinmeyen tip", lambda b: b["sahneler"][1].update(tip="film"), "bilinmeyen tip"),
             ("bilinmeyen dizi", lambda b: b.update(dizi="siyaset"), "dizi şunlardan biri"),
         ):
             with self.subTest(ad):
                 self.assertIn(beklenen, self.hata(degis))
+
+    def test_sabit_konugun_yeni_sozu_yoksa_nedeni_yazilir(self):
+        self.assertNotIn("konuğu eksik", self.hata(lambda b: b.update(dizi="soz", konuk_yok={"Ümit Özdağ": "son 14 günde sözü yok"})))
+        self.assertIn("konuğu eksik", self.hata(lambda b: b.update(dizi="soz", konuk_yok={"Ümit Özdağ": ""})))
 
     def test_lider_sert_konusabilir(self):
         self.assertEqual(self.hata(lambda b: b["sahneler"].insert(1, {**SOZ, "soz": f"Yılmaz şöyle dedi: “{SOZ['alinti']}”"})), "")

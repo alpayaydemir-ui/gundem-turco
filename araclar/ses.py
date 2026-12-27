@@ -22,6 +22,7 @@ import suzgec
 
 HZ = 48000
 ESIK, EN_AZ = 0.97, 0.85     # belgesel sesi ESIK'e ulaşana dek yeniden okur; en iyisi EN_AZ'ın altındaysa bölüm durur
+UZAMA = (0.13, 0.26)         # sn/harf sınırı (kısaltma, diğer kelime): hecesi uzayan okuma ("Meheeep") yeniden denenir
 TOHUM = (7, 11, 23, 42, 99)
 CUMLE_ARASI = 0.28           # sn
 
@@ -32,11 +33,16 @@ def coz(veri=None, yol=None):
     return np.frombuffer(p.stdout, np.float32).copy()
 
 
-def kirp(x, esik=0.012):
-    """Baştaki ve sondaki sessizliği atar (40 ms pay bırakır)."""
+def _sinir(x, esik=0.012):
     n = np.flatnonzero(np.abs(x) > esik * max(1e-6, float(np.abs(x).max())) * 4)
     pay = int(0.04 * HZ)
-    return x[max(0, n[0] - pay): n[-1] + pay] if len(n) else x
+    return (max(0, n[0] - pay), n[-1] + pay) if len(n) else (0, len(x))
+
+
+def kirp(x):
+    """Baştaki ve sondaki sessizliği atar (40 ms pay bırakır)."""
+    a, o = _sinir(x)
+    return x[a:o]
 
 
 def edge(metin, deneme, ses="tr-TR-AhmetNeural"):
@@ -81,7 +87,7 @@ def _chatterbox():
 def belgesel_mit(metin, deneme):
     import torch
     torch.manual_seed(TOHUM[deneme])
-    x = _chatterbox().generate(metin, language_id="tr", audio_prompt_path=referans(), cfg_weight=0.4, exaggeration=0.5, temperature=0.7)
+    x = _chatterbox().generate(metin, language_id="tr", audio_prompt_path=referans(), cfg_weight=0.4, exaggeration=0.62, temperature=0.7)
     return _coz_ham(x.squeeze().numpy(), _chatterbox().sr)
 
 
@@ -94,17 +100,53 @@ def _kulak():
     return WhisperModel("small", device="cpu", compute_type="int8")
 
 
+def _harf(metin, ek=None):
+    return re.sub(r"[^a-z]", "", suzgec.duz(okunus.oku(re.sub(r"(?<=[A-ZÇĞİÖŞÜ])\.(?=[A-ZÇĞİÖŞÜ])", "", metin), ek)))
+
+
 def benzerlik(a, b):
     """İki metnin okunuş benzerliği (0–1); noktalama, boşluk ve sayı yazımı farkı sayılmaz."""
-    a, b = (re.sub(r"[^a-z]", "", suzgec.duz(okunus.oku(x))) for x in (a, b))
+    a, b = _harf(a), _harf(b)
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
 def duy(x):
-    """(duyulan metin, [(kelime, başlangıç sn), ...])"""
+    """(duyulan metin, [(kelime, başlangıç sn, bitiş sn), ...])"""
     p = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(HZ), "-ac", "1", "-i", "-", "-f", "f32le", "-ar", "16000", "-"], input=x.tobytes(), capture_output=True, check=True)
     k = [w for s in _kulak().transcribe(np.frombuffer(p.stdout, np.float32), language="tr", beam_size=5, word_timestamps=True)[0] for w in (s.words or [])]
-    return "".join(w.word for w in k), [(w.word, w.start) for w in k]
+    birlesik = []
+    for w in k:                                                   # " M", ".H", ".P" → " M.H.P"
+        if birlesik and not w.word.startswith(" "):
+            birlesik[-1] = (birlesik[-1][0] + w.word, birlesik[-1][1], w.end)
+        else:
+            birlesik.append((w.word, w.start, w.end))
+    return "".join(w.word for w in k), birlesik
+
+
+def agir_kelime(kelime):
+    """En ağır okunan kelime: (sınırın kaç katı, kelime). Cümlenin son kelimesi sayılmaz; oraya sessizlik karışır."""
+    def kat(w, sure):
+        kisaltma = re.match(r"(?:[A-ZÇĞİÖŞÜ]\.?){2,5}(?![a-zçğıöşü])", w.strip())
+        return sure / max(3, len(_harf(w))) / UZAMA[0 if kisaltma else 1]
+    return max(((kat(w, o - a), w.strip()) for w, a, o in kelime[:-1]), default=(0.0, ""))
+
+
+def kelime_zamani(soz, okunan, ek=None):
+    """Anlatımın her kelimesinin gerçek zamanı: [(başlangıç, bitiş, kelime)]. okunan: [(harf sayısı, [(kelime, başlangıç, bitiş)]), ...] (anlatım başından sn)."""
+    hx, sx, yer = [], [], 0.0
+    for harf, kelime in okunan:
+        n = [max(1, len(_harf(w))) for w, _, _ in kelime]
+        for (_, a, o), k in zip(kelime, n):
+            pay = harf * k / sum(n)
+            hx += [yer + 0.001, yer + pay - 0.001]
+            sx += [a, o]
+            yer += pay
+    k = soz.split()
+    n = [max(1, len(_harf(w, ek))) for w in k]
+    u = np.concatenate([[0], np.cumsum(n)]) * (yer / sum(n))
+    bas = np.maximum.accumulate(np.interp(u[:-1] + 0.01, hx, sx))
+    son = np.interp(u[1:] - 0.01, hx, sx)
+    return [(float(a), float(max(a, o)), w) for a, o, w in zip(bas, son, k)]
 
 
 def parcala(metin, en_cok=200, en_az=30):
@@ -127,35 +169,46 @@ def parcala(metin, en_cok=200, en_az=30):
 
 
 def _klonla(metin, motor):
-    """En iyi deneme: (ses, benzerlik, duyulan). İlk tam ve kuyruğu temiz okumada durur."""
+    """En iyi deneme: (ses, benzerlik, duyulan, kelime zamanları, en ağır kelime). İlk tam, kuyruğu temiz ve hecesi uzamamış okumada durur."""
     en_iyi = None
     for i in range(len(TOHUM)):
         x = MOTOR[motor](metin, i)
         duyulan, kelime = duy(x)
-        kesik, artik, bulundu = ses_duzen.kuyruk_kes(x, HZ, ses_duzen.son_kelime_basi(metin, kelime))
+        kesik, artik, bulundu = ses_duzen.kuyruk_kes(x, HZ, ses_duzen.son_kelime_basi(metin, [w[:2] for w in kelime]))
         b, temiz = benzerlik(metin, duyulan), bulundu and artik < ses_duzen.ESIK_DB
-        if en_iyi is None or (b >= ESIK, temiz, b) > en_iyi[0]:
-            en_iyi = ((b >= ESIK, temiz, b), kirp(kesik), duyulan)
-        if b >= ESIK and temiz:
+        ilk = _sinir(x)[0] / HZ + 0.04                             # baştaki sessizlik ilk kelimeye sayılmaz
+        agir = agir_kelime([(w, max(p, ilk), max(q, ilk)) for w, p, q in kelime])
+        puan = (b >= ESIK, temiz, agir[0] <= 1, b)
+        if en_iyi is None or puan > en_iyi[0]:
+            kay = _sinir(kesik)[0] / HZ
+            son = len(kirp(kesik)) / HZ
+            en_iyi = (puan, kirp(kesik), duyulan, [(w, min(son, max(0, p - kay)), min(son, max(0, q - kay))) for w, p, q in kelime], agir)
+        if all(puan[:3]):
             break
-    return en_iyi[1], en_iyi[0][2], en_iyi[2]
+    return en_iyi[1], en_iyi[0][3], *en_iyi[2:]
 
 
 def seslendir(soz, motor, ek=None, denet=True):
-    """(ses, benzerlik). Anlaşılır okunamayan cümle hata verir."""
+    """(ses, benzerlik, kelime zamanları ya da None). Anlaşılır okunamayan cümle hata verir."""
     metin = okunus.oku(soz, ek)
     if not denet:
-        return kirp(MOTOR[motor](metin, 0)), 1.0
+        return kirp(MOTOR[motor](metin, 0)), 1.0, None
     if motor == "edge":      # aynı cümleyi hep aynı okur, yeniden denemek işe yaramaz
         x = kirp(edge(metin, 0))
-        duyulan = duy(x)[0]
-        okunan = [(x, benzerlik(metin, duyulan), duyulan)]
+        duyulan, kelime = duy(x)
+        cumle, okunan = [metin], [(x, benzerlik(metin, duyulan), duyulan, kelime, agir_kelime(kelime))]
     else:
-        okunan = [_klonla(c, motor) for c in parcala(metin)]
+        cumle = parcala(metin)
+        okunan = [_klonla(c, motor) for c in cumle]
     ara = np.zeros(int(CUMLE_ARASI * HZ), np.float32)
     x = np.concatenate([y for o in okunan for y in (ara, o[0])][1:])
     b = min(o[1] for o in okunan)
-    print(f"  ses {b:.2f}  {len(x) / HZ:4.1f} sn  {soz[:60]}" + "".join(f"\n        duyulan: {o[2].strip()}" for o in okunan if o[1] < 0.95), flush=True)
+    print(f"  ses {b:.2f}  {len(x) / HZ:4.1f} sn  {soz[:60]}" + "".join(f"\n        duyulan: {o[2].strip()}" for o in okunan if o[1] < 0.95)
+          + "".join(f"\n        ! ağır okunan kelime: {o[4][1]} (sınırın {o[4][0]:.1f} katı)" for o in okunan if o[4][0] > 1), flush=True)
     if b < EN_AZ:
         raise RuntimeError(f"cümle anlaşılır okunamadı ({b:.2f}): {soz}")
-    return x, b
+    yer, sira = 0.0, []
+    for c, o in zip(cumle, okunan):
+        sira.append((len(_harf(c)), [(w, yer + p, yer + q) for w, p, q in o[3]]))
+        yer += len(o[0]) / HZ + CUMLE_ARASI
+    return x, b, kelime_zamani(soz, sira, ek)
