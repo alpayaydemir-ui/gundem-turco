@@ -6,6 +6,7 @@ Düzen 27.12.2026'da KeyfiZar (`keyfizar-cell/icerik-uretim`) ve OmniFacts (`alp
 ## Temel kurallar (iki kanaldan ortak)
 - Videolar ve bütün yazışma Türkçe; yanıtlar kısa: ne yapıldı, nasıl doğrulandı, kalan risk.
 - **Ücretli araç:** ücretli ya da kullanıma göre faturalanan hiçbir servis, API, model veya paket Alpay'ın açık onayı olmadan eklenmez; ücretsiz yol varsa o seçilir.
+- **Depo herkese açık (Alpay kararı 27.12.2026):** dosyalar, commit mesajları ve Actions günlükleri herkesçe okunur; git geçmişi silinmez. Yayın öncesi gizli kalması gereken hiçbir şey gönderilmez.
 - **Gizlilik:** anahtar, e-posta, Drive kimliği ve referans ses depoya, `meta.json`'a, commit mesajına ya da sohbete yazılmaz.
 - **Doğruluk:** her bilgi web'de doğrulanır, kaynağı yazılır. Doğrulanamayan iddia çıkarılır ya da "iddia / rivayet" diye etiketlenir.
 - **Görsel hakkı:** yalnız ticari yayına açık kaynak (kamu malı, CC0, CC BY/BY-SA); künye açıklamaya yazılır. Gerçek kişinin yapay zekâ yüzü üretilmez.

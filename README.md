@@ -1,6 +1,9 @@
-# gundem-turco (özel)
+# gundem-turco
 
 **Gündem Turco** (@GundemTurco) kanalının videolarını YouTube'a otomatik yükleyen depo.
+
+**Bu depo herkese açıktır** (Alpay kararı 27.12.2026: Actions ücretsiz çalışsın diye). Gönderilen video yayın saatinden önce de
+görülebilir, depodan çıkarılsa bile git geçmişinde kalır. YouTube anahtarları GitHub Secrets'tadır, görünmez.
 
 ## Nasıl çalışır?
 1. Her video kendi klasörüne konur: `videolar/<sıra>-<ad>/video.mp4` + `meta.json` (şablon: `araclar/ornek-meta.json`).
@@ -25,7 +28,7 @@
 | `eskiyi_gizle` | | Eski sürümün klasör adı; yenisi yüklenince liste dışı yapılır. |
 
 ## Bir kerelik kurulum
-1. GitHub'da özel depo aç, `main`'i gönder.
+1. ✅ GitHub deposu açıldı (27.12.2026).
 2. YouTube yetkisini al (tarayıcı açılır, **Gundem Turco** seçilir; değerler ekrana yazılmaz):
 
    ```bash
