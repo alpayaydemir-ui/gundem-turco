@@ -15,7 +15,7 @@ görülebilir, depodan çıkarılsa bile git geçmişinde kalır (günlük haber
 ## Günlük haber hattı
 | İş | Ne yapar |
 |---|---|
-| **Haber topla** (`topla.yml`, günde 6 kez) | kur, lig, Resmî Gazete ve başlıklar → `veri` dalı |
+| **Haber topla** (`topla.yml`, günde 6 kez) | kur, lig, Resmî Gazete ve başlıklar → `veri` dalı; elle açılan videonun görünürlüğü → `yuklenenler.json` (akşam X e-postası: `araclar/x_paylasim.py`) |
 | Claude'un günlük bulut görevi | `araclar/YAZIM.md`'ye göre `gunluk/<tarih>/<dizi>.json` yazar |
 | **Bölümleri üret, gizli yükle** (`uret.yml`) | denetim → alıntı doğrulama → ses → video → YouTube (gizli) |
 

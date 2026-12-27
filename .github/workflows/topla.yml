@@ -37,3 +37,24 @@ jobs:
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$T" | base64 -w0)" push -q --force "https://github.com/$GITHUB_REPOSITORY" veri
         env:
           T: ${{ github.token }}
+
+  gorunurluk:      # YouTube Studio'dan elle açılan videoyu kayda işler; akşam X e-postası buna bakar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth
+      - run: python araclar/x_paylasim.py --tazele
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - run: |
+          git config user.name "yukleyici-bot"
+          git config user.email "yukleyici-bot@users.noreply.github.com"
+          python araclar/kaydi_gonder.py
