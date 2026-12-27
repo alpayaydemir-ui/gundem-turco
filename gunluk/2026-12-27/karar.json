@@ -1,0 +1,65 @@
+{
+ "dizi": "karar",
+ "baslik": "Muradiye afet bölgesi ilan edildi: şimdi ne olacak?",
+ "ozet": "Van'ın Muradiye ilçesi depremlerin ardından genel hayata etkili afet bölgesi ilan edildi. Hasar sonuçları e-Devlet'ten görülebilecek.",
+ "etiketler": [
+  "Van",
+  "Muradiye",
+  "afet bölgesi",
+  "deprem",
+  "e-Devlet"
+ ],
+ "okunus": {
+  "e-Devlet": "e devlet"
+ },
+ "kaynaklar": [
+  {
+   "ad": "TRT Haber",
+   "ulke": "Türkiye",
+   "url": "https://www.trthaber.com/haber/gundem/muradiye-genel-hayata-etkili-afet-bolgesi-ilan-edildi-968030.html",
+   "tarih": "2026-12-27",
+   "baslik": "Muradiye Genel Hayata Etkili Afet Bölgesi ilan edildi",
+   "kanit": "Bakan Yumaklı duyurdu; can kaybı yok; 34 mahallede 318 konteyner kuruldu; hasar tespiti tamamlandı, sonuçlar e-Devlet ve kaymakamlıkta"
+  },
+  {
+   "ad": "BBC Türkçe",
+   "ulke": "Birleşik Krallık",
+   "url": "https://www.bbc.com/turkce/articles/cmgqq2257qq9o",
+   "tarih": "2026-12-27",
+   "baslik": "Van depremleri: Muradiye 'afet bölgesi' ilan edildi",
+   "kanit": "20 ve 21 Aralık'ta 5,7 ve 5,4 büyüklüğünde iki deprem; 19 bin 403 bağımsız bölüm incelendi, 592 konut ağır hasarlı"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "Muradiye afet bölgesi ilan edildi",
+   "vurgu": "afet bölgesi",
+   "alt": "Van, iki depremin ardından",
+   "soz": "Van'ın Muradiye ilçesi afet bölgesi ilan edildi. Kararı Tarım ve Orman Bakanı Yumaklı duyurdu."
+  },
+  {
+   "tip": "sayi",
+   "etiket": "Aralık ayında iki deprem",
+   "deger": "5,7",
+   "birim": "ve ertesi gün 5,4 büyüklüğünde",
+   "alt": "Can kaybı yok",
+   "soz": "İlçede 20 Aralık'ta 5,7, ertesi gün 5,4 büyüklüğünde iki deprem oldu. Can kaybı yok."
+  },
+  {
+   "tip": "sayi",
+   "etiket": "Ağır hasarlı konut",
+   "deger": "592",
+   "birim": "konut",
+   "alt": "Hasar en çok kırsaldaki kerpiç evlerde ve ahırlarda",
+   "soz": "BBC Türkçe'nin aktardığı bakanlık verisine göre 592 konut ağır hasarlı."
+  },
+  {
+   "tip": "baglam",
+   "baslik": "Hasar sonucu nereden öğrenilecek?",
+   "vurgu": "nereden öğrenilecek?",
+   "metin": "e-Devlet'ten ve kaymakamlıktaki listelerden. İlçede 318 konteyner kuruldu.",
+   "soz": "Evi hasar görenler sonucu e-Devlet'ten ve kaymakamlıktaki listelerden görebilecek. 318 konteynerin kurulumu da tamamlandı."
+  }
+ ]
+}

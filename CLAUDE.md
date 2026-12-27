@@ -1,6 +1,6 @@
 # CLAUDE.md — Gündem Turco (@GundemTurco)
 
-Türkçe YouTube kanalı (kanal kimliği `UC0MU-PFyRlFufnW1KyZ1Y6g`). Yükleme düzeni ve kurulum: `README.md`.
+Türkçe YouTube kanalı (kanal kimliği `UC0MU-PFyRlFufnW1KyZ1Y6g`). Yükleme düzeni ve kurulum: `README.md`. Yayın kuralları: `YAYIN_ILKELERI.md`. Günlük yazım: `araclar/YAZIM.md`.
 Düzen 27.12.2026'da KeyfiZar (`keyfizar-cell/icerik-uretim`) ve OmniFacts (`alpayaydemir-ui/SonyBraviaVH1`) depolarından alındı.
 
 ## Temel kurallar (iki kanaldan ortak)
@@ -20,6 +20,13 @@ Video betikleri buraya kopyalanmaz; gerektiğinde KeyfiZar deposu geçici klasö
 `arac_kutuphanesi.md` (önce Bölüm 0), `.claude/skills/cinematic-film`, `hyperframes`, `sablonlar/`.
 `marka.py` ve `kalite_kontrol.py` içinde `MARKA = "KeyfiZar"` sabittir: bu kanalda kullanmadan önce değiştirilmelidir.
 
+## Günlük akış (hepsi bulutta, bilgisayar kapalıyken de çalışır)
+1. `topla.yml` günde 6 kez resmî verileri ve başlıkları `veri` dalına koyar.
+2. Claude'un günlük bulut görevi `araclar/YAZIM.md`'ye göre `gunluk/<tarih>/*.json` yazar ve gönderir.
+3. `uret.yml` denetler, seslendirir, videoyu çizer ve YouTube'a **gizli** yükler. Video depoya girmez.
+- Yayına açma kararı Alpay'ındır. `araclar/uret.py` içindeki `"gizlilik": "private"` onsuz değiştirilmez.
+- Yeni ülke: `ulkeler/<kod>.json`; konular o ülkede yaşayanın merakına göre (`ilgi`). İngilizce yayınlar ayrı kanalda olacak (karar bekliyor).
+- Aşırı sansür yok (Alpay 27.12.2026): zor konu atlanmaz, koşuluyla yazılır.
+
 ## Henüz karar verilmedi (Alpay'a sorulur, varsayılmaz)
-Konu ve biçim (short/uzun) · yayın sıklığı ve saati · anlatıcı sesi · marka yazımı (YouTube'da `Gundem Turco`, Alpay'ın yazışında `Gündem Turco`) · stil kuralı · haftalık otomatik parti.
-Sıklık belli olunca KeyfiZar'daki günlük kontrol (`saglik.py`) ve haftalık analiz (`analiz.py`) eklenir; şimdi eklenirse boş kanal için her gün uyarı açar.
+Anlatıcı sesi · yayın saati ve herkese açma günü · marka yazımı (YouTube'da `Gundem Turco`, videolarda `Gündem Turco`) · düzeltme talepleri için iletişim adresi · haftalık uzun video.

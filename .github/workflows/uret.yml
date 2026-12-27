@@ -1,0 +1,111 @@
+name: Bölümleri üret, gizli yükle
+# gunluk/<tarih>/<dizi>.json gelince: denetim → ses → video → YouTube (gizli). Video depoya girmez.
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["gunluk/**"]
+  workflow_dispatch:
+    inputs:
+      bolum:
+        description: "Örnek: gunluk/2026-12-27/rakam.json (boşsa bekleyenler)"
+        type: string
+        default: ""
+      ses:
+        type: choice
+        options: [edge, emel, chatterbox]
+        default: edge
+      yukle:
+        description: "YouTube'a gizli yükle (kapalıysa video 1 günlük dosya olarak kalır)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: youtube-yukle
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DAL: ${{ github.ref_name }}
+      BOLUM: ${{ inputs.bolum }}
+      SES: ${{ inputs.ses }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main      # kod hep main'den; yazım dalından yalnız gunluk/ alınır
+      - name: Yazım dalındaki bölümleri al
+        if: github.ref_name != 'main'
+        run: |
+          git fetch -q --depth 1 origin "$DAL"
+          git checkout FETCH_HEAD -- gunluk
+          git reset -q
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: gereksinim.txt
+      - name: Testler
+        run: python -m unittest discover -s testler
+      - name: Bağımlılıklar
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q -r gereksinim.txt
+          if [ "$SES" = chatterbox ]; then pip install -q "chatterbox-tts==0.1.7" "setuptools<81" --extra-index-url https://download.pytorch.org/whl/cpu; fi
+      - name: Çizim ve ses testleri
+        run: python -m unittest testler.test_uret
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ inputs.ses == 'chatterbox' && 'chatterbox-0.1.7' || 'whisper' }}-small
+      - name: Üret
+        id: uret
+        continue-on-error: true      # biri düşerse diğerleri yine yüklenir; iş sonda kırmızı olur
+        run: |
+          if [ -n "$BOLUM" ]; then
+            [[ "$BOLUM" =~ ^gunluk/20[0-9-]{8}/[a-z]+\.json$ ]] || { echo "geçersiz yol"; exit 1; }
+            python araclar/uret.py "$BOLUM" ${SES:+--ses "$SES"}
+          else
+            python araclar/uret.py --bekleyen ${SES:+--ses "$SES"}
+          fi
+      - name: Örneği dosya olarak bırak
+        if: github.event_name == 'workflow_dispatch' && !inputs.yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ornek-${{ inputs.ses }}-${{ github.run_id }}
+          path: videolar/*/video.mp4
+          retention-days: 1
+      - name: Üretilen bölümleri main'e yaz
+        if: github.event_name == 'push' || inputs.yukle
+        run: |
+          git config user.name "yukleyici-bot"
+          git config user.email "yukleyici-bot@users.noreply.github.com"
+          for v in videolar/20*/video.mp4; do
+            [ -e "$v" ] || continue
+            k=$(basename "$(dirname "$v")"); git add "gunluk/${k:0:10}/${k:11}.json" "gunluk/${k:0:10}/veri.json"
+          done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Günün bölümleri"
+          for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Gizli yükle
+        if: github.event_name == 'push' || inputs.yukle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python araclar/yukle.py
+      - name: Yükleme kaydı
+        if: always() && (github.event_name == 'push' || inputs.yukle)
+        run: |
+          git config user.name "yukleyici-bot"
+          git config user.email "yukleyici-bot@users.noreply.github.com"
+          python araclar/kaydi_gonder.py
+      - name: Hata varsa işi kırmızı göster
+        if: steps.uret.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,91 @@
+{
+ "dizi": "dunya",
+ "baslik": "Dünya basını bu hafta Türkiye için ne yazdı?",
+ "ozet": "Financial Times, Tagesschau ve Archaeology Magazine'in Türkiye haberleri, kısaltılarak ve kaynak gösterilerek.",
+ "etiketler": [
+  "dünya basını",
+  "Türkiye",
+  "Avrupa Birliği",
+  "İstanbul",
+  "Adıyaman"
+ ],
+ "okunus": {
+  "Made in Europe": "meyd in yurop",
+  "Archaeology Magazine": "Arkeoloji dergisi"
+ },
+ "kaynaklar": [
+  {
+   "ad": "Financial Times",
+   "ulke": "Birleşik Krallık",
+   "url": "https://www.ft.com/content/8e56e6db-2f32-4ba7-ae63-ffeb0b027232",
+   "tarih": "2026-12-16",
+   "baslik": "Turkey threatens retaliation against 'Made in Europe' rules",
+   "kanit": "AB'nin Made in Europe kurallarının sanayiye ağır zarar vereceği kaygısı; Erdoğan konuyu Merz ve Macron'a iletti"
+  },
+  {
+   "ad": "Tagesschau",
+   "ulke": "Almanya",
+   "url": "https://www.tagesschau.de/ausland/asien/weihnachten-istanbul-100.html",
+   "tarih": "2026-12-21",
+   "baslik": "Wenn der \"Weihnachtsmarkt\" in Istanbul lockt",
+   "kanit": "İstanbul'da kilise avlusundaki pazar turistleri şaşırtıyor; Türkiye'de kutlanan yılbaşı"
+  },
+  {
+   "ad": "Archaeology Magazine",
+   "ulke": "ABD",
+   "url": "https://archaeology.org/news/2026/12/23/portrait-sculpture-uncovered-in-ancient-city-of-perre/",
+   "tarih": "2026-12-23",
+   "baslik": "Portrait Sculpture Uncovered in Ancient City of Perre",
+   "kanit": "Adıyaman, antik Perre: Roma dönemi kireç taşı portre; kısa saç, tıraşlı yüz, belirgin çene"
+  },
+  {
+   "ad": "Avrupa Komisyonu",
+   "ulke": "AB",
+   "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/turkiye_en",
+   "tarih": "2026-12-27",
+   "arka_plan": true,
+   "baslik": "EU trade relations with Türkiye",
+   "kanit": "2025'te Türkiye'nin mal ihracatının %42,7'si AB'ye gitti"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "Dünya basını Türkiye için ne yazdı?",
+   "vurgu": "Türkiye için",
+   "alt": "Üç ülke, üç başlık",
+   "soz": "Dünya basını Türkiye için ne yazdı? Üç ülke, üç başlık."
+  },
+  {
+   "tip": "haber",
+   "kaynak": 0,
+   "baslik": "Türkiye, “Made in Europe” kurallarına karşılık vereceğini söyledi",
+   "vurgu": "karşılık vereceğini",
+   "not": "Kaygı: Avrupa'nın planı Türk sanayisine ağır zarar verebilir.",
+   "soz": "Financial Times'a göre Ankara, Avrupa'nın Made in Europe kurallarına karşılık verebilir. Kaygı, sanayinin ağır zarar görmesi."
+  },
+  {
+   "tip": "haber",
+   "kaynak": 1,
+   "baslik": "İstanbul'daki “Noel pazarı” turistleri şaşırtıyor",
+   "vurgu": "şaşırtıyor",
+   "not": "Kutlanan aslında Noel değil, yılbaşı.",
+   "soz": "Alman Tagesschau İstanbul'daki yılbaşı pazarını yazdı. Turistler onu Noel pazarı sanıp şaşırıyor."
+  },
+  {
+   "tip": "haber",
+   "kaynak": 2,
+   "baslik": "Adıyaman'da Roma döneminden bir yüz bulundu",
+   "vurgu": "bir yüz",
+   "not": "Kireç taşı portre, antik Perre kentinde ortaya çıktı.",
+   "soz": "Archaeology Magazine ise Adıyaman'da bulunan, Roma döneminden kalma bir portre heykeli anlattı."
+  },
+  {
+   "tip": "baglam",
+   "baslik": "İhracatın %42,7'si Avrupa'ya gidiyor",
+   "vurgu": "%42,7'si",
+   "metin": "Bu yüzden Avrupa'nın sanayi kuralları, Türkiye'deki fabrikayı ve işçiyi doğrudan ilgilendiriyor.",
+   "soz": "Bizi en çok ilgilendiren ilki: Türkiye'nin ihracatının %42,7'si Avrupa Birliği'ne gidiyor."
+  }
+ ]
+}

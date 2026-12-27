@@ -1,0 +1,70 @@
+{
+ "dizi": "rakam",
+ "baslik": "Dolar ve euro bir yılda ne kadar arttı?",
+ "ozet": "Merkez Bankası'nın gösterge kurlarına göre dolar ve euronun bir yıllık değişimi ve bunun günlük hayata etkisi.",
+ "etiketler": [
+  "dolar",
+  "euro",
+  "kur",
+  "ekonomi",
+  "Merkez Bankası"
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Merkez Bankası",
+   "ulke": "Türkiye",
+   "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
+   "tarih": "2026-12-25",
+   "baslik": "Gösterge niteliğindeki döviz kurları",
+   "kanit": "25.12.2026 satış: dolar 51,5492, euro 55,17; 25.12.2025 satış: dolar 42,84, euro 50,45"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "Dolar bir yılda ne kadar arttı?",
+   "vurgu": "bir yılda",
+   "buyuk": "51,55 TL",
+   "alt": "Geçen yıl bugünlerde 42,84 liraydı",
+   "soz": "Dolar geçen yıl bugünlerde 42,84 liraydı. Şimdi 51,55 lira."
+  },
+  {
+   "tip": "sayi",
+   "etiket": "Dolar, son bir yılda",
+   "deger": "%20,32",
+   "birim": "artış",
+   "alt": "Merkez Bankası gösterge satış kuru, 25 Aralık",
+   "soz": "Merkez Bankası'nın gösterge kuruna göre bir yıllık artış %20,32."
+  },
+  {
+   "tip": "grafik",
+   "seri": "usd",
+   "baslik": "Doların son haftaları",
+   "soz": "Son bir aydaki artış ise %1,72. Yani yükseliş sürüyor ama adım adım."
+  },
+  {
+   "tip": "cubuk",
+   "etiket": "Bir yılda hangisi daha çok arttı?",
+   "satirlar": [
+    [
+     "Dolar",
+     20.32,
+     "%20,32"
+    ],
+    [
+     "Euro",
+     9.37,
+     "%9,37"
+    ]
+   ],
+   "soz": "Euro daha sakin: bir yılda %9,37 arttı ve 55,17 liraya geldi."
+  },
+  {
+   "tip": "baglam",
+   "baslik": "Cebe nasıl yansır?",
+   "vurgu": "Cebe",
+   "metin": "Telefon, akaryakıt, ilaç ham maddesi: dövizle alınan ürünlerin maliyeti kurla birlikte artar.",
+   "soz": "Bu neden önemli? Telefon, akaryakıt, ilaç ham maddesi gibi dövizle alınan ürünlerin maliyeti, kurla birlikte artıyor."
+  }
+ ]
+}

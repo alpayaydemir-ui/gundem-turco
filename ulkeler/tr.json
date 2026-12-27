@@ -1,0 +1,20 @@
+{
+ "ad": "Gündem Turco", "dil": "tr", "ses": "edge",
+ "akis": {
+  "ekonomi": [["TRT Haber", "https://www.trthaber.com/ekonomi_articles.rss", false], ["NTV", "https://www.ntv.com.tr/ekonomi.rss", false],
+   ["Bloomberg HT", "https://www.bloomberght.com/rss", false], ["Anadolu Ajansı", "https://www.aa.com.tr/tr/rss/default?cat=ekonomi", false]],
+  "karar": [["TRT Haber", "https://www.trthaber.com/gundem_articles.rss", false], ["Anadolu Ajansı", "https://www.aa.com.tr/tr/rss/default?cat=guncel", false],
+   ["BBC Türkçe", "https://feeds.bbci.co.uk/turkce/rss.xml", false], ["DW Türkçe", "https://rss.dw.com/rdf/rss-tur-all", false], ["Euronews Türkçe", "https://tr.euronews.com/rss", false]],
+  "spor": [["TRT Haber", "https://www.trthaber.com/spor_articles.rss", false], ["Anadolu Ajansı", "https://www.aa.com.tr/tr/rss/default?cat=spor", false]],
+  "dunya": [["Financial Times", "https://www.ft.com/turkey?format=rss", false], ["Archaeology Magazine", "https://www.archaeology.org/feed", true],
+   ["Deutsche Welle", "https://rss.dw.com/rdf/rss-en-all", true], ["Tagesschau", "https://www.tagesschau.de/ausland/index~rss2.xml", true],
+   ["BBC", "https://feeds.bbci.co.uk/news/business/rss.xml", true], ["BBC", "https://feeds.bbci.co.uk/news/world/europe/rss.xml", true],
+   ["New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", true], ["Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", true],
+   ["Le Monde", "https://www.lemonde.fr/en/international/rss_full.xml", true], ["France 24", "https://www.france24.com/en/europe/rss", true],
+   ["Al-Monitor", "https://www.al-monitor.com/rss", true], ["CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19794221", true]]
+ },
+ "gun": {"ekonomi": 2, "karar": 2, "spor": 2, "dunya": 7},
+ "ulke_kalibi": "\\b(Turkey|TURKEY|T[üu]rkiye|Turkish|[Iİ]stanbul|Ankara|[Iİ]zmir|Antalya|Anatolia\\w*|Cappadocia|Türkei|[Tt]ürkisch\\w*)\\b",
+ "gdelt": "(turkey OR turkiye OR istanbul) (economy OR tourism OR archaeology OR exports OR football) sourcelang:english -sourcecountry:TU",
+ "ilgi": "asgari ucret|emekli|maas|zam(mi|lar|li|landi)?\\b|fatura|dogal ?gaz|elektrik|akaryakit|benzin|motorin|kira(ci|lik|lar|da|si)?\\b|konut|tapu|aidat|vergi|kredi|faiz|enflasyon|altin|dolar|euro|market|gida|et fiyat|ekmek|ulasim|bilet|sinav|tatil|saglik|ilac|sgk|prim|issizlik|vize|galatasaray|fenerbahce|besiktas|trabzonspor|milli (takim|sporcu)|voleybol"
+}

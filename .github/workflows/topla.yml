@@ -1,0 +1,39 @@
+name: Haber topla
+# Resmî verileri ve aday başlıkları "veri" dalına koyar (geçmişsiz tek commit). Günde 6 kez: cron gecikse de günlük yazım taze veri bulur.
+
+on:
+  schedule:
+    - cron: "11 3,7,10,13,16,19 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: topla
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python araclar/topla.py
+      - name: veri dalına gönder
+        run: |
+          mkdir -p "$RUNNER_TEMP/veri"
+          python araclar/veri_dali.py "$RUNNER_TEMP/veri"
+          cd "$RUNNER_TEMP/veri"
+          git init -q -b veri
+          git config user.name "yukleyici-bot"
+          git config user.email "yukleyici-bot@users.noreply.github.com"
+          git add . && git commit -q -m "Günün verisi"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$T" | base64 -w0)" push -q --force "https://github.com/$GITHUB_REPOSITORY" veri
+        env:
+          T: ${{ github.token }}

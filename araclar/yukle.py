@@ -26,7 +26,7 @@ SONUC = KOK / "sonuc.json"
 
 ZORUNLU = ("baslik", "aciklama")
 KANAL_ID = "UC0MU-PFyRlFufnW1KyZ1Y6g"   # @GundemTurco: anahtar başka bir kanala aitse hiçbir işlem yapılmaz
-KATEGORI = {"haber": "25", "egitim": "27", "eglence": "24", "insanlar": "22", "komedi": "23"}
+KATEGORI = {"haber": "25", "spor": "17", "egitim": "27", "eglence": "24", "insanlar": "22", "komedi": "23"}
 GIZLILIK = ("public", "private", "unlisted")
 TURLER = ("short", "video")   # short: dikey ≤60 sn · video: yatay 16:9, 60 sn üstü
 
