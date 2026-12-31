@@ -1,0 +1,83 @@
+{
+ "dizi": "rakam",
+ "baslik": "Gas prices just fell for the 14th week in a row",
+ "ozet": "The US average for regular gas was $3.32 a gallon on December 28, 2026, down $1.16 from its September peak but still 51 cents above a year earlier.",
+ "etiketler": [
+  "gas prices",
+  "gasoline",
+  "EIA",
+  "California"
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "Gas fell 14 weeks in a row",
+   "vurgu": "14 weeks",
+   "buyuk": "$3.32",
+   "alt": "Regular, US average per gallon, December 28",
+   "soz": "Gas prices just fell for the 14th week in a row."
+  },
+  {
+   "tip": "grafik",
+   "seri": "benzin",
+   "baslik": "Regular gas in 2026",
+   "soz": "This is 2026 in one line. In January, a gallon of regular cost $2.80. By May, $4.50. Now, the average is $3.32."
+  },
+  {
+   "tip": "sayi",
+   "etiket": "Filling a 15-gallon tank",
+   "deger": "$17.40",
+   "birim": "less than in September",
+   "alt": "A gallon is $1.16 cheaper than on September 21.",
+   "soz": "Filling a 15-gallon tank now costs $17.40 less than at the September peak."
+  },
+  {
+   "tip": "cubuk",
+   "etiket": "Regular gas by state",
+   "satirlar": [
+    [
+     "California",
+     4.99,
+     "$4.99"
+    ],
+    [
+     "New York",
+     3.46,
+     "$3.46"
+    ],
+    [
+     "Florida",
+     3.24,
+     "$3.24"
+    ],
+    [
+     "Texas",
+     2.85,
+     "$2.85"
+    ],
+    [
+     "Ohio",
+     2.78,
+     "$2.78"
+    ]
+   ],
+   "soz": "But it depends on where you live. California still pays $4.99. Ohio, just $2.78."
+  },
+  {
+   "tip": "baglam",
+   "baslik": "Cheaper, but not cheap",
+   "vurgu": "not cheap",
+   "metin": "Regular is still 51 cents a gallon more expensive than last December.",
+   "soz": "Why does it matter? Even after this drop, drivers pay 51 cents more per gallon than a year ago."
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "US Energy Information Administration",
+   "url": "https://www.eia.gov/petroleum/gasdiesel/",
+   "tarih": "2026-12-29",
+   "baslik": "Gasoline and Diesel Fuel Update",
+   "kanit": "Regular, 12/28/26: U.S. 3.318 ($3.32), 0.507 above a year ago (51 cents), 14th straight weekly decline; California 4.986 ($4.99), New York 3.457 ($3.46), Florida 3.242 ($3.24), Texas 2.848 ($2.85), Ohio 2.782 ($2.78). Peak 09/21/26 4.478; difference 1.160 ($1.16); 15 gallons x 1.16 = $17.40. 01/05/26 2.796 ($2.80); 05/11/26 4.500 ($4.50)"
+  }
+ ]
+}

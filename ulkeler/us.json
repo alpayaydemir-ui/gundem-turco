@@ -1,0 +1,13 @@
+{
+ "ad": "ABD (kanal adı bekliyor)", "dil": "en", "ses": "belgesel-mit",
+ "dizi": {"rakam": "America by the Numbers"},
+ "kapanis": "Sources are in the description.", "marka": ["AMERICA", "BY THE NUMBERS"], "etiket": ["US economy", "cost of living"], "kare_etiket": "#economy #costofliving",
+ "kelime": [55, 115], "edge": "en-US-AndrewNeural", "kokoro": "am_michael", "saat_dilimi": "America/New_York",
+ "resmi": ["gov", "federalreserve.gov", "stlouisfed.org", "freddiemac.com", "fanniemae.com"],
+ "devlet": ["gov"],
+ "yerli": [],
+ "akis": {}, "gun": {},
+ "ulke_kalibi": "(?i)\\b(U\\.?S\\.?|America\\w*|United States)\\b",
+ "gdelt": "",
+ "ilgi": "(?i)\\b(gas(oline)?|grocer\\w*|egg|beef|coffee|food|rent\\w*|mortgage|hous(e|ing)|home price|wage|pay(check)?|salary|minimum wage|social security|medicare|insurance|electric\\w*|utility bill|tax\\w*|tariff|inflation|jobs?|layoffs?|credit card|student loan)"
+}

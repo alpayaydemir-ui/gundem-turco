@@ -2,6 +2,7 @@
 
   belgesel-mit  Varsayılan: belgesel sesi, Chatterbox Multilingual ile (MIT lisansı, ticari kullanıma açık)
   belgesel      Belgesel sesi, yedek: XTTS v2 ile (KeyfiZar'ın düzeni). XTTS lisansı ticari kullanıma kapalıdır.
+  kokoro        Hazır Amerikan anlatıcı sesi (Kokoro-82M, Apache 2.0, ticari kullanıma açık); yalnız İngilizce
   edge          Microsoft Edge okuma sesi (yedek; saniyeler sürer)
 
 Belgesel sesinin kaydı depoya konmaz: bulutta SES_REF_* gizli anahtarlarından gelir (SES_REF = dosya yolu), bilgisayarda masaüstünden okunur.
@@ -16,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
+import dil
 import okunus
 import ses_duzen
 import suzgec
@@ -45,11 +47,11 @@ def kirp(x):
     return x[a:o]
 
 
-def edge(metin, deneme, ses="tr-TR-AhmetNeural"):
+def edge(metin, deneme):
     import edge_tts
 
     async def al():
-        return b"".join([p["data"] async for p in edge_tts.Communicate(metin, ses, rate="+6%").stream() if p["type"] == "audio"])
+        return b"".join([p["data"] async for p in edge_tts.Communicate(metin, dil.u("edge"), rate="+6%").stream() if p["type"] == "audio"])
     return coz(asyncio.run(al()))
 
 
@@ -74,7 +76,7 @@ def belgesel(metin, deneme):
     import torch
     torch.manual_seed(TOHUM[deneme])
     with torch.inference_mode():
-        x = _xtts().tts(text=metin, speaker_wav=referans(), language="tr", split_sentences=False, temperature=0.6, repetition_penalty=5.0)
+        x = _xtts().tts(text=metin, speaker_wav=referans(), language=dil.dil(), split_sentences=False, temperature=0.6, repetition_penalty=5.0)
     return _coz_ham(x, 24000)
 
 
@@ -87,11 +89,23 @@ def _chatterbox():
 def belgesel_mit(metin, deneme):
     import torch
     torch.manual_seed(TOHUM[deneme])
-    x = _chatterbox().generate(metin, language_id="tr", audio_prompt_path=referans(), cfg_weight=0.4, exaggeration=0.62, temperature=0.7)
+    x = _chatterbox().generate(metin, language_id=dil.dil(), audio_prompt_path=referans(), cfg_weight=0.4, exaggeration=0.62, temperature=0.7)
     return _coz_ham(x.squeeze().numpy(), _chatterbox().sr)
 
 
-MOTOR = {"belgesel": belgesel, "belgesel-mit": belgesel_mit, "edge": edge}
+@lru_cache(1)
+def _kokoro():
+    from kokoro import KPipeline
+    return KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+
+
+def kokoro(metin, deneme):
+    """Aynı cümleyi hep aynı okur; yeniden denemede hız biraz değişir."""
+    hiz = (1.0, 0.97, 1.03, 0.94, 1.06)[deneme]
+    return _coz_ham(np.concatenate([np.asarray(p.audio) for p in _kokoro()(metin, voice=dil.u("kokoro"), speed=hiz)]), 24000)
+
+
+MOTOR = {"belgesel": belgesel, "belgesel-mit": belgesel_mit, "kokoro": kokoro, "edge": edge}
 
 
 @lru_cache(1)
@@ -113,7 +127,7 @@ def benzerlik(a, b):
 def duy(x):
     """(duyulan metin, [(kelime, başlangıç sn, bitiş sn), ...])"""
     p = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(HZ), "-ac", "1", "-i", "-", "-f", "f32le", "-ar", "16000", "-"], input=x.tobytes(), capture_output=True, check=True)
-    k = [w for s in _kulak().transcribe(np.frombuffer(p.stdout, np.float32), language="tr", beam_size=5, word_timestamps=True)[0] for w in (s.words or [])]
+    k = [w for s in _kulak().transcribe(np.frombuffer(p.stdout, np.float32), language=dil.dil(), beam_size=5, word_timestamps=True)[0] for w in (s.words or [])]
     birlesik = []
     for w in k:                                                   # " M", ".H", ".P" → " M.H.P"
         if birlesik and not w.word.startswith(" "):

@@ -1,5 +1,11 @@
 {
  "ad": "Gündem Turco", "dil": "tr", "ses": "belgesel-mit",
+ "dizi": {"dunya": "Dünya Türkiye'yi Nasıl Yazdı?", "rakam": "Rakamla Türkiye", "skor": "Skor Masası", "karar": "Bugün Ne Karar Alındı?", "soz": "Kim Ne Dedi?"},
+ "kapanis": "Kaynaklar açıklamada. Gündem Turco.", "marka": ["GÜNDEM", "TURCO"], "etiket": ["Gündem Turco"], "kare_etiket": "#GündemTurco #haber",
+ "kelime": [55, 115], "edge": "tr-TR-AhmetNeural", "saat_dilimi": "Europe/Istanbul",
+ "resmi": ["gov.tr", "tff.org", "uefa.com", "fifa.com", "tvf.org.tr", "tbf.org.tr", "koeri.boun.edu.tr", "europa.eu", "un.org", "worldbank.org", "imf.org", "oecd.org"],
+ "devlet": ["gov.tr"],
+ "yerli": ["tr", "aa.com.tr", "trthaber.com", "bloomberght.com", "hurriyetdailynews.com", "dailysabah.com", "turkishminute.com", "duvarenglish.com", "bianet.org"],
  "sabit_konuk": ["Ümit Özdağ"],
  "akis": {
   "ekonomi": [["TRT Haber", "https://www.trthaber.com/ekonomi_articles.rss", false], ["NTV", "https://www.ntv.com.tr/ekonomi.rss", false],

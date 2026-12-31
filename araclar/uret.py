@@ -2,7 +2,7 @@
 """Denetimden geçen bölümü videoya çevirir: denetim → ses → video → meta.json (yükleyicinin beklediği klasör).
 
   python araclar/uret.py --bekleyen                       bugünün yüklenmemiş bölümleri (bulut işi böyle çağırır)
-  python araclar/uret.py gunluk/2026-12-27/rakam.json [--ses belgesel|belgesel-mit|edge] [--cikti videolar] [--sessiz-denetim]
+  python araclar/uret.py gunluk/2026-12-27/rakam.json [--ses belgesel|belgesel-mit|kokoro|edge] [--cikti videolar] [--sessiz-denetim]
 Biri hata verirse diğerleri yine üretilir; çıkış kodu 1 olur.
 """
 import argparse
@@ -19,23 +19,24 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / "araclar"))
 import denetle  # noqa: E402
+import dil  # noqa: E402
 import portre  # noqa: E402
 import suzgec  # noqa: E402
 import topla  # noqa: E402
 
-KAPANIS = "Kaynaklar açıklamada. Gündem Turco."
+KAPANIS = dil.ayar("tr")["kapanis"]
 ARA, SON = 0.32, 0.9        # sahne arası ve kapanış payı (sn)
 
 
 def meta(b, tarih):
-    """YouTube başlığı, kaynaklı açıklama ve hukuki notlar. Deneme süresince her video gizlidir."""
-    from video import UYARI, tarih as yaz
+    """YouTube başlığı, kaynaklı açıklama ve hukuki notlar (etkin ülkenin dilinde). Deneme süresince her video gizlidir."""
+    yaz, dizi = dil.tarih, dil.u("dizi")[b["dizi"]]
     kaynak = "\n".join(f"• {k['ad']}" + (f", {yaz(k['tarih'])}" if not k.get("arka_plan") else "") + f": {k['url']}" for k in b["kaynaklar"])
-    notlar = [UYARI[b["dizi"]], *suzgec.notlar(denetle.tum_metin(b))]
+    notlar = [dil.t("uyari")[b["dizi"]], *suzgec.notlar(denetle.tum_metin(b))]
     foto = "".join(f"{x}\n" for x in ["Arşiv fotoğrafları (Wikimedia Commons):", *portre.kunyeler(b)]) + "\n" if portre.kisiler(b) else ""
-    a = (f"{b['ozet']}\n\nKaynaklar:\n{kaynak}\n\n{foto}{' '.join(notlar)}\nSeslendirme yapay zekâ ile üretilmiştir; grafikler kanalımıza aittir.\n"
-         f"Düzeltme ve cevap hakkı için yorumlardan bize yazabilirsiniz.\n\n{denetle.DIZI[b['dizi']]} · {yaz(tarih)}\n#GündemTurco #haber")
-    return {"tur": "short", "baslik": b["baslik"], "aciklama": a.replace("<", "‹").replace(">", "›"), "etiketler": ["Gündem Turco", denetle.DIZI[b["dizi"]], *b["etiketler"]],
+    a = (f"{b['ozet']}\n\n{dil.t('kaynaklar')}:\n{kaynak}\n\n{foto}{' '.join(notlar)}\n{dil.t('aciklama')}\n\n"
+         f"{dizi} · {yaz(tarih)}\n{dil.u('kare_etiket')}")
+    return {"tur": "short", "baslik": b["baslik"], "aciklama": a.replace("<", "‹").replace(">", "›"), "etiketler": [*dil.u("etiket"), dizi, *b["etiketler"]],
             "kategori": "spor" if b["dizi"] == "skor" else "haber", "gizlilik": "private", "yapay_icerik": True, "oynatma_listesi": None, "yorum": None}
 
 
@@ -72,7 +73,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("bolum", type=Path, nargs="*")
     p.add_argument("--bekleyen", action="store_true")
-    p.add_argument("--ses", default=json.loads((KOK / "ulkeler" / "tr.json").read_text(encoding="utf-8"))["ses"])
+    p.add_argument("--ses", help="boşsa ülkenin sesi (ulkeler/<kod>.json)")
     p.add_argument("--cikti", type=Path, default=Path("videolar"))
     p.add_argument("--sessiz-denetim", action="store_true", help="geri dinleme denetimini atlar (yalnız yerel deneme)")
     a = p.parse_args()
@@ -91,23 +92,24 @@ def main():
 
 
 def uret(yol, a):
-    gun = yol.parent.name
+    gun, ulke = yol.parent.name, dil.yoldan(yol)
     b, v = json.loads(yol.read_text(encoding="utf-8")), yol.parent / "veri.json"
     veri = json.loads(v.read_text(encoding="utf-8")) if v.exists() else {}
-    if hata := denetle.denetle(b, veri, date.fromisoformat(gun)) or alintilari_dogrula(b, topla.cek):
+    if hata := denetle.denetle(b, veri, date.fromisoformat(gun), ulke) or alintilari_dogrula(b, topla.cek):
         print(f"✗ {yol}\n   - " + "\n   - ".join(hata))
         return 1
     import numpy as np
     import canli
     import ses
     import video
-    b |= {"tarih": gun, "kapanis_soz": KAPANIS}
-    klasor = a.cikti / f"{gun}-{b['dizi']}"
+    motor, kapanis = a.ses or dil.u("ses"), dil.u("kapanis")
+    b |= {"tarih": gun, "kapanis_soz": kapanis}
+    klasor = a.cikti / dil.bolum_adi(ulke, gun, yol.stem)
     klasor.mkdir(parents=True, exist_ok=True)
     parca, sureler = [], []
-    for soz in [*(s["soz"] for s in b["sahneler"]), KAPANIS]:
-        x, _, kelime = ses.seslendir(soz, a.ses, b.get("okunus"), not a.sessiz_denetim)
-        pay = SON if soz is KAPANIS else ARA
+    for soz in [*(s["soz"] for s in b["sahneler"]), kapanis]:
+        x, _, kelime = ses.seslendir(soz, motor, b.get("okunus"), not a.sessiz_denetim)
+        pay = SON if soz is kapanis else ARA
         parca += [x, np.zeros(int(pay * ses.HZ), np.float32)]
         sureler.append(((len(x) + len(parca[-1])) / ses.HZ, len(x) / ses.HZ, kelime))
     x = np.concatenate(parca)
@@ -120,7 +122,7 @@ def uret(yol, a):
     if not 15 <= sure <= 60:
         raise RuntimeError(f"süre {sure:.1f} sn; 15–60 olmalı")
     (klasor / "meta.json").write_text(json.dumps(meta(b, gun), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"✓ {klasor}/video.mp4  {sure:.1f} sn, {(klasor / 'video.mp4').stat().st_size / 1e6:.1f} MB, ses: {a.ses}")
+    print(f"✓ {klasor}/video.mp4  {sure:.1f} sn, {(klasor / 'video.mp4').stat().st_size / 1e6:.1f} MB, ses: {motor}")
     return 0
 
 

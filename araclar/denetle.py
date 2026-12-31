@@ -14,17 +14,14 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dil  # noqa: E402
 import okunus  # noqa: E402
 import portre  # noqa: E402
 import suzgec  # noqa: E402
 
-SABIT_KONUK = json.loads((Path(__file__).resolve().parent.parent / "ulkeler" / "tr.json").read_text(encoding="utf-8")).get("sabit_konuk", [])
-DIZI = {"dunya": "Dünya Türkiye'yi Nasıl Yazdı?", "rakam": "Rakamla Türkiye", "skor": "Skor Masası", "karar": "Bugün Ne Karar Alındı?", "soz": "Kim Ne Dedi?"}
-RESMI = ("gov.tr", "tff.org", "uefa.com", "fifa.com", "tvf.org.tr", "tbf.org.tr", "koeri.boun.edu.tr", "europa.eu", "un.org", "worldbank.org", "imf.org", "oecd.org")
-TURK = ("tr", "aa.com.tr", "trthaber.com", "bloomberght.com", "hurriyetdailynews.com", "dailysabah.com", "turkishminute.com", "duvarenglish.com", "bianet.org")
+DIZI = dil.ayar("tr")["dizi"]
 TIP = {"kapak": ("baslik",), "haber": ("kaynak", "baslik"), "sayi": ("etiket", "deger"), "grafik": ("seri",), "tablo": (), "skor": (), "cubuk": ("etiket", "satirlar"),
        "baglam": ("baslik", "metin"), "alinti": ("kisi", "gorev", "parti", "alinti", "kaynak")}
-KELIME = (55, 115)      # ≈25–50 sn
 AZAMI_ALINTI = 30       # kelime; uzun söz kısaltılmaz, başka cümle seçilir
 AZAMI_AYNI = 7          # kaynak başlığından art arda bu kadar kelime alınırsa kopya sayılır
 
@@ -34,7 +31,7 @@ def alanda(alan, liste):
 
 
 def sayilar(metin):
-    return {abs(float(s.replace(".", "").replace(",", "."))) for s in re.findall(okunus.SAYI, metin or "")}
+    return {abs(okunus.deger(s)) for s in re.findall(okunus.sayi_kalibi(), metin or "")}
 
 
 def veri_sayilari(v):
@@ -67,11 +64,12 @@ def alintisiz(metin, sahneler):
     return metin
 
 
-def denetle(b, veri=None, gun=None):
-    """Hata listesi (boşsa geçti)."""
-    h = []
-    if b.get("dizi") not in DIZI:
-        return [f"dizi şunlardan biri olmalı: {', '.join(DIZI)}"]
+def denetle(b, veri=None, gun=None, ulke="tr"):
+    """Hata listesi (boşsa geçti). Ülkeyi etkin yapar."""
+    dil.sec(ulke)
+    h, RESMI, KELIME = [], dil.u("resmi"), dil.u("kelime")
+    if b.get("dizi") not in dil.u("dizi"):
+        return [f"dizi şunlardan biri olmalı: {', '.join(dil.u('dizi'))}"]
     sahne, kaynak = b.get("sahneler") or [], b.get("kaynaklar") or []
     if not 4 <= len(sahne) <= 9:
         h.append(f"sahne sayısı 4–9 olmalı ({len(sahne)})")
@@ -116,7 +114,7 @@ def denetle(b, veri=None, gun=None):
             k = kaynak[s["kaynak"]]
             if suzgec.duz(k["ad"]) not in suzgec.duz(s["soz"]):
                 h.append(f"{i}. sahne: anlatımda kaynağın adı geçmiyor ({k['ad']})")
-            if b["dizi"] == "dunya" and alanda(urlparse(k["url"]).netloc, TURK):
+            if b["dizi"] == "dunya" and alanda(urlparse(k["url"]).netloc, dil.u("yerli")):
                 h.append(f"{i}. sahne: {k['ad']} yabancı basın değil")
         if s["tip"] == "alinti":
             if not isinstance(s["kaynak"], int) or not 0 <= s["kaynak"] < len(kaynak):
@@ -127,7 +125,7 @@ def denetle(b, veri=None, gun=None):
                 h.append(f"{i}. sahne: görevde parti adı geçmiyor ({s['parti']})")
             if suzgec.duz(s["kisi"]).split()[-1] not in suzgec.duz(s["soz"]):
                 h.append(f"{i}. sahne: anlatımda sözün sahibi geçmiyor ({s['kisi']})")
-        if s["tip"] in ("grafik",) and not (veri or {}).get("kur", {}).get(s["seri"]):
+        if s["tip"] in ("grafik",) and not any((veri or {}).get(a, {}).get(s["seri"]) for a in ("kur", "seri")):
             h.append(f"{i}. sahne: veri.json'da {s['seri']} serisi yok")
         if s["tip"] in ("tablo", "skor") and not (veri or {}).get("lig"):
             h.append(f"{i}. sahne: veri.json'da lig yok")
@@ -146,7 +144,7 @@ def denetle(b, veri=None, gun=None):
     if b["dizi"] == "soz":
         if len({s["parti"] for s in alinti}) < 3:
             h.append("en az üç ayrı partiden söz olmalı")
-        h += [f"her sayının konuğu eksik: {k} (yeni sözü yoksa konuk_yok alanına nedeni yazılır)" for k in SABIT_KONUK if k not in [s["kisi"] for s in alinti] and not (b.get("konuk_yok") or {}).get(k)]
+        h += [f"her sayının konuğu eksik: {k} (yeni sözü yoksa konuk_yok alanına nedeni yazılır)" for k in dil.u("sabit_konuk", []) if k not in [s["kisi"] for s in alinti] and not (b.get("konuk_yok") or {}).get(k)]
     for x in re.findall(r"[“\"]([^”\"]{12,})[”\"]", soz):
         if not any(suzgec.harf(x) in suzgec.harf(s["alinti"]) for s in alinti):
             h.append(f"tırnak içindeki söz bir alıntı sahnesinde yok: {x[:50]}")
@@ -155,7 +153,7 @@ def denetle(b, veri=None, gun=None):
     renk, neden = suzgec.siniflandir(metin)
     if renk == "kirmizi":
         h.append(f"süzgeç {renk}: " + "; ".join(f"{a}: {x}" for a, x in neden.items()))
-    h += suzgec.kosullar(metin, soz + (" dedi." if alinti else ""), any(alanda(a, ("gov.tr",)) for a in alan), alintisiz(metin, alinti))
+    h += suzgec.kosullar(metin, soz + (" dedi." if alinti else ""), any(alanda(a, dil.u("devlet")) for a in alan), alintisiz(metin, alinti))
     # sayılar
     izin = veri_sayilari(veri or {}) | {x for k in kaynak for x in sayilar(k.get("kanit", ""))}
     izin |= {float(x) for k in kaynak for x in re.findall(r"\d+", k.get("tarih", ""))} | {float((gun or date.today()).year + i) for i in (-1, 0, 1)}
@@ -177,7 +175,7 @@ def main():
         v = yol.parent / "veri.json"
         try:
             gun = date.fromisoformat(yol.parent.name)
-            hata = denetle(json.loads(yol.read_text(encoding="utf-8")), json.loads(v.read_text(encoding="utf-8")) if v.exists() else None, gun)
+            hata = denetle(json.loads(yol.read_text(encoding="utf-8")), json.loads(v.read_text(encoding="utf-8")) if v.exists() else None, gun, dil.yoldan(yol))
         except (ValueError, KeyError, TypeError, AttributeError) as e:
             hata = [f"okunamadı: {type(e).__name__}: {e}"]
         print(f"{'✗' if hata else '✓'} {yol}" + "".join(f"\n   - {x}" for x in hata))

@@ -1,0 +1,113 @@
+{
+ "dizi": "rakam",
+ "baslik": "The average US raise just lost to prices",
+ "ozet": "Average hourly pay in the US rose 3.0% in the year to November 2026, while consumer prices rose 3.7%. Pay figures cover all private-sector employees, are seasonally adjusted, and are preliminary for November.",
+ "etiketler": [
+  "inflation",
+  "wages",
+  "paycheck",
+  "CPI"
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "Your raise vs. prices",
+   "vurgu": "raise",
+   "buyuk": "Prices won",
+   "alt": "Average US pay against inflation, November 2025 to November 2026",
+   "soz": "The average American raise just lost to prices."
+  },
+  {
+   "tip": "sayi",
+   "etiket": "Average hourly pay",
+   "deger": "$38.10",
+   "birim": "per hour, November 2026",
+   "alt": "Up 3.0% from $37.00 a year earlier.",
+   "soz": "Average pay hit $38.10 an hour in November, up 3% in a year."
+  },
+  {
+   "tip": "cubuk",
+   "etiket": "One-year change",
+   "satirlar": [
+    [
+     "Airfares",
+     29.7,
+     "+29.7%"
+    ],
+    [
+     "Gasoline",
+     22.2,
+     "+22.2%"
+    ],
+    [
+     "Eating out",
+     3.9,
+     "+3.9%"
+    ],
+    [
+     "Housing",
+     3.7,
+     "+3.7%"
+    ],
+    [
+     "Average pay",
+     3.0,
+     "+3.0%"
+    ]
+   ],
+   "soz": "But look at the bills. Airfares are up 29.7%. Gasoline, 22.2%. Eating out, 3.9%. Housing, 3.7%.",
+   "vurgu": "Average pay"
+  },
+  {
+   "tip": "sayi",
+   "etiket": "What an hour of work buys",
+   "deger": "–0.7%",
+   "birim": "in one year",
+   "alt": "Hourly pay after inflation. Overall, prices rose 3.7%.",
+   "soz": "Add it all up, and an hour of work buys 0.7% less than it did a year ago."
+  },
+  {
+   "tip": "cubuk",
+   "etiket": "What got cheaper",
+   "satirlar": [
+    [
+     "Eggs",
+     -11.8,
+     "–11.8%"
+    ],
+    [
+     "Used cars and trucks",
+     -4.9,
+     "–4.9%"
+    ]
+   ],
+   "soz": "Not everything went up. Eggs are 11.8% cheaper, and used cars are down 4.9%.",
+   "dusus": "iyi"
+  },
+  {
+   "tip": "baglam",
+   "baslik": "A raise below inflation shrinks your budget",
+   "vurgu": "shrinks",
+   "metin": "When prices grow faster than pay, the same job covers fewer bills.",
+   "soz": "Why does it matter? When prices grow faster than pay, the same job covers fewer bills."
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "US Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/news.release/archives/realer_12102026.htm",
+   "tarih": "2026-12-10",
+   "arka_plan": true,
+   "baslik": "Real Earnings, November 2026",
+   "kanit": "Average hourly earnings, all employees: $38.10 (Nov 2026, preliminary), $37.00 (Nov 2025), +3.0%; real average hourly earnings -0.7% over the year"
+  },
+  {
+   "ad": "US Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+   "tarih": "2026-12-10",
+   "arka_plan": true,
+   "baslik": "Consumer Price Index, November 2026",
+   "kanit": "12 months, not seasonally adjusted: all items +3.7%; airline fares +29.7%; gasoline (all types) +22.2%; food away from home +3.9%; shelter +3.7%; eggs -11.8%; used cars and trucks -4.9%"
+  }
+ ]
+}

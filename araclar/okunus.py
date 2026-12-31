@@ -1,6 +1,9 @@
 """Yazıdaki sayı ve kısaltmaları seslendirme için Türkçe okunuşa çevirir ("%0,08" → "yüzde sıfır virgül sıfır sekiz")."""
 import re
 
+import dil
+import okunus_en
+
 BIR = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
 ON = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
 BUYUK = ["", "bin", "milyon", "milyar", "trilyon"]
@@ -55,7 +58,27 @@ def harf_harf(k):
 SAYI = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?"
 
 
+def sayi_kalibi():
+    return okunus_en.SAYI if dil.dil() == "en" else SAYI
+
+
+def binlik():
+    return "," if dil.dil() == "en" else "."
+
+
+def deger(s):
+    """Yazılı sayı → float: Türkçede '1.234,5', İngilizcede '1,234.5'"""
+    return float(s.replace(",", "") if dil.dil() == "en" else s.replace(".", "").replace(",", "."))
+
+
+def bicim(x, k=2):
+    s = f"{x:,.{k}f}"
+    return s if dil.dil() == "en" else s.replace(",", " ").replace(".", ",").replace(" ", ".")
+
+
 def oku(metin, ek=None):
+    if dil.dil() == "en":
+        return okunus_en.oku(metin, ek)
     s = metin
     for a, b in sorted({**SOZLUK, **(ek or {})}.items(), key=lambda x: -len(x[0])):
         s = re.sub(rf"(?<!\w){re.escape(a)}(?!\w)", b, s)

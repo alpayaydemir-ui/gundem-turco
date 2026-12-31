@@ -6,37 +6,22 @@ Yazılar YouTube'un kendi düğmelerinin altında kalmasın diye içerik y 150�
 import math
 import re
 import subprocess
-from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import dil
 import okunus
 import portre
+from dil import buyut, tarih
 
 W, H, FPS = 1080, 1920, 30
 SOL, GEN, DAR = 64, 952, 824            # sol kenar, üst bölüm genişliği, düğmelerin yanındaki genişlik
 YAZI = Path(__file__).resolve().parent.parent / "varliklar" / "yazi"
 KOYU, KART, BEYAZ, SOLUK, TURKUAZ, MERCAN, KEHRIBAR, YESIL, KAGIT = "#0A141F", "#13222F", "#F6F3EC", "#8DA3AF", "#1FD1C3", "#FF6257", "#FFC145", "#9BE15D", "#F3EEE2"
 RENK = {"dunya": KEHRIBAR, "rakam": TURKUAZ, "skor": YESIL, "karar": "#B8A1FF", "soz": "#8FC7FF"}
-DIZI_AD = {"dunya": "DÜNYA TÜRKİYE'Yİ NASIL YAZDI?", "rakam": "RAKAMLA TÜRKİYE", "skor": "SKOR MASASI", "karar": "BUGÜN NE KARAR ALINDI?", "soz": "KİM NE DEDİ?"}
-UYARI = {"dunya": "Haberler kısaltılarak aktarılmıştır; görüşler kaynaklara aittir.", "rakam": "Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.", "skor": "Bilgilendirme amaçlıdır; veriler yayın günündeki durumdur.", "karar": "Bilgilendirme amaçlıdır; hukuki danışmanlık değildir.", "soz": "Sözler sahiplerine aittir; kaynaklar açıklamada."}
-AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-
-
-def buyut(s):
-    return s.replace("i", "İ").replace("ı", "I").upper()
-
-
-def tarih(iso, yil=True):
-    d = date.fromisoformat(iso)
-    return f"{d.day} {AY[d.month - 1]}" + (f" {d.year}" if yil else "")
-
-
-def tr(x, k=2):
-    return f"{x:,.{k}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
 
 
 @lru_cache(None)
@@ -259,8 +244,8 @@ def haber(S, s, b, veri, renk):
         S.koy(canli.foto(kisi, 270, 350, 0.40).convert("RGBA"), SOL + GEN - 54 - 270, 512, 0.35, "sagdan")
         S.yazi(f"Arşiv · {portre.KUNYE[kisi]['yazar'][:22]}", SOL + GEN - 54 - 270, 868, font(20, False, 500), "#7B878D", 0.6)
     y = 300 + boy
-    if k.get("ulke") != "Türkiye":
-        S.yazi("Başlık Türkçeye uyarlanmıştır", SOL + 54, y - 62, font(28, False, 500), "#7B878D", 0.6)
+    if dil.t("uyarlama") and k.get("ulke") != "Türkiye":
+        S.yazi(dil.t("uyarlama"), SOL + 54, y - 62, font(28, False, 500), "#7B878D", 0.6)
     if s.get("not"):
         ff, st = sigdir(s["not"], DAR - 40, 1150 - y, 50, 32, kalin=False, agirlik=600)
         t0 = min(1.6, S.sure * 0.35)
@@ -294,13 +279,14 @@ def sayi(S, s, b, veri, renk):
     S.blok(s["etiket"], SOL, 300, GEN, 180, 62, SOLUK, adim=0.05)
     deger = str(s["deger"])
     f, _ = sigdir(deger, GEN, 340, 300)
-    m = [x for x in re.finditer(okunus.SAYI, deger)]
+    m = [x for x in re.finditer(okunus.sayi_kalibi(), deger)]
     if len(m) == 1:                                                                   # sayı sıfırdan hedefe sayar
-        h, k = float(m[0][0].replace(".", "").replace(",", ".")), len(m[0][0].partition(",")[2])
+        bin_ = okunus.binlik()
+        h, k = okunus.deger(m[0][0]), len(m[0][0].partition("," if bin_ == "." else ".")[2])
 
         def say(d, t):
             x = h * ease(t / 0.9)
-            d.text((SOL - 6, 500), deger[:m[0].start()] + (tr(x, k) if "." in m[0][0] or h < 1000 else tr(x, k).replace(".", "")) + deger[m[0].end():], font=f, fill=renk)
+            d.text((SOL - 6, 500), deger[:m[0].start()] + (okunus.bicim(x, k) if bin_ in m[0][0] or h < 1000 else okunus.bicim(x, k).replace(bin_, "")) + deger[m[0].end():], font=f, fill=renk)
         S.canli.append(say)
     else:
         S.yazi(deger, SOL - 6, 500, f, renk, 0.1)
@@ -315,11 +301,14 @@ def sayi(S, s, b, veri, renk):
 
 
 def grafik(S, s, b, veri, renk):
-    k = veri["kur"][s["seri"]]
+    """Çizgi grafik: Türkiye'de TCMB kuru (veri.kur), diğer ülkelerde veri.seri: {ad, not, bicim, seri: [[gün, değer]]}"""
+    if x := veri.get("kur", {}).get(s["seri"]):
+        k = {"ad": {"usd": "ABD doları", "eur": "Euro"}[s["seri"]] + " / TL", "not": "TCMB gösterge satış kuru", "bicim": "{} TL", **x}
+    else:
+        k = veri["seri"][s["seri"]]
     v = [x for _, x in k["seri"]]
-    ad = {"usd": "ABD doları", "eur": "Euro"}[s["seri"]]
-    S.blok(s.get("baslik", f"{ad} / TL"), SOL, 290, GEN, 150, 64)
-    S.yazi(f"{tarih(k['seri'][0][0])} – {tarih(k['seri'][-1][0])} · TCMB gösterge satış kuru", SOL, 440, font(32, False, 500), SOLUK, 0.2)
+    S.blok(s.get("baslik", k["ad"]), SOL, 290, GEN, 150, 64)
+    S.yazi(f"{tarih(k['seri'][0][0])} – {tarih(k['seri'][-1][0])} · {k['not']}", SOL, 440, font(32, False, 500), SOLUK, 0.2)
     x0, y0, x1, y1 = SOL, 560, SOL + 800, 1090
     lo, hi = min(v), max(v)
     pay = (hi - lo) * 0.12 or 1
@@ -328,7 +317,7 @@ def grafik(S, s, b, veri, renk):
     for q in np.linspace(lo + pay, hi - pay, 3):
         y = y1 - (y1 - y0) * (q - lo) / (hi - lo)
         S.koy(kutu(x1 - x0, 2, "#23384A", 1), x0, y, 0.1, "sil")
-        S.yazi(tr(q), x1 + 22, y - 20, font(32, False, 500), SOLUK, 0.3)
+        S.yazi(okunus.bicim(q), x1 + 22, y - 20, font(32, False, 500), SOLUK, 0.3)
     sure = max(1.2, min(S.sure * 0.7, 4.5))
 
     def ciz(d, t):
@@ -338,9 +327,11 @@ def grafik(S, s, b, veri, renk):
         d.line([*n[:i + 1], uc], fill=renk, width=9, joint="curve")
         r = 15 + 3 * math.sin(t * 6)
         d.ellipse((uc[0] - r, uc[1] - r, uc[0] + r, uc[1] + r), fill=BEYAZ)
-        yaz, f = f"{tr(v[min(i, len(v) - 1)])} TL", font(54)
+        yaz, f = k["bicim"].format(okunus.bicim(v[min(i, len(v) - 1)])), font(54)
         en = f.getlength(yaz)
-        d.text((min(max(x0, uc[0] - en / 2), x1 - en), uc[1] - 100), yaz, font=f, fill=BEYAZ)
+        x = min(max(x0, uc[0] - en / 2), x1 - en)
+        d.rounded_rectangle((x - 14, uc[1] - 104, x + en + 14, uc[1] - 30), 14, fill=KOYU)      # düşen çizgi yazının içinden geçmesin
+        d.text((x, uc[1] - 100), yaz, font=f, fill=BEYAZ)
     S.canli.append(ciz)
 
 
@@ -386,6 +377,7 @@ def skor(S, s, b, veri, renk):
 
 
 def cubuk(S, s, b, veri, renk):
+    """vurgu: beyaz çizilecek satırın adı. dusus: "iyi" ise eksi değer yeşil çizilir (ucuzlayan ürün)."""
     S.blok(s["etiket"], SOL, 290, GEN, 160, 60)
     en_buyuk = max(abs(float(r[1])) for r in s["satirlar"]) or 1
     adim, sik = min(0.6, S.sure * 0.5 / len(s["satirlar"])), min(220, 660 // len(s["satirlar"][:5]))
@@ -393,19 +385,20 @@ def cubuk(S, s, b, veri, renk):
         y, t0, son = 490 + i * sik, 0.2 + i * adim, float(r[1])
         S.yazi(r[0], SOL, y, font(42, False, 600), BEYAZ, t0)
 
-        def ciz(d, t, y=y, t0=t0, son=son, yaz=str(r[2])):
+        def ciz(d, t, y=y, t0=t0, son=son, ad=r[0], yaz=str(r[2])):
             if t < t0:
                 return
             p = ease((t - t0) / 0.8)
-            c = MERCAN if son < 0 else renk
+            c = BEYAZ if ad == s.get("vurgu") else renk if son >= 0 else YESIL if s.get("dusus") == "iyi" else MERCAN
             d.rounded_rectangle((SOL, y + 58, SOL + max(14, 600 * abs(son) / en_buyuk * p), y + 104), 12, fill=c)
             d.text((SOL + max(14, 600 * abs(son) / en_buyuk * p) + 22, y + 52), yaz, font=font(44), fill=BEYAZ)
         S.canli.append(ciz)
 
 
 def baglam(S, s, b, veri, renk):
-    S.koy(kutu(330, 64, renk, 14), SOL, 300, 0, "sil")
-    S.yazi("NEDEN ÖNEMLİ?", SOL + 165, 313, font(33), KOYU, 0.1, hiza="orta")
+    en = max(330, int(font(33).getlength(dil.t("neden"))) + 56)
+    S.koy(kutu(en, 64, renk, 14), SOL, 300, 0, "sil")
+    S.yazi(dil.t("neden"), SOL + en // 2, 313, font(33), KOYU, 0.1, hiza="orta")
     alt = S.blok(s["baslik"], SOL, 400, GEN, 330, 92, t=0.15, vurgu=s.get("vurgu"), vurgu_renk=renk)
     f, st = sigdir(s["metin"], DAR - 40, 1140 - alt, 54, 34, kalin=False, agirlik=500)
     t0 = min(1.1, S.sure * 0.25)
@@ -415,12 +408,13 @@ def baglam(S, s, b, veri, renk):
 
 
 def kapanis(S, s, b, veri, renk):
-    S.yazi("GÜNDEM", SOL, 330, font(150), BEYAZ, 0)
-    S.yazi("TURCO", SOL, 490, font(150), renk, 0.12)
-    S.yazi("Kaynaklar", SOL, 720, font(40, False, 700), SOLUK, 0.3)
+    f = min((sigdir(x, GEN, 180, 150)[0] for x in dil.u("marka")), key=lambda f: f.size)
+    for i, x in enumerate(dil.u("marka")):
+        S.yazi(x, SOL, 330 + 160 * i, f, renk if i else BEYAZ, 0.12 * i)
+    S.yazi(dil.t("kaynaklar"), SOL, 720, font(40, False, 700), SOLUK, 0.3)
     for i, a in enumerate(dict.fromkeys(k["ad"] for k in b["kaynaklar"][:6])):
         S.yazi(a, SOL, 780 + i * 60, font(46, False, 600), BEYAZ, 0.35 + i * 0.12)
-    S.yazi("Bağlantılar açıklamada", SOL, 1160, font(38, False, 500), SOLUK, 0.8)
+    S.yazi(dil.t("baglanti"), SOL, 1160, font(38, False, 500), SOLUK, 0.8)
 
 
 CIZ = {"kapak": kapak, "haber": haber, "alinti": alinti, "sayi": sayi, "grafik": grafik, "tablo": tablo, "skor": skor, "cubuk": cubuk, "baglam": baglam, "kapanis": kapanis}
@@ -482,10 +476,10 @@ def olustur(b, veri, sureler, ses, cikti, kareler=()):
     resim = canli.dalga(renk, canli.zarf(ses, t)) if lider else RESIM[b["dizi"]](renk)
     zeminler = [zemin(canli.PALET[canli.sozler(b).index(s) % 4]) if lider and s["tip"] == "alinti" else z for s in b["sahneler"]] + [z]      # her liderde başka renk
     ust = Sahne(1)
-    ust.yazi(DIZI_AD[b["dizi"]], SOL, 196, font(34), renk)
+    ust.yazi(buyut(dil.u("dizi")[b["dizi"]]), SOL, 196, font(34), renk)
     ust.yazi(tarih(b["tarih"]), SOL, 240, font(30, False, 500), SOLUK)
-    ust.yazi(UYARI[b["dizi"]], SOL, 1384, font(26, False, 500), "#6F8591")
-    ust.yazi("Seslendirme: yapay zekâ", SOL, 1418, font(26, False, 500), "#6F8591")
+    ust.yazi(dil.t("uyari")[b["dizi"]], SOL, 1384, font(26, False, 500), "#6F8591")
+    ust.yazi(dil.t("ses"), SOL, 1418, font(26, False, 500), "#6F8591")
 
     def kare(t):
         i = max(j for j, x in enumerate(zaman) if x <= t + 1e-6)
