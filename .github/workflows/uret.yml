@@ -66,7 +66,7 @@ jobs:
           case "$SES" in
             belgesel) pip install -q "torch==2.5.1" "torchaudio==2.5.1" "coqui-tts==0.25.3" "transformers==4.46.2" six $CPU ;;
             belgesel-mit) pip install -q "chatterbox-tts==0.1.7" "setuptools<81" $CPU ;;
-            kokoro) pip install -q "kokoro==0.9.4" $CPU && python -m spacy download en_core_web_sm ;;
+            kokoro) pip install -q "torch==2.6.0" "kokoro==0.9.4" $CPU && python -m spacy download en_core_web_sm ;;
           esac
       - name: Çizim ve ses testleri
         run: python -m unittest testler.test_uret testler.test_dil
