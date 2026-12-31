@@ -126,6 +126,17 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python araclar/yukle.py
+      - name: Yüklenemeyen var mı
+        id: kalan
+        if: always() && (github.event_name == 'push' || inputs.yukle)
+        run: python araclar/yuklenemeyen.py "$RUNNER_TEMP/yuklenemeyen"
+      - name: Yüklenemeyen videoyu dosya olarak bırak
+        if: always() && steps.kalan.outputs.kurtarilan > 0
+        uses: actions/upload-artifact@v4
+        with:
+          name: yuklenemeyen-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/yuklenemeyen
+          retention-days: 3
       - name: Yükleme kaydı
         if: always() && (github.event_name == 'push' || inputs.yukle)
         run: |
@@ -133,5 +144,5 @@ jobs:
           git config user.email "yukleyici-bot@users.noreply.github.com"
           python araclar/kaydi_gonder.py
       - name: Hata varsa işi kırmızı göster
-        if: steps.uret.outcome == 'failure'
+        if: always() && (steps.uret.outcome == 'failure' || steps.kalan.outputs.sorun == 'true')
         run: exit 1
