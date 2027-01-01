@@ -12,18 +12,18 @@
   "video_id": "jD8MAgwT-Rw",
   "url": "https://youtube.com/shorts/jD8MAgwT-Rw",
   "tur": "short",
-  "gizlilik": "private",
+  "gizlilik": "public",
   "zaman": "2027-01-01 13:25",
   "ek_hatalar": [],
-  "yayin_zamani": "2027-01-01T17:30:00Z"
+  "acilis": "2027-01-01T23:49:44+03:00"
  },
  "2027-01-01-rakam": {
   "video_id": "hKH_ZBAixLQ",
   "url": "https://youtube.com/shorts/hKH_ZBAixLQ",
   "tur": "short",
-  "gizlilik": "private",
+  "gizlilik": "public",
   "zaman": "2027-01-01 13:25",
-  "yayin_zamani": "2027-01-01T14:30:00Z",
-  "ek_hatalar": []
+  "ek_hatalar": [],
+  "acilis": "2027-01-01T23:49:44+03:00"
  }
 }
