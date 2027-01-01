@@ -147,6 +147,9 @@ def video_url(meta, vid):
     return f"https://youtube.com/shorts/{vid}" if meta.get("tur", "short") == "short" else f"https://youtu.be/{vid}"
 
 
+BEYAN = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}      # status güncellenirken gönderilmeyen alan sıfırlanabilir; ses hep yapay zekâ
+
+
 def govde(meta, plan=None):
     durum = {
         "privacyStatus": "private" if plan else meta.get("gizlilik", "public"),
@@ -360,7 +363,7 @@ def eskiyi_gizle(yt, kayit, eski):
     if eski not in kayit:
         raise RuntimeError(f"{eski} yuklenenler.json'da yok")
     yt.videos().update(part="status", body={"id": kayit[eski]["video_id"], "status": {
-        "privacyStatus": "unlisted", "selfDeclaredMadeForKids": False}}).execute()
+        "privacyStatus": "unlisted", **BEYAN}}).execute()
     kayit[eski]["gizlilik"] = "unlisted"
     return True
 
@@ -507,7 +510,7 @@ def gizlilik_uygula(yt, kayit, sonuc):
                 durum = {"privacyStatus": "private", "publishAt": plan.strftime("%Y-%m-%dT%H:%M:%SZ")}
             yt = yt or youtube_istemcisi()
             yt.videos().update(part="status", body={"id": kayit[ad]["video_id"],
-                                                    "status": {**durum, "selfDeclaredMadeForKids": False}}).execute()
+                                                    "status": {**durum, **BEYAN}}).execute()
             kayit[ad]["gizlilik"] = durum["privacyStatus"]
             if "publishAt" in durum:
                 kayit[ad]["yayin_zamani"] = durum["publishAt"]
