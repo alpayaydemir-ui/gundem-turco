@@ -15,10 +15,13 @@ Düzen 27.12.2026'da KeyfiZar (`keyfizar-cell/icerik-uretim`) ve OmniFacts (`alp
 - `videolar/**` içeren her push yüklemeyi başlatır: parti tek commit, tek push.
 - Yüklenmiş klasörün adı değiştirilmez (kayıt klasör adıyla tutulur). Numara seçmeden önce `git pull`.
 
-## Araçlar
-Video betikleri buraya kopyalanmaz; gerektiğinde KeyfiZar deposu geçici klasöre klonlanır (`--depth 1 --filter=blob:none`):
-`arac_kutuphanesi.md` (önce Bölüm 0), `.claude/skills/cinematic-film`, `hyperframes`, `sablonlar/`.
-`marka.py` ve `kalite_kontrol.py` içinde `MARKA = "KeyfiZar"` sabittir: bu kanalda kullanmadan önce değiştirilmelidir.
+## Ortak yetenekler (Alpay, 01.01.2027)
+Bütün kanalların şablon, beceri ve betikleri burada da **ayrıca onay sormadan** kullanılır; bu depoda kazanılan yetenek de ötekilere açılır.
+- **Liste:** özel `keyfizar-cell/icerik-uretim` deposunda `YETENEKLER.md` (oturumda yoksa `add_repo` read ile eklenip geçici klasöre klonlanır). Yeni içerikte önce Bölüm 1'e bakılır; dış araç işaretleri aynı depoda `arac_kutuphanesi.md` Bölüm 0.
+- **Yeni yetenek** kazanıldığı gün: klasörüne `README.md` ve içine `**Ne için:** …` satırı (betikte ilk açıklama satırı). Liste her sabah kendiliğinden yenilenir.
+- **Yöntem ortak, görünüm kanala uyarlanır:** başka kanalın şablonu alınırsa çizim, renk ve yazı baştan yapılır; aynı nesne ve aynı hafta aynı stil iki kanalda kullanılmaz. `**Kanal:** yalnız …` yazan görünüm o kanalda kalır.
+- **Kanala özgü kalanlar:** dil, ses, marka, yükleme hattı. Dosya kopyalanmaz; ücretli araç onayı ve kalite tabanı aynıdır.
+- `marka.py` ve `kalite_kontrol.py` içinde `MARKA = "KeyfiZar"` sabittir: bu kanalda kullanmadan önce değiştirilir.
 
 ## Günlük akış (hepsi bulutta, bilgisayar kapalıyken de çalışır)
 1. `topla.yml` günde 6 kez resmî verileri ve başlıkları `veri` dalına koyar.
