@@ -1,6 +1,6 @@
 {
  "dizi": "dunya",
- "baslik": "S-400'ler Türkiye'den ayrıldı: Dünya basını ne yazdı?",
+ "baslik": "Bakanlık: S-400'ler Türkiye'den ayrıldı. Dünya basını ne yazdı?",
  "ozet": "Al-Monitor'da yayımlanan Reuters haberi, The Defense Post ve Archaeology Magazine'in Türkiye haberleri, kısaltılarak ve kaynak gösterilerek.",
  "etiketler": [
   "dünya basını",
@@ -53,10 +53,10 @@
  "sahneler": [
   {
    "tip": "kapak",
-   "baslik": "S-400'ler gitti. F-35 gelir mi?",
+   "baslik": "Bakanlık: S-400'ler gitti. F-35 gelir mi?",
    "vurgu": "F-35",
    "alt": "Dünya basını Türkiye için ne yazdı?",
-   "soz": "S-400'ler Türkiye'den ayrıldı. Peki F-35'ler gelir mi?"
+   "soz": "Savunma Bakanlığı'na göre S-400'ler Türkiye'den ayrıldı. Peki F-35'ler gelir mi?"
   },
   {
    "tip": "haber",
@@ -64,7 +64,7 @@
    "baslik": "Ankara, yaptırımların kalkmasını bekliyor",
    "vurgu": "yaptırımların",
    "not": "Sistemlerin nereye gittiği açıklanmadı.",
-   "soz": "Al-Monitor'daki Reuters haberine göre Savunma Bakanlığı, Amerika'dan yaptırımları kaldırmasını bekliyor. Sistemlerin nereye gittiği ise açıklanmadı."
+   "soz": "Al-Monitor'daki Reuters haberine göre Ankara, Amerika'dan yaptırımları kaldırmasını bekliyor. Sistemlerin nereye gittiği ise açıklanmadı."
   },
   {
    "tip": "haber",
@@ -89,5 +89,6 @@
    "metin": "Türkiye'nin parasını ödediği 6 F-35 depoda. Teslim için önce Amerika'daki yasal süreç tamamlanmalı.",
    "soz": "Neden önemli? Türkiye'nin parasını ödediği 6 F-35 Amerika'da depoda duruyor. Sizce bu süreç ne kadar sürer?"
   }
- ]
+ ],
+ "onay": "Savunma konusu; S-400'lerin ayrıldığını yalnız Türkiye açıkladı, Amerika'nın doğruladığına dair haber yok."
 }
