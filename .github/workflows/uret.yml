@@ -16,7 +16,7 @@ on:
         options: [belgesel-mit, belgesel, kokoro, edge]
         default: belgesel-mit
       yukle:
-        description: "YouTube'a gizli yükle (kapalıysa video 1 günlük dosya olarak kalır)"
+        description: "YouTube'a gizli yükle (kapalıysa video 3 günlük dosya olarak kalır)"
         type: boolean
         default: false
 
@@ -110,7 +110,7 @@ jobs:
         with:
           name: ornek-${{ inputs.ses }}-${{ github.run_id }}
           path: videolar/*/video.mp4
-          retention-days: 1
+          retention-days: 3
       - name: Üretilen bölümleri main'e yaz
         if: github.event_name == 'push' || inputs.yukle
         run: |
