@@ -1,0 +1,806 @@
+{
+ "tarih": "2027-01-01",
+ "zaman": "2027-01-01T13:55+03:00",
+ "kur": {
+  "kaynak": "TCMB",
+  "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
+  "tur": "gösterge döviz satış",
+  "gun": "2026-12-31",
+  "usd": {
+   "son": 51.69,
+   "gunluk": -0.02,
+   "haftalik": 0.36,
+   "aylik": 1.64,
+   "yillik": 20.43,
+   "yil_once": 42.92,
+   "seri": [
+    [
+     "2026-11-17",
+     50.4199
+    ],
+    [
+     "2026-11-18",
+     50.4444
+    ],
+    [
+     "2026-11-19",
+     50.4694
+    ],
+    [
+     "2026-11-20",
+     50.4936
+    ],
+    [
+     "2026-11-23",
+     50.6026
+    ],
+    [
+     "2026-11-24",
+     50.6286
+    ],
+    [
+     "2026-11-25",
+     50.6441
+    ],
+    [
+     "2026-11-26",
+     50.6777
+    ],
+    [
+     "2026-11-27",
+     50.6955
+    ],
+    [
+     "2026-11-30",
+     50.8109
+    ],
+    [
+     "2026-12-01",
+     50.838
+    ],
+    [
+     "2026-12-02",
+     50.8592
+    ],
+    [
+     "2026-12-03",
+     50.8851
+    ],
+    [
+     "2026-12-04",
+     50.8999
+    ],
+    [
+     "2026-12-07",
+     51.0205
+    ],
+    [
+     "2026-12-08",
+     51.0468
+    ],
+    [
+     "2026-12-09",
+     51.0695
+    ],
+    [
+     "2026-12-10",
+     51.0954
+    ],
+    [
+     "2026-12-11",
+     51.1107
+    ],
+    [
+     "2026-12-14",
+     51.2305
+    ],
+    [
+     "2026-12-15",
+     51.2554
+    ],
+    [
+     "2026-12-16",
+     51.2805
+    ],
+    [
+     "2026-12-17",
+     51.3053
+    ],
+    [
+     "2026-12-18",
+     51.3241
+    ],
+    [
+     "2026-12-21",
+     51.4406
+    ],
+    [
+     "2026-12-22",
+     51.467
+    ],
+    [
+     "2026-12-23",
+     51.4918
+    ],
+    [
+     "2026-12-24",
+     51.5072
+    ],
+    [
+     "2026-12-25",
+     51.5492
+    ],
+    [
+     "2026-12-28",
+     51.6504
+    ],
+    [
+     "2026-12-29",
+     51.6761
+    ],
+    [
+     "2026-12-30",
+     51.701
+    ],
+    [
+     "2026-12-31",
+     51.6922
+    ]
+   ]
+  },
+  "eur": {
+   "son": 54.74,
+   "gunluk": -0.25,
+   "haftalik": -0.54,
+   "aylik": -0.92,
+   "yillik": 8.65,
+   "yil_once": 50.38,
+   "seri": [
+    [
+     "2026-11-17",
+     55.4446
+    ],
+    [
+     "2026-11-18",
+     55.3446
+    ],
+    [
+     "2026-11-19",
+     55.4579
+    ],
+    [
+     "2026-11-20",
+     55.397
+    ],
+    [
+     "2026-11-23",
+     55.5655
+    ],
+    [
+     "2026-11-24",
+     55.3185
+    ],
+    [
+     "2026-11-25",
+     55.3967
+    ],
+    [
+     "2026-11-26",
+     55.5968
+    ],
+    [
+     "2026-11-27",
+     55.6058
+    ],
+    [
+     "2026-11-30",
+     55.4343
+    ],
+    [
+     "2026-12-01",
+     55.4804
+    ],
+    [
+     "2026-12-02",
+     55.2432
+    ],
+    [
+     "2026-12-03",
+     55.0916
+    ],
+    [
+     "2026-12-04",
+     54.9838
+    ],
+    [
+     "2026-12-07",
+     55.3512
+    ],
+    [
+     "2026-12-08",
+     55.4147
+    ],
+    [
+     "2026-12-09",
+     55.4861
+    ],
+    [
+     "2026-12-10",
+     55.5253
+    ],
+    [
+     "2026-12-11",
+     55.2962
+    ],
+    [
+     "2026-12-14",
+     55.1522
+    ],
+    [
+     "2026-12-15",
+     55.029
+    ],
+    [
+     "2026-12-16",
+     54.9839
+    ],
+    [
+     "2026-12-17",
+     54.8634
+    ],
+    [
+     "2026-12-18",
+     55.0322
+    ],
+    [
+     "2026-12-21",
+     54.9999
+    ],
+    [
+     "2026-12-22",
+     55.0624
+    ],
+    [
+     "2026-12-23",
+     55.0096
+    ],
+    [
+     "2026-12-24",
+     55.0325
+    ],
+    [
+     "2026-12-25",
+     55.1722
+    ],
+    [
+     "2026-12-28",
+     55.1721
+    ],
+    [
+     "2026-12-29",
+     55.1496
+    ],
+    [
+     "2026-12-30",
+     54.8758
+    ],
+    [
+     "2026-12-31",
+     54.7361
+    ]
+   ]
+  }
+ },
+ "lig": {
+  "kaynak": "TFF",
+  "url": "https://www.tff.org/default.aspx?pageID=198",
+  "hafta": 16,
+  "puan": [
+   {
+    "sira": 1,
+    "takim": "Galatasaray",
+    "o": 16,
+    "g": 12,
+    "b": 3,
+    "m": 1,
+    "ag": 38,
+    "yg": 20,
+    "av": 18,
+    "p": 39
+   },
+   {
+    "sira": 2,
+    "takim": "Beşiktaş",
+    "o": 16,
+    "g": 11,
+    "b": 2,
+    "m": 3,
+    "ag": 40,
+    "yg": 18,
+    "av": 22,
+    "p": 35
+   },
+   {
+    "sira": 3,
+    "takim": "Trabzonspor",
+    "o": 16,
+    "g": 11,
+    "b": 1,
+    "m": 4,
+    "ag": 32,
+    "yg": 12,
+    "av": 20,
+    "p": 34
+   },
+   {
+    "sira": 4,
+    "takim": "Amedspor",
+    "o": 16,
+    "g": 10,
+    "b": 3,
+    "m": 3,
+    "ag": 38,
+    "yg": 19,
+    "av": 19,
+    "p": 33
+   },
+   {
+    "sira": 5,
+    "takim": "Kocaelispor",
+    "o": 16,
+    "g": 9,
+    "b": 3,
+    "m": 4,
+    "ag": 21,
+    "yg": 14,
+    "av": 7,
+    "p": 30
+   },
+   {
+    "sira": 6,
+    "takim": "Fenerbahçe",
+    "o": 16,
+    "g": 8,
+    "b": 4,
+    "m": 4,
+    "ag": 39,
+    "yg": 15,
+    "av": 24,
+    "p": 28
+   },
+   {
+    "sira": 7,
+    "takim": "Kasımpaşa",
+    "o": 16,
+    "g": 7,
+    "b": 7,
+    "m": 2,
+    "ag": 23,
+    "yg": 16,
+    "av": 7,
+    "p": 28
+   },
+   {
+    "sira": 8,
+    "takim": "Başakşehir",
+    "o": 16,
+    "g": 7,
+    "b": 4,
+    "m": 5,
+    "ag": 31,
+    "yg": 25,
+    "av": 6,
+    "p": 25
+   },
+   {
+    "sira": 9,
+    "takim": "Rizespor",
+    "o": 16,
+    "g": 7,
+    "b": 2,
+    "m": 7,
+    "ag": 22,
+    "yg": 24,
+    "av": -2,
+    "p": 23
+   },
+   {
+    "sira": 10,
+    "takim": "Göztepe",
+    "o": 16,
+    "g": 6,
+    "b": 4,
+    "m": 6,
+    "ag": 27,
+    "yg": 25,
+    "av": 2,
+    "p": 22
+   },
+   {
+    "sira": 11,
+    "takim": "Gençlerbirliği",
+    "o": 16,
+    "g": 5,
+    "b": 3,
+    "m": 8,
+    "ag": 17,
+    "yg": 27,
+    "av": -10,
+    "p": 18
+   },
+   {
+    "sira": 12,
+    "takim": "Konyaspor",
+    "o": 16,
+    "g": 5,
+    "b": 2,
+    "m": 9,
+    "ag": 14,
+    "yg": 22,
+    "av": -8,
+    "p": 17
+   },
+   {
+    "sira": 13,
+    "takim": "Çorum",
+    "o": 16,
+    "g": 5,
+    "b": 1,
+    "m": 10,
+    "ag": 24,
+    "yg": 35,
+    "av": -11,
+    "p": 16
+   },
+   {
+    "sira": 14,
+    "takim": "Erzurumspor",
+    "o": 16,
+    "g": 4,
+    "b": 4,
+    "m": 8,
+    "ag": 13,
+    "yg": 25,
+    "av": -12,
+    "p": 16
+   },
+   {
+    "sira": 15,
+    "takim": "Alanyaspor",
+    "o": 16,
+    "g": 3,
+    "b": 5,
+    "m": 8,
+    "ag": 14,
+    "yg": 26,
+    "av": -12,
+    "p": 14
+   },
+   {
+    "sira": 16,
+    "takim": "Samsunspor",
+    "o": 16,
+    "g": 4,
+    "b": 2,
+    "m": 10,
+    "ag": 20,
+    "yg": 37,
+    "av": -17,
+    "p": 14
+   },
+   {
+    "sira": 17,
+    "takim": "Gaziantep FK",
+    "o": 16,
+    "g": 2,
+    "b": 3,
+    "m": 11,
+    "ag": 12,
+    "yg": 28,
+    "av": -16,
+    "p": 9
+   },
+   {
+    "sira": 18,
+    "takim": "Eyüpspor",
+    "o": 16,
+    "g": 1,
+    "b": 1,
+    "m": 14,
+    "ag": 4,
+    "yg": 41,
+    "av": -37,
+    "p": 4
+   }
+  ],
+  "son": [
+   {
+    "gun": "2026-12-18",
+    "saat": "20:00",
+    "ev": "Kasımpaşa",
+    "dep": "Fenerbahçe",
+    "skor": [
+     0,
+     0
+    ]
+   },
+   {
+    "gun": "2026-12-18",
+    "saat": "20:00",
+    "ev": "Amedspor",
+    "dep": "Göztepe",
+    "skor": [
+     3,
+     0
+    ]
+   },
+   {
+    "gun": "2026-12-19",
+    "saat": "13:30",
+    "ev": "Konyaspor",
+    "dep": "Eyüpspor",
+    "skor": [
+     1,
+     0
+    ]
+   },
+   {
+    "gun": "2026-12-19",
+    "saat": "16:00",
+    "ev": "Başakşehir",
+    "dep": "Erzurumspor",
+    "skor": [
+     1,
+     1
+    ]
+   },
+   {
+    "gun": "2026-12-19",
+    "saat": "19:00",
+    "ev": "Galatasaray",
+    "dep": "Alanyaspor",
+    "skor": [
+     1,
+     1
+    ]
+   },
+   {
+    "gun": "2026-12-20",
+    "saat": "13:30",
+    "ev": "Gençlerbirliği",
+    "dep": "Çorum",
+    "skor": [
+     2,
+     1
+    ]
+   },
+   {
+    "gun": "2026-12-20",
+    "saat": "16:00",
+    "ev": "Samsunspor",
+    "dep": "Gaziantep FK",
+    "skor": [
+     1,
+     1
+    ]
+   },
+   {
+    "gun": "2026-12-20",
+    "saat": "19:00",
+    "ev": "Beşiktaş",
+    "dep": "Rizespor",
+    "skor": [
+     3,
+     0
+    ]
+   },
+   {
+    "gun": "2026-12-21",
+    "saat": "20:00",
+    "ev": "Trabzonspor",
+    "dep": "Kocaelispor",
+    "skor": [
+     0,
+     1
+    ]
+   }
+  ],
+  "siradaki": [
+   {
+    "gun": "2027-01-15",
+    "saat": "20:00",
+    "ev": "Gaziantep FK",
+    "dep": "Galatasaray",
+    "skor": null
+   },
+   {
+    "gun": "2027-01-16",
+    "saat": "16:00",
+    "ev": "Çorum",
+    "dep": "Konyaspor",
+    "skor": null
+   },
+   {
+    "gun": "2027-01-16",
+    "saat": "19:00",
+    "ev": "Fenerbahçe",
+    "dep": "Amedspor",
+    "skor": null
+   },
+   {
+    "gun": "2027-01-17",
+    "saat": "13:30",
+    "ev": "Rizespor",
+    "dep": "Gençlerbirliği",
+    "skor": null
+   },
+   {
+    "gun": "2027-01-17",
+    "saat": "16:00",
+    "ev": "Eyüpspor",
+    "dep": "Samsunspor",
+    "skor": null
+   },
+   {
+    "gun": "2027-01-17",
+    "saat": "16:00",
+    "ev": "Erzurumspor",
+    "dep": "Trabzonspor",
+    "skor": null
+   },
+   {
+    "gun": "2027-01-17",
+    "saat": "19:00",
+    "ev": "Göztepe",
+    "dep": "Beşiktaş",
+    "skor": null
+   },
+   {
+    "gun": "2027-01-18",
+    "saat": "20:00",
+    "ev": "Alanyaspor",
+    "dep": "Başakşehir",
+    "skor": null
+   },
+   {
+    "gun": "2027-01-18",
+    "saat": "20:00",
+    "ev": "Kocaelispor",
+    "dep": "Kasımpaşa",
+    "skor": null
+   }
+  ]
+ },
+ "gazete": [
+  {
+   "gun": "2026-12-31",
+   "baslik": "Türkiye Cumhuriyeti Adına 14 Aralık 2026 Tarihinde Ankara'da İmzalanan Ekli Türkiye Cumhuriyeti Hükümeti ve Avrupa Komisyonu Arasında Türkiye İçin 2025-2027 Çok Yıllı Programına Yönelik IPA III Finansman Anlaşmasının Onaylanması Hakkında Karar (Karar Sayısı: 12183)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-1.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "2022 Yılı İçin Türkiye'ye Yönelik Yıllık Eylem Programına Ait Finansman Anlaşmasında Değişiklik Yapılmasına İlişkin Olarak Türkiye Cumhuriyeti Hükümeti ile Avrupa Komisyonu Arasında 17/11/2026 ve 2/12/2026 Tarihli Mektupların Teatisi Yoluyla İmzalanan Ekli Değişiklik Protokolünün Onaylanması Hakkında Karar (Karar Sayısı: 12184)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-2.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "4760 Sayılı Özel Tüketim Vergisi Kanununa Ekli (III) Sayılı Listenin (B) Cetvelinde Yer Alan Bazı Mallara Uygulanan Özel Tüketim Vergisi Oranları ve Maktu Vergi Tutarlarının Yeniden Belirlenmesi Hakkında Karar (Karar Sayısı: 12185)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-3.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "4760 Sayılı Özel Tüketim Vergisi Kanununa Ekli (I) Sayılı Listede Yer Alan Mallar İçin Belirlenen Maktu Vergi Tutarları Hakkında Aynı Kanunun 12 nci Maddesinin (5) Numaralı Fıkrası Hükmünün 2027 Yılı Ocak-Haziran Döneminde Uygulanmamasına Dair Karar (Karar Sayısı: 12186)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-4.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "193 Sayılı Gelir Vergisi Kanununun Geçici 67 nci Maddesinde Yer Alan Tevkifat Oranları Hakkında Karar (Karar Sayısı: 12187)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-5.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "5520 Sayılı Kurumlar Vergisi Kanununun 5 inci Maddesinin Birinci Fıkrasının (e) Bendinde Yer Alan İstisna Oranının Değiştirilmesi Hakkında Karar (Karar Sayısı: 12188)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-6.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Teknoloji Geliştirme Bölgeleri ile Ar-Ge veya Tasarım Merkezlerinde Çalışan Personelin Gelir Vergisi Stopajı Teşvikine Konu Edilmek Üzere Söz Konusu Bölge ve Merkezler Dışında Geçirebilecekleri Süreler Hakkında Karar (Karar Sayısı: 12189)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-7.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "T.C. Ziraat Bankası A.Ş. ve Tarım Kredi Kooperatiflerince Tarımsal Üretime Dair Hazine Faiz Destekli Yatırım ve İşletme Kredisi Kullandırılmasına İlişkin Karar (Karar Sayısı: 12190)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-8.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Ziraat Katılım Bankası A.Ş. Tarafından Tarımsal Üretime Dair Hazine Kâr Payı Destekli Yatırım ve İşletme Finansmanı Kullandırılmasına İlişkin Karar (Karar Sayısı: 12191)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-9.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Türkiye Halk Bankası Anonim Şirketince Esnaf ve Sanatkârlara Hazine Faiz Destekli Yatırım ve İşletme Kredisi Kullandırılmasına İlişkin Kararda Değişiklik Yapılmasına Dair Karar (Karar Sayısı: 12192)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-10.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Kararda Değişiklik Yapılmasına Dair Karar (Karar Sayısı: 12193)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-11.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Birleşmiş Milletler Güvenlik Konseyinin 1267 (1999), 1988 (2011), 1989 (2011) ve 2253 (2015) Sayılı Kararlarıyla Listelenen Kişi, Kuruluş veya Organizasyonların Tasarrufunda Bulunan Malvarlığının Dondurulması Hakkındaki 30/9/2013 Tarihli ve 2013/5428 Sayılı Bakanlar Kurulu Kararının Eki (1) Sayılı Listede Değişiklik Yapılmasına İlişkin Karar (Karar Sayısı: 12194)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-12.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Kırsal Kalkınma Desteklerine İlişkin Karar (Karar Sayısı: 12195)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-13.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Kuzey Kıbrıs Türk Cumhuriyeti’ne Yapılacak Yolculuklarda Verilecek Gündeliklere Dair Karar ile Yurtdışı Gündeliklerine Dair Karar (Karar Sayısı: 12196)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-14.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Anayasa Mahkemesi Üyeliğine, Danıştay Üyesi Şükran DOĞAN’ın Seçilmesine Dair Karar (Karar: 2026/447)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-15.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "İşyerlerinde Acil Durumlar Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-16.htm"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Otomotiv Ürünlerine İlişkin Piyasa Gözetimi ve Denetimi Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-17.htm"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Elektrik Dağıtım Şirketlerinin Satın Alma ve Satış İşlemleri Uygulama Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-18.htm"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Hukuk Muhakemeleri Kanunu Hakem Ücret Tarifesi",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-19.htm"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "İthalatta Gözetim Uygulanmasına İlişkin Tebliğ (Tebliğ No: 2020/8)’in Yürürlükten Kaldırılmasına Dair Tebliğ",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-20.htm"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "İthalatta Gözetim Uygulanmasına İlişkin Tebliğ (Tebliğ No: 2022/1)’de Değişiklik Yapılmasına Dair Tebliğ",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-21.htm"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ (Tebliğ No: 2026/17)'de Değişiklik Yapılmasına Dair Tebliğ",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-22.htm"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-23.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-24.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Enerji Piyasası Düzenleme Kurulunun 30/12/2026 Tarihli ve 15199, 15201, 15210, 15211, 15212, 15213, 15214, 15215, 15216, 15217 (1-3, 5-13), 15221, 15222, 15223, 15224 ve 15230 Sayılı Kararları",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-25.pdf"
+  },
+  {
+   "gun": "2026-12-31",
+   "baslik": "Yargıtay 3. Hukuk Dairesine Ait Karar",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-26.pdf"
+  }
+ ]
+}
