@@ -1,5 +1,5 @@
 {
- "ad": "ABD (kanal adı bekliyor)", "dil": "en", "ses": "belgesel-mit",
+ "ad": "ABD (kanal adı bekliyor)", "dil": "en", "ses": "kokoro",
  "dizi": {"rakam": "America by the Numbers"},
  "kapanis": "Sources are in the description.", "marka": ["AMERICA", "BY THE NUMBERS"], "etiket": ["US economy", "cost of living"], "kare_etiket": "#economy #costofliving",
  "kelime": [55, 115], "edge": "en-US-AndrewNeural", "kokoro": "am_michael", "saat_dilimi": "America/New_York",
