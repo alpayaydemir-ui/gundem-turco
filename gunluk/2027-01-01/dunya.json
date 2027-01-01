@@ -1,0 +1,94 @@
+{
+ "dizi": "dunya",
+ "baslik": "Bakanlık: S-400'ler Türkiye'den ayrıldı. Dünya basını ne yazdı?",
+ "ozet": "Al-Monitor'da yayımlanan Reuters haberi, The Defense Post ve Archaeology Magazine'in Türkiye haberleri, kısaltılarak ve kaynak gösterilerek.",
+ "etiketler": [
+  "dünya basını",
+  "Türkiye",
+  "S-400",
+  "F-35",
+  "Diyarbakır",
+  "arkeoloji"
+ ],
+ "okunus": {
+  "Al-Monitor": "El Monitor",
+  "The Defense Post": "Dı Difens Post",
+  "Archaeology Magazine": "Arkeoloji dergisi",
+  "Gre Fılla": "Gire Fılla"
+ },
+ "kaynaklar": [
+  {
+   "ad": "Al-Monitor",
+   "ulke": "ABD",
+   "url": "https://www.al-monitor.com/originals/2026/12/turkey-expects-us-start-lifting-sanctions-restrictions-russian-made-s-400s",
+   "tarih": "2026-12-31",
+   "baslik": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
+   "kanit": "Reuters haberi: Savunma Bakanlığı S-400'lerin ülkeden ayrıldığını duyurdu, ABD'den yaptırımları kaldırmasını bekliyor; gittiği yer güvenlik gerekçesiyle açıklanmadı; parası ödenmiş 6 F-35 ABD'de depoda; ABD yönetiminin Kongre'ye S-400'lerin artık Türkiye'de olmadığını onaylaması gerekiyor"
+  },
+  {
+   "ad": "The Defense Post",
+   "ulke": "ABD",
+   "url": "https://thedefensepost.com/2026/12/30/turkey-s-400-exit/",
+   "tarih": "2026-12-30",
+   "baslik": "Turkey Says Its Russian S-400 Air Defense Systems Have Left the Country",
+   "kanit": "S-400'ler 2019'da teslim alındı; Türkiye F-35 programından çıkarıldı; ABD yasası, S-400 Türkiye'deyken F-35 satışını engelliyor; Kongre'ye onay şart; 6 tamamlanmış F-35 ABD'de"
+  },
+  {
+   "ad": "Archaeology Magazine",
+   "ulke": "ABD",
+   "url": "https://archaeology.org/news/2026/12/29/rare-votive-stele-depicting-mesopotamian-moon-god-identified-in-turkey/",
+   "tarih": "2026-12-29",
+   "baslik": "Rare Votive Stele Depicting Mesopotamian Moon God Identified in Turkey",
+   "kanit": "Diyarbakır, Gre Fılla höyüğü: Roma dönemi adak steli; Dicle Üniversitesi'nden arkeoloğa göre ay tanrısı Sin; ipucu iki hilal"
+  },
+  {
+   "ad": "HeritageDaily",
+   "ulke": "Birleşik Krallık",
+   "url": "https://www.heritagedaily.com/2026/12/1800-year-old-votive-stele-depicting-mesopotamian-moon-god-identified-in-turkiye/160497",
+   "tarih": "2026-12-27",
+   "baslik": "1,800-year-old votive stele depicting Mesopotamian moon god identified in Türkiye",
+   "kanit": "Stel sonradan mezar kapağı olarak kullanılmış; bugün Diyarbakır Arkeoloji Müzesi'nde"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "Bakanlık: S-400'ler gitti. F-35 gelir mi?",
+   "vurgu": "F-35",
+   "alt": "Dünya basını Türkiye için ne yazdı?",
+   "soz": "Savunma Bakanlığı'na göre S-400'ler Türkiye'den ayrıldı. Peki F-35'ler gelir mi?"
+  },
+  {
+   "tip": "haber",
+   "kaynak": 0,
+   "baslik": "Ankara, yaptırımların kalkmasını bekliyor",
+   "vurgu": "yaptırımların",
+   "not": "Sistemlerin nereye gittiği açıklanmadı.",
+   "soz": "Al-Monitor'daki Reuters haberine göre Ankara, Amerika'dan yaptırımları kaldırmasını bekliyor. Sistemlerin nereye gittiği ise açıklanmadı."
+  },
+  {
+   "tip": "haber",
+   "kaynak": 1,
+   "baslik": "F-35 satışı için Kongre'ye onay yazısı şart",
+   "vurgu": "Kongre'ye",
+   "not": "Amerikan yönetimi, S-400'lerin gittiğini resmen onaylamalı.",
+   "soz": "The Defense Post bir şartı hatırlatıyor: Amerikan yönetimi, S-400'lerin artık Türkiye'de olmadığını Kongre'ye onaylamalı."
+  },
+  {
+   "tip": "haber",
+   "kaynak": 2,
+   "baslik": "Araştırmacıya göre Diyarbakır'daki taşta ay tanrısı Sin var",
+   "vurgu": "ay tanrısı",
+   "not": "Roma döneminden kalan taş, Gre Fılla höyüğünde bulundu.",
+   "soz": "Archaeology Magazine ise Diyarbakır'da. Bir araştırmacıya göre Roma döneminden kalma taştaki figür, ay tanrısı Sin. İpucu, iki hilal."
+  },
+  {
+   "tip": "baglam",
+   "baslik": "6 uçak Amerika'da bekliyor",
+   "vurgu": "6 uçak",
+   "metin": "Türkiye'nin parasını ödediği 6 F-35 depoda. Teslim için önce Amerika'daki yasal süreç tamamlanmalı.",
+   "soz": "Neden önemli? Türkiye'nin parasını ödediği 6 F-35 Amerika'da depoda duruyor. Sizce bu süreç ne kadar sürer?"
+  }
+ ],
+ "onay": "Savunma konusu; S-400'lerin ayrıldığını yalnız Türkiye açıkladı, Amerika'nın doğruladığına dair haber yok."
+}

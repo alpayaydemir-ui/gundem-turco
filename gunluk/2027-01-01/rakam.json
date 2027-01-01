@@ -1,0 +1,106 @@
+{
+ "dizi": "rakam",
+ "baslik": "2027'de pasaport, telefon ve yurt dışı harcı ne kadar oldu?",
+ "ozet": "Resmî Gazete'de yayımlanan 2027 tutarları: yurt dışına çıkış harcı, yurt dışından getirilen telefonun harcı, pasaport harcı ve gelir vergisinin ilk dilimi.",
+ "etiketler": [
+  "2027",
+  "harç",
+  "pasaport",
+  "telefon kayıt",
+  "yurt dışı çıkış harcı",
+  "gelir vergisi",
+  "Resmî Gazete"
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Resmî Gazete",
+   "ulke": "Türkiye",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-9.pdf",
+   "tarih": "2026-12-31",
+   "baslik": "Yurt Dışına Çıkış Harcı Uygulama Genel Tebliğinde Değişiklik Yapılmasına Dair Tebliğ (Seri No: 2)",
+   "kanit": "1.250 ibaresi 1.590 olarak değiştirildi; yürürlük 1/1/2027"
+  },
+  {
+   "ad": "Resmî Gazete",
+   "ulke": "Türkiye",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf",
+   "tarih": "2026-12-31",
+   "baslik": "Harçlar Kanunu Genel Tebliği (Seri No: 100)",
+   "kanit": "Yeniden değerleme oranı %27,83; yolcu beraberinde getirilen telefon 69.358 TL; 3 yıldan fazla süreli pasaport harcı 17.142,50 TL; 1/1/2027'den itibaren"
+  },
+  {
+   "ad": "Resmî Gazete",
+   "ulke": "Türkiye",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-20.pdf",
+   "tarih": "2026-12-31",
+   "baslik": "Gelir Vergisi Genel Tebliği (Seri No: 337)",
+   "kanit": "2027 tarifesi: 240.000 TL'ye kadar %15, sonraki dilim %20"
+  },
+  {
+   "ad": "TRT Haber",
+   "ulke": "Türkiye",
+   "url": "https://www.trthaber.com/haber/ekonomi/2027nin-gelir-vergisi-dilimleri-belli-oldu-968682.html",
+   "tarih": "2026-12-31",
+   "baslik": "2027'nin gelir vergisi dilimleri belli oldu",
+   "kanit": "İlk dilim 190.000 liradan 240.000 liraya çıktı; telefon harcı 69 bin 358 lira; çıkış harcı 1590 lira"
+  },
+  {
+   "ad": "BirGün",
+   "ulke": "Türkiye",
+   "url": "https://www.birgun.net/haber/imei-kayit-ucretinden-yurtdisi-cikis-harcina-kadar-zamlar-aciklandi-755117",
+   "tarih": "2026-12-31",
+   "baslik": "IMEI kayıt ücretinden, yurtdışı çıkış harcına kadar zamlar açıklandı",
+   "kanit": "Telefon harcı 54.258 TL'den 69.358 TL'ye; 3 yıldan uzun pasaport harcı 13.410 TL'den 17.142,50 TL'ye; çıkış harcı 1.250 TL'den 1.590 TL'ye"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "Yurt dışına çıkmak kaç lira oldu?",
+   "vurgu": "kaç lira",
+   "buyuk": "1.590 TL",
+   "alt": "Çıkış harcı 2026'da 1.250 liraydı",
+   "soz": "Yurt dışına çıkış harcı 1.250 liraydı. 1 Ocak'tan itibaren 1.590 lira."
+  },
+  {
+   "tip": "sayi",
+   "etiket": "Yurt dışından getirilen telefonun harcı",
+   "deger": "69.358",
+   "birim": "TL",
+   "alt": "2026'da 54.258 liraydı",
+   "soz": "Telefonu yurt dışından getirenin ödeyeceği harç 69.358 lira."
+  },
+  {
+   "tip": "sayi",
+   "etiket": "3 yıldan uzun süreli pasaport harcı",
+   "deger": "17.142,50",
+   "birim": "TL",
+   "alt": "Pasaport defterinin bedeli ayrıca ödenir",
+   "soz": "Peki pasaport? 3 yıldan uzun süreli olanın harcı 17.142,50 lira. Defter bedeli ayrı."
+  },
+  {
+   "tip": "cubuk",
+   "etiket": "Gelir vergisinde %15'lik ilk dilimin sınırı",
+   "satirlar": [
+    [
+     "2026",
+     190000,
+     "190.000 TL"
+    ],
+    [
+     "2027",
+     240000,
+     "240.000 TL"
+    ]
+   ],
+   "soz": "Maaşlıyı ilgilendiren satır ise şu: %15'lik ilk vergi diliminin sınırı 190.000 liradan 240.000 liraya çıktı."
+  },
+  {
+   "tip": "baglam",
+   "baslik": "Hepsinin arkasında tek oran var: %27,83",
+   "vurgu": "%27,83",
+   "metin": "Yeniden değerleme oranı harçları artırır. Vergi dilimini de yükseltir; %20'lik dilime daha geç geçilir.",
+   "soz": "Neden önemli? Resmî Gazete'ye göre artışların dayanağı aynı: %27,83'lük yeniden değerleme oranı. Sizi en çok hangisi etkiliyor?"
+  }
+ ]
+}
