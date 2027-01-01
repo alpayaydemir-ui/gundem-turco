@@ -68,7 +68,24 @@ CALISMA_SINIRI = 5   # YouTube günlük kotası 10.000 birim, yükleme 1.600: ç
 PLAN_ESIK_DK = 15   # yayın zamanına bundan az kalmışsa zamanlamadan hemen yayınlanır
 
 
-def yayin_plani(meta, simdi=None):
+YAYIN_SAATLERI = ("08:30", "11:30", "14:30", "17:30", "20:30")      # Türkiye saati, 3 saat arayla (Alpay 01.01.2027)
+
+
+def siradaki_saat(kayit, simdi=None):
+    """Sıradaki boş yayın saati (UTC). Başka videonun planlandığı saate ikinci video konmaz."""
+    from datetime import datetime, timedelta, timezone
+    tr, simdi = timezone(timedelta(hours=3)), simdi or datetime.now(timezone.utc)
+    dolu = {datetime.fromisoformat(k["yayin_zamani"].replace("Z", "+00:00")) for k in (kayit or {}).values() if k.get("yayin_zamani")}
+    gun = simdi.astimezone(tr).date()
+    while True:
+        for s in YAYIN_SAATLERI:
+            z = datetime.fromisoformat(f"{gun}T{s}").replace(tzinfo=tr).astimezone(timezone.utc)
+            if z > simdi + timedelta(minutes=PLAN_ESIK_DK) and z not in dolu:
+                return z
+        gun += timedelta(days=1)
+
+
+def yayin_plani(meta, simdi=None, kayit=None):
     """yayin_zamani gelecekteyse (ve gizlilik public ise) UTC hedefi, değilse None döner.
     Video hemen gizli yüklenir; YouTube onu publishAt saatinde kendisi herkese açar
     (GitHub cron'u saatlerce gecikebildiği için bekletmek yerine bu yol). Biçim hatası ValueError."""
@@ -76,6 +93,8 @@ def yayin_plani(meta, simdi=None):
     z = meta.get("yayin_zamani")
     if not z:
         return None
+    if z == "sira":                                   # sıradaki boş yayın saati, yükleme anında seçilir
+        return siradaki_saat(kayit, simdi) if meta.get("gizlilik", "public") == "public" else None
     hedef = datetime.fromisoformat(z)
     if hedef.tzinfo is None:
         hedef = hedef.replace(tzinfo=timezone(timedelta(hours=3)))      # saat dilimi yoksa TR
@@ -447,7 +466,7 @@ def dogrula():
     sys.exit(0)
 
 
-GIZLILIK_IS = VIDEOLAR / "gizlilik.json"     # {"<klasör>": "unlisted" | "public" | "private" | "<ISO yayın zamanı>" | "sil"}
+GIZLILIK_IS = VIDEOLAR / "gizlilik.json"     # {"<klasör>": "unlisted" | "public" | "private" | "sira" (sıradaki boş yayın saati) | "<ISO yayın zamanı>" | "sil"}
 
 
 def video_sil(yt, k):
@@ -482,7 +501,7 @@ def gizlilik_uygula(yt, kayit, sonuc):
             if deger in GIZLILIK:
                 durum = {"privacyStatus": deger}
             else:
-                plan = yayin_plani({"yayin_zamani": deger, "gizlilik": "public"})
+                plan = yayin_plani({"yayin_zamani": deger, "gizlilik": "public"}, kayit=kayit)
                 if not plan:
                     raise RuntimeError("yayın zamanı geçmiş ya da çok yakın")
                 durum = {"privacyStatus": "private", "publishAt": plan.strftime("%Y-%m-%dT%H:%M:%SZ")}
@@ -528,7 +547,7 @@ def main():
             hatalar, plan = denetle(meta), None
             if not hatalar:
                 try:
-                    plan = yayin_plani(meta)
+                    plan = yayin_plani(meta, kayit=kayit)
                 except ValueError:
                     hatalar = ["yayin_zamani ISO biçiminde olmalı (ör. 2026-11-17T19:00:00+03:00)"]
             if hatalar:

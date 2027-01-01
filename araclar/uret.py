@@ -28,7 +28,7 @@ ARA, SON = 0.32, 0.9        # sahne arası ve kapanış payı (sn)
 
 
 def meta(b, tarih):
-    """YouTube başlığı, kaynaklı açıklama ve hukuki notlar. Riskli konusu olan bölüm gizli yüklenir, Alpay onaylayınca açılır; diğerleri doğrudan herkese açıktır."""
+    """YouTube başlığı, kaynaklı açıklama ve hukuki notlar. Riskli konusu olan bölüm gizli yüklenir, Alpay onaylayınca açılır; diğerleri sıradaki yayın saatinde herkese açılır."""
     from video import UYARI, tarih as yaz
     kaynak = "\n".join(f"• {k['ad']}" + (f", {yaz(k['tarih'])}" if not k.get("arka_plan") else "") + f": {k['url']}" for k in b["kaynaklar"])
     notlar = [UYARI[b["dizi"]], *suzgec.notlar(denetle.tum_metin(b))]
@@ -36,7 +36,7 @@ def meta(b, tarih):
     a = (f"{b['ozet']}\n\nKaynaklar:\n{kaynak}\n\n{foto}{' '.join(notlar)}\nSeslendirme yapay zekâ ile üretilmiştir; grafikler kanalımıza aittir.\n"
          f"Düzeltme ve cevap hakkı için yorumlardan bize yazabilirsiniz.\n\n{denetle.DIZI[b['dizi']]} · {yaz(tarih)}\n#GündemTurco #haber")
     return {"tur": "short", "baslik": b["baslik"], "aciklama": a.replace("<", "‹").replace(">", "›"), "etiketler": ["Gündem Turco", denetle.DIZI[b["dizi"]], *b["etiketler"]],
-            "kategori": "spor" if b["dizi"] == "skor" else "haber", "gizlilik": "private" if denetle.onay_nedeni(b) else "public", "yapay_icerik": True, "oynatma_listesi": None, "yorum": None}
+            "kategori": "spor" if b["dizi"] == "skor" else "haber", "gizlilik": "private" if (onay := denetle.onay_nedeni(b)) else "public", "yayin_zamani": None if onay else "sira", "yapay_icerik": True, "oynatma_listesi": None, "yorum": None}
 
 
 def bekleyen(kok, bugun, kayit):
@@ -121,7 +121,7 @@ def uret(yol, a):
         raise RuntimeError(f"süre {sure:.1f} sn; 15–60 olmalı")
     (klasor / "meta.json").write_text(json.dumps(meta(b, gun), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"✓ {klasor}/video.mp4  {sure:.1f} sn, {(klasor / 'video.mp4').stat().st_size / 1e6:.1f} MB, ses: {a.ses}")
-    print("  görünürlük: " + (f"GİZLİ, onay bekliyor: {'; '.join(n)}" if (n := denetle.onay_nedeni(b)) else "herkese açık"))
+    print("  görünürlük: " + (f"GİZLİ, onay bekliyor: {'; '.join(n)}" if (n := denetle.onay_nedeni(b)) else "sıradaki yayın saatinde herkese açılır"))
     return 0
 
 

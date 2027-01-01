@@ -1,5 +1,5 @@
 name: Bölümleri üret ve yükle
-# gunluk/<tarih>/<dizi>.json gelince: denetim → ses → video → YouTube (riskli konu gizli, diğeri herkese açık). Video depoya girmez.
+# gunluk/<tarih>/<dizi>.json gelince: denetim → ses → video → YouTube (riskli konu gizli, diğeri sıradaki yayın saatine planlı). Video depoya girmez.
 
 on:
   push:
@@ -16,7 +16,7 @@ on:
         options: [belgesel-mit, belgesel, edge]
         default: belgesel-mit
       yukle:
-        description: "YouTube'a yükle (riskli konu gizli, diğeri herkese açık; kapalıysa video 1 günlük dosya olarak kalır)"
+        description: "YouTube'a yükle (riskli konu gizli, diğeri planlı; kapalıysa video 1 günlük dosya olarak kalır)"
         type: boolean
         default: false
 

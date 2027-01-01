@@ -116,7 +116,7 @@ class Cizim(unittest.TestCase):
         for dizi in denetle.DIZI:
             m = uret.meta(json.loads((ORNEK / f"{dizi}.json").read_text(encoding="utf-8")), "2026-12-27")
             self.assertEqual(yukle.denetle(m), [])
-            self.assertEqual((m["gizlilik"], yukle.yayin_plani(m), m["yapay_icerik"]), ("private" if denetle.onay_nedeni(json.loads((ORNEK / f"{dizi}.json").read_text(encoding="utf-8"))) else "public", None, True))
+            self.assertEqual((m["gizlilik"], bool(yukle.yayin_plani(m)), m["yapay_icerik"]), ("private", False, True) if dizi in ("karar", "soz") else ("public", True, True))
             self.assertIn("https://", m["aciklama"])
         self.assertIn("yatırım tavsiyesi değildir", uret.meta(json.loads((ORNEK / "rakam.json").read_text(encoding="utf-8")), "2026-12-27")["aciklama"])
 

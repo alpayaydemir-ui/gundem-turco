@@ -40,6 +40,27 @@ class YayinPlani(unittest.TestCase):
             yukle.yayin_plani(meta(yayin_zamani="yarın akşam"), SIMDI)
 
 
+class YayinSaati(unittest.TestCase):
+    def saat(self, kayit, simdi=SIMDI, **k):
+        p = yukle.yayin_plani(meta(yayin_zamani="sira", **k), simdi, kayit)
+        return p and p.strftime("%d %H:%M")
+
+    def test_siradaki_bos_saat(self):
+        self.assertEqual(self.saat({}), "20 11:30")                                         # 12:00 TR → 14:30 TR
+        self.assertEqual(self.saat({"a": {"yayin_zamani": "2026-11-20T11:30:00Z"}}), "20 14:30")      # 14:30 dolu → 17:30 TR
+        self.assertEqual(self.saat({}, datetime(2026, 11, 20, 11, 20, tzinfo=timezone.utc)), "20 14:30")      # 14:20 TR: 14:30'a yetişmez
+        self.assertEqual(self.saat({}, datetime(2026, 11, 20, 18, 0, tzinfo=timezone.utc)), "21 05:30")      # 21:00 TR → ertesi gün 08:30
+        self.assertIsNone(self.saat({}, gizlilik="private"))                              # onay bekleyen video zamanlanmaz
+
+    def test_arka_arkaya_uc_saat(self):
+        kayit, cikti = {}, []
+        for i in range(6):
+            p = yukle.siradaki_saat(kayit, datetime(2026, 11, 20, 4, 0, tzinfo=timezone.utc))
+            kayit[i] = {"yayin_zamani": p.strftime("%Y-%m-%dT%H:%M:%SZ")}
+            cikti.append(p.strftime("%d %H:%M"))
+        self.assertEqual(cikti, ["20 05:30", "20 08:30", "20 11:30", "20 14:30", "20 17:30", "21 05:30"])
+
+
 class ParcaliVideo(unittest.TestCase):
     def test_parcalar_sirayla_birlesir_ve_depoya_yazilmaz(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(yukle, "VIDEOLAR", Path(d)):
