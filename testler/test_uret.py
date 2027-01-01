@@ -124,7 +124,7 @@ class Cizim(unittest.TestCase):
         b = json.loads((ORNEK / "rakam.json").read_text(encoding="utf-8"))
         g = lambda **k: uret.meta({**b, **k}, "2026-12-27")["gizlilik"]      # noqa: E731
         self.assertEqual((g(), denetle.onay_nedeni(b)), ("public", []))
-        for ozet in ("Mahkeme davayı karara bağladı.", "CHP Genel Başkanı açıkladı.", "Depremde hasar oluştu.", "Öne sürülen iddia edildi.", "Göçmen sayısı açıklandı."):
+        for ozet in ("Mahkeme davayı karara bağladı.", "CHP Genel Başkanı açıkladı.", "Depremde hasar oluştu.", "Öne sürülen iddia edildi.", "Göçmen sayısı açıklandı.", "S-400'ler ülkeden ayrıldı.", "F-35 teslimi bekleniyor."):
             self.assertEqual(g(ozet=ozet), "private", ozet)
         self.assertEqual(g(onay="iki kaynağın rakamı farklı"), "private")                # yazan emin değilse
         self.assertEqual(uret.meta(json.loads((ORNEK / "soz.json").read_text(encoding="utf-8")), "2026-12-27")["gizlilik"], "private")

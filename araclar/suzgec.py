@@ -25,7 +25,8 @@ SARI = {
     "terör": rf"teror|hizbullah|hezbollah|hamas\b|islamic state|{ORGUT}",
     "yargı": r"sorusturma|gozalti|tutuk|dava(si|lar\w*|ci\w*|li\w*|da|ya|nin)?\b|mahkeme|savci|iddianame|sanik|supheli|hapis|hapse|cezaevi"
              r"|dolandir|rusvet|yolsuz|kacakci|sike\b|courts?\b|trial|arrest|detain|jail|prison|prosecut|lawsuit|indict|fraud|corrupt|insult|hakaret",
-    "savaş ve güvenlik": r"savas|asker|ordu(su|nun|ya)?\b(?!['’])|fuze|silah|saldir(i|gan)|catisma|suikast|casus|wars?\b|militar|missile|weapon|attack|troops|soldier|hostage",
+    "savaş ve güvenlik": r"savas|asker|ordu(su|nun|ya)?\b(?!['’])|fuze|silah|saldir(i|gan)|catisma|suikast|casus|wars?\b|militar|missile|weapon|attack|troops|soldier|hostage"
+                         r"|s-?400|f-?(16|35)\b|savunma (bakan|sistem)|nato\b",
     "can kaybı ve afet": r"deprem|hayatini kaybet|yasamini yitir|olu(ler|m|mu|mcul|su)?\b|oldur|yaral|kaza(da|si|lar|yi|nin)?\b|yangin|sel\b|heyelan|patlama"
                          r"|earthquake|dead\b|death|killed|injur|wildfire|flood|explosion|crash",
     "inanç, köken, göç": r"mezhep|alevi|sunni|kurtler|kurtce|kurd|ermeni|armenian|genocide|soykirim|suriyeli|gocmen|multeci|migrant|refugee|asylum",
