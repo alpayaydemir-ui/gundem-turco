@@ -17,11 +17,11 @@ görülebilir, depodan çıkarılsa bile git geçmişinde kalır (günlük haber
 |---|---|
 | **Haber topla** (`topla.yml`, günde 6 kez) | kur, lig, Resmî Gazete ve başlıklar → `veri` dalı; elle açılan videonun görünürlüğü → `yuklenenler.json` (akşam X e-postası: `araclar/x_paylasim.py`) |
 | Claude'un günlük bulut görevi | `araclar/YAZIM.md`'ye göre `gunluk/<tarih>/<dizi>.json` yazar |
-| **Bölümleri üret, gizli yükle** (`uret.yml`) | denetim → alıntı doğrulama → ses → video → YouTube (gizli) |
+| **Bölümleri üret ve yükle** (`uret.yml`) | denetim → alıntı doğrulama → ses → video → YouTube (riskli konu gizli, diğeri herkese açık) |
 
 Bir bölüm yüklenemezse iş kırmızı biter, nedeni koşunun özetinde yazar ve video 3 gün **yuklenemeyen** dosyasında durur (`araclar/yuklenemeyen.py`).
 
-Örnek üretmek: Actions → **Bölümleri üret, gizli yükle** → bölüm yolu ve ses seçilir, `yukle` kapalı bırakılır; video 1 gün dosya olarak durur.
+Örnek üretmek: Actions → **Bölümleri üret ve yükle** → bölüm yolu ve ses seçilir, `yukle` kapalı bırakılır; video 1 gün dosya olarak durur.
 
 ## meta.json alanları
 | Alan | Zorunlu | Açıklama |

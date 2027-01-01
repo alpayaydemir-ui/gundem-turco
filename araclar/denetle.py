@@ -61,6 +61,14 @@ def tum_metin(b):
     return " ".join([b["baslik"], b.get("ozet", ""), *(f"{s['soz']} {ekran_metni(s)}" for s in b["sahneler"]), *b.get("etiketler", [])])
 
 
+def onay_nedeni(b):
+    """Herkese açılmadan önce Alpay'ın onayını gerektiren nedenler. Boşsa bölüm doğrudan yayınlanır, doluysa gizli yüklenir (Alpay 01.01.2027)."""
+    out = [f"{g} ({x})" for g, x in suzgec.siniflandir(tum_metin(b))[1].items()]
+    if any(s["tip"] == "alinti" for s in b["sahneler"]):
+        out.append("siyasetçi sözü")
+    return out + ([str(b["onay"])] if b.get("onay") else [])
+
+
 def alintisiz(metin, sahneler):
     for s in sahneler:
         metin = metin.replace(s["alinti"], " ")

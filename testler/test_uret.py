@@ -111,14 +111,23 @@ class Cizim(unittest.TestCase):
                         self.assertLess(k[:, 1040:].max(), 120, "yazı sağ kenara taşıyor")
                         self.assertGreater((k[280:1200] > 150).mean(), 0.004, "sahne boş")
 
-    def test_meta_yukleyiciden_gecer_ve_gizlidir(self):
+    def test_meta_yukleyiciden_gecer(self):
         import yukle
         for dizi in denetle.DIZI:
             m = uret.meta(json.loads((ORNEK / f"{dizi}.json").read_text(encoding="utf-8")), "2026-12-27")
             self.assertEqual(yukle.denetle(m), [])
-            self.assertEqual((m["gizlilik"], yukle.yayin_plani(m), m["yapay_icerik"]), ("private", None, True))
+            self.assertEqual((m["gizlilik"], yukle.yayin_plani(m), m["yapay_icerik"]), ("private" if denetle.onay_nedeni(json.loads((ORNEK / f"{dizi}.json").read_text(encoding="utf-8"))) else "public", None, True))
             self.assertIn("https://", m["aciklama"])
         self.assertIn("yatırım tavsiyesi değildir", uret.meta(json.loads((ORNEK / "rakam.json").read_text(encoding="utf-8")), "2026-12-27")["aciklama"])
+
+    def test_riskli_bolum_gizli_digeri_acik(self):
+        b = json.loads((ORNEK / "rakam.json").read_text(encoding="utf-8"))
+        g = lambda **k: uret.meta({**b, **k}, "2026-12-27")["gizlilik"]      # noqa: E731
+        self.assertEqual((g(), denetle.onay_nedeni(b)), ("public", []))
+        for ozet in ("Mahkeme davayı karara bağladı.", "CHP Genel Başkanı açıkladı.", "Depremde hasar oluştu.", "Öne sürülen iddia edildi.", "Göçmen sayısı açıklandı."):
+            self.assertEqual(g(ozet=ozet), "private", ozet)
+        self.assertEqual(g(onay="iki kaynağın rakamı farklı"), "private")                # yazan emin değilse
+        self.assertEqual(uret.meta(json.loads((ORNEK / "soz.json").read_text(encoding="utf-8")), "2026-12-27")["gizlilik"], "private")
 
     def test_ses_benzerligi(self):
         import ses

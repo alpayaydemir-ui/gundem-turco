@@ -20,6 +20,7 @@ class XPaylasim(unittest.TestCase):
         m = self.metin()
         self.assertNotIn("x.com", m)
         self.assertIn("studio.youtube.com/video/abc/edit", m)
+        self.assertIn("Neden gizli: elle gizlendi", m)
 
     def test_acilan_video_24_saat_listelenir(self):
         m = self.metin(gizlilik="public", acilis="2026-12-27T19:30:00+03:00")

@@ -14,6 +14,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+import denetle
+
 KOK = Path(__file__).resolve().parent.parent
 KAYIT = KOK / "yuklenenler.json"
 TR = timezone(timedelta(hours=3))
@@ -61,8 +63,8 @@ def html(acik, gizli):
     if acik:
         out.append("<ol>" + "".join(f'<li>{escape(b["baslik"])} — <a href="{escape("https://x.com/intent/post?text=" + quote(gonderi(b, k["url"]), safe=""))}"><b>X\'te paylaş</b></a></li>' for _, b, k in acik) + "</ol>")
     if gizli:
-        out.append("<p>Hâlâ gizli (X'te açılmaz; paylaşmak için önce YouTube'da herkese aç, ertesi akşam hazır linki gelir):</p><ul>" + "".join(
-            f'<li>{escape(b["baslik"])} — <a href="https://studio.youtube.com/video/{escape(k["video_id"])}/edit">YouTube Studio\'da aç</a></li>' for _, b, k in gizli) + "</ul>")
+        out.append("<p>Onayını bekleyen gizli videolar (X'te açılmaz; YouTube'da herkese açarsan ertesi akşam hazır linki gelir):</p><ul>" + "".join(
+            f'<li>{escape(b["baslik"])} — <a href="https://studio.youtube.com/video/{escape(k["video_id"])}/edit">YouTube Studio\'da aç</a><br><small>Neden gizli: {escape("; ".join(denetle.onay_nedeni(b)) or "elle gizlendi")}</small></li>' for _, b, k in gizli) + "</ul>")
     return "".join(out)
 
 

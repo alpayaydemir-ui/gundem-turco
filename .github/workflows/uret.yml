@@ -1,5 +1,5 @@
-name: Bölümleri üret, gizli yükle
-# gunluk/<tarih>/<dizi>.json gelince: denetim → ses → video → YouTube (gizli). Video depoya girmez.
+name: Bölümleri üret ve yükle
+# gunluk/<tarih>/<dizi>.json gelince: denetim → ses → video → YouTube (riskli konu gizli, diğeri herkese açık). Video depoya girmez.
 
 on:
   push:
@@ -16,7 +16,7 @@ on:
         options: [belgesel-mit, belgesel, edge]
         default: belgesel-mit
       yukle:
-        description: "YouTube'a gizli yükle (kapalıysa video 1 günlük dosya olarak kalır)"
+        description: "YouTube'a yükle (riskli konu gizli, diğeri herkese açık; kapalıysa video 1 günlük dosya olarak kalır)"
         type: boolean
         default: false
 
@@ -119,7 +119,7 @@ jobs:
           git commit -q -m "Günün bölümleri"
           for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
           exit 1
-      - name: Gizli yükle
+      - name: Yükle
         if: github.event_name == 'push' || inputs.yukle
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

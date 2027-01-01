@@ -23,11 +23,11 @@ Video betikleri buraya kopyalanmaz; gerektiğinde KeyfiZar deposu geçici klasö
 ## Günlük akış (hepsi bulutta, bilgisayar kapalıyken de çalışır)
 1. `topla.yml` günde 6 kez resmî verileri ve başlıkları `veri` dalına koyar.
 2. Claude'un günlük bulut görevi `araclar/YAZIM.md`'ye göre `gunluk/<tarih>/*.json` yazar ve gönderir.
-3. `uret.yml` denetler, seslendirir, videoyu çizer ve YouTube'a **gizli** yükler. Video depoya girmez.
+3. `uret.yml` denetler, seslendirir, videoyu çizer ve YouTube'a yükler: doğruluğu kesin bölüm herkese açık, riskli konu **gizli**. Video depoya girmez.
 - **Ses:** belgesel sesi, Chatterbox motoruyla (`belgesel-mit`, MIT lisansı; Alpay 27.12.2026). Kaydı yalnız GitHub Secrets'ta (`SES_REF_1`–`SES_REF_8`, tek FLAC'ın base64 parçaları) durur; depoya, çıktıya ya da günlüğe yazılmaz. Motorlar ve lisansları: `araclar/ses.py`. Kayıt bulunamazsa başka sese geçilmez, bölüm durur.
-- Yayına açma kararı Alpay'ındır. `araclar/uret.py` içindeki `"gizlilik": "private"` onsuz değiştirilmez.
+- **Görünürlük (Alpay 01.01.2027):** doğruluğundan emin olunan bölüm doğrudan herkese açık yüklenir. Sorun olabilecek bölüm gizli yüklenir ve yalnız Alpay onaylayınca açılır. Ayrım `denetle.onay_nedeni`'nde: süzgecin sarı konuları, siyasetçi sözü ve yazanın `onay` alanı. Bu kural onsuz gevşetilmez.
 - Yeni ülke: `ulkeler/<kod>.json`; konular o ülkede yaşayanın merakına göre (`ilgi`). İngilizce yayınlar ayrı kanalda olacak (karar bekliyor).
 - Aşırı sansür yok (Alpay 27.12.2026): zor konu atlanmaz, koşuluyla yazılır.
 
 ## Henüz karar verilmedi (Alpay'a sorulur, varsayılmaz)
-Yayın saati ve herkese açma günü · marka yazımı (YouTube'da `Gundem Turco`, videolarda `Gündem Turco`) · düzeltme talepleri için iletişim adresi · haftalık uzun video.
+Yayın saati · marka yazımı (YouTube'da `Gundem Turco`, videolarda `Gündem Turco`) · düzeltme talepleri için iletişim adresi · haftalık uzun video.
