@@ -134,7 +134,7 @@ class GizlilikUygula(unittest.TestCase):
                 yukle.gizlilik_uygula(YT(), kayit, sonuc)
                 self.assertEqual(cagri[0]["status"]["privacyStatus"], "unlisted")
                 self.assertEqual(cagri[1]["status"]["publishAt"], "2099-01-01T10:00:00Z")
-                self.assertTrue(all(c["status"]["containsSyntheticMedia"] for c in cagri))       # yapay zekâ beyanı düşmez
+                self.assertTrue(all(c["status"][a] for c in cagri for a in ("containsSyntheticMedia", "embeddable", "publicStatsViewable", "license")))       # öteki ayarlar sıfırlanmaz
                 self.assertEqual(kayit["b"]["gizlilik"], "private")
                 self.assertEqual(json.loads(yukle.GIZLILIK_IS.read_text()), {"yok": "public"})   # başarısız satır kalır
                 self.assertEqual(len(sonuc["hata"]), 1)

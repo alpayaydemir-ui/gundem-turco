@@ -147,7 +147,8 @@ def video_url(meta, vid):
     return f"https://youtube.com/shorts/{vid}" if meta.get("tur", "short") == "short" else f"https://youtu.be/{vid}"
 
 
-BEYAN = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}      # status güncellenirken gönderilmeyen alan sıfırlanabilir; ses hep yapay zekâ
+# status güncellenirken gönderilmeyen alan sıfırlanır (02.01.2027: yerleştirme izni kapanmıştı); hepsi her seferinde gönderilir
+BEYAN = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True, "publicStatsViewable": True, "license": "youtube"}
 
 
 def govde(meta, plan=None):
