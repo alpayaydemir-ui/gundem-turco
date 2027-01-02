@@ -29,6 +29,7 @@ Bütün kanalların şablon, beceri ve betikleri burada da **ayrıca onay sormad
 3. `uret.yml` denetler, seslendirir, videoyu çizer ve YouTube'a yükler: doğruluğu kesin bölüm sıradaki yayın saatine planlanır, riskli konu **gizli**. Video depoya girmez.
 - **Ses:** belgesel sesi, Chatterbox motoruyla (`belgesel-mit`, MIT lisansı; Alpay 27.12.2026). Kaydı yalnız GitHub Secrets'ta (`SES_REF_1`–`SES_REF_8`, tek FLAC'ın base64 parçaları) durur; depoya, çıktıya ya da günlüğe yazılmaz. Motorlar ve lisansları: `araclar/ses.py`. Kayıt bulunamazsa başka sese geçilmez, bölüm durur.
 - **Görünürlük (Alpay 01.01.2027):** doğruluğundan emin olunan bölüm sıradaki boş yayın saatinde kendiliğinden herkese açılır: 08.30, 11.30, 14.30, 17.30, 20.30 (`yukle.YAYIN_SAATLERI`). Sorun olabilecek bölüm gizli yüklenir ve yalnız Alpay onaylayınca açılır (`videolar/gizlilik.json`: `{"<video>": "sira"}`). Ayrım `denetle.onay_nedeni`'nde: süzgecin sarı konuları, siyasetçi sözü ve yazanın `onay` alanı. Bu kural onsuz gevşetilmez.
+- **Haftalık analiz (Alpay 02.01.2027):** `haftalik-analiz.yml` her Pazartesi sabahı `istatistik/rapor.md` yazar ve issue açar (`araclar/analiz.py`). Depo herkese açık olduğu için yalnız herkese görünen sayılar yazılır; izleyici tutma oranı Alpay karar verene kadar eklenmez.
 - Yeni ülke: `ulkeler/<kod>.json`; konular o ülkede yaşayanın merakına göre (`ilgi`). İngilizce yayınlar ayrı kanalda olacak (karar bekliyor).
 - Aşırı sansür yok (Alpay 27.12.2026): zor konu atlanmaz, koşuluyla yazılır.
 

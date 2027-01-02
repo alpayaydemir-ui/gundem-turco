@@ -1,0 +1,55 @@
+# Haftalık analiz: her Pazartesi sabahı (TR) istatistik/rapor.md + issue (GitHub e-postası). Günlük yazım görevi bu raporu okur.
+# Ücretsiz; video yüklemez, hiçbir ayarı değiştirmez. Depo herkese açık: yalnız YouTube'da herkese görünen sayılar yazılır.
+name: Haftalık analiz
+
+on:
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Rapor issue olarak da açılsın mı?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: haftalik-analiz
+
+jobs:
+  rapor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth
+      - run: python -m unittest testler.test_analiz testler.test_yukle
+      - name: Rapor
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python araclar/analiz.py
+      - name: Kaydet
+        run: |
+          cat istatistik/rapor.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "analiz-bot"
+          git config user.email "analiz-bot@users.noreply.github.com"
+          git add istatistik
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Haftalık analiz $(TZ=Europe/Istanbul date +%d.%m.%Y) [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Issue
+        if: github.event_name == 'schedule' || inputs.issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Gündem Turco haftalık analiz $(TZ=Europe/Istanbul date +%d.%m.%Y)" --body-file istatistik/rapor.md
