@@ -1,0 +1,101 @@
+{
+ "dizi": "dunya",
+ "baslik": "Dünyanın en eski batığı Antalya'da: Dünya basını ne yazdı?",
+ "ozet": "BBC, Deutsche Welle ve Xinhua'nın Türkiye haberleri, kısaltılarak ve kaynak gösterilerek.",
+ "etiketler": [
+  "dünya basını",
+  "Türkiye",
+  "Antalya",
+  "Kekova",
+  "batık",
+  "lahmacun",
+  "turizm"
+ ],
+ "okunus": {
+  "BBC": "Bi Bi Si",
+  "Deutsche Welle": "Doyçe Vele",
+  "Xinhua": "Şinhua"
+ },
+ "kaynaklar": [
+  {
+   "ad": "BBC",
+   "ulke": "Birleşik Krallık",
+   "url": "https://www.bbc.com/news/articles/cwlym70y08n7o",
+   "tarih": "2026-12-22",
+   "baslik": "From Artemis II to the zeptoverse: 2026's scientific successes",
+   "kanit": "2026'nın 7 büyük bilimsel keşfi; Kekova açıklarındaki en eski gemi batığı 4.400-4.700 yaşında, Büyük Piramit'in yapıldığı dönem"
+  },
+  {
+   "ad": "Hürriyet Daily News",
+   "ulke": "Türkiye",
+   "url": "https://www.hurriyetdailynews.com/bbc-features-antalya-shipwreck-among-2026s-top-scientific-discoveries-231293",
+   "tarih": "2027-01-02",
+   "baslik": "BBC features Antalya shipwreck among 2026’s top scientific discoveries",
+   "kanit": "Bilinen en eski batık, BBC'nin 7 keşfinin ilki; 4.400-4.700 yıllık"
+  },
+  {
+   "ad": "Deutsche Welle",
+   "ulke": "Almanya",
+   "url": "https://www.dw.com/en/more-than-just-doner-65-years-of-turkish-cuisine-in-germany/a-80135254",
+   "tarih": "2026-12-29",
+   "baslik": "More than just doner: 65 years of Turkish cuisine in Germany",
+   "kanit": "Türk mutfağının Almanya'daki 65 yılı; lahmacun ve ayran Alman süpermarketlerinde satılıyor"
+  },
+  {
+   "ad": "Xinhua",
+   "ulke": "Çin",
+   "url": "https://en.people.cn/n3/2026/1231/c90000-20535390.html",
+   "tarih": "2026-12-31",
+   "baslik": "Historic ties, closer people-to-people bonds mark 55 years of China-Türkiye ties",
+   "kanit": "2 Ocak 2026'da vize kalktı; Çinli ziyaretçi yaklaşık %40 arttı, 22 Kasım itibarıyla 531.000'i aştı"
+  },
+  {
+   "ad": "Bloomberg HT",
+   "ulke": "Türkiye",
+   "url": "https://www.bloomberght.com/yabanci-ziyaretci-sayisi-kasim-da-yuzde-3-5-azaldi-3798823",
+   "tarih": "2026-12-25",
+   "baslik": "Yabancı ziyaretçi sayısı Kasım'da yüzde 3,5 azaldı",
+   "kanit": "Ocak-Kasım 2026'da toplam yabancı ziyaretçi %2,05 azalarak 49 milyon 30 bin 794 oldu (ilk 11 ay)"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "Bilinen en eski batık Antalya'da",
+   "vurgu": "en eski batık",
+   "alt": "Dünya basını Türkiye için ne yazdı?",
+   "soz": "Mısır'da Büyük Piramit'in yapıldığı sıralarda, Antalya açıklarında bir gemi battı. Batığı şimdi BBC'nin listesinde."
+  },
+  {
+   "tip": "haber",
+   "kaynak": 0,
+   "baslik": "Kekova batığı, yılın 7 büyük keşfi arasında",
+   "vurgu": "7 büyük keşfi",
+   "not": "Bilim insanlarına göre 4.400 ile 4.700 yaş arasında.",
+   "soz": "BBC, Kekova'daki batığı yılın 7 büyük bilimsel keşfi arasında saydı. Yaşı en az 4.400 yıl."
+  },
+  {
+   "tip": "haber",
+   "kaynak": 2,
+   "baslik": "Lahmacun ve ayran Alman marketlerinin rafında",
+   "vurgu": "Alman marketlerinin",
+   "not": "Türk mutfağının Almanya'daki 65 yılı anlatıldı.",
+   "soz": "Almanya'da konu sofra. Deutsche Welle, lahmacunla ayranın artık Alman marketlerinde satıldığını yazdı."
+  },
+  {
+   "tip": "haber",
+   "kaynak": 3,
+   "baslik": "Vize kalktı, Çinli ziyaretçi yaklaşık %40 arttı",
+   "vurgu": "%40",
+   "not": "Vize muafiyeti 2 Ocak 2026'da başladı.",
+   "soz": "Peki Çin? Xinhua'ya göre vizenin kalkmasından sonra Türkiye'ye gelen Çinli sayısı yaklaşık %40 arttı."
+  },
+  {
+   "tip": "baglam",
+   "baslik": "Toplam ziyaretçi ise azaldı: %2,05",
+   "vurgu": "%2,05",
+   "metin": "Ocak-Kasım 2026'da yabancı ziyaretçi sayısı geriledi. Yeni pazarlar bu yüzden önemli.",
+   "soz": "Neden önemli? Çünkü 2026'nın ilk 11 ayında toplam yabancı ziyaretçi %2,05 azaldı. Siz bir turiste önce nereyi gösterirdiniz?"
+  }
+ ]
+}
