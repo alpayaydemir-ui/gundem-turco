@@ -1,0 +1,900 @@
+{
+ "tarih": "2027-01-02",
+ "zaman": "2027-01-02T21:55+03:00",
+ "eksik": [
+  "GDELT: HTTPError"
+ ],
+ "haber": {
+  "ekonomi": [
+   {
+    "baslik": "Memurun gözü aralık ayı enflasyonunda",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/memurun-gozu-aralik-ayi-enflasyonunda/4177778",
+    "zaman": "2027-01-01T11:24+03:00",
+    "ilgi": 4
+   },
+   {
+    "baslik": "Memur ve emekli zammında gözler 4 Ocak'ta",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/memur-ve-emekli-zamminda-gozler-4-ocakta-968870.html",
+    "zaman": "2027-01-02T09:10+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Motorlu bisikletlerde zorunlu trafik sigortası uygulaması başladı",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/motorlu-bisikletlerde-zorunlu-trafik-sigortasi-uygulamasi-basladi-968751.html",
+    "zaman": "2027-01-01T11:56+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Gümüş 2026'yı son 45 yılın en sert düşüşüyle kapattı",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/gumus-2026yi-son-45-yilin-en-sert-dususuyle-kapatti-968746.html",
+    "zaman": "2027-01-01T11:37+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Gümüş 2026'yı son 45 yılın en sert düşüşüyle kapattı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/gumus-2026yi-son-45-yilin-en-sert-dususuyle-kapatti/4177758",
+    "zaman": "2027-01-01T11:14+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Piyasalarda günün özeti: 1 Ocak 2027 BIST 100'de değişimler ve döviz fiyatları",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/piyasalarda-gunun-ozeti-1-ocak-2027-bist-100-de-degisimler-ve-doviz-fiyatlari-pkh-3799426",
+    "zaman": "2027-01-01T18:30+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Bakan Şimşek 2027 önceliklerini sıraladı",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/bakan-simsek-2027-onceliklerini-siraladi-3799423",
+    "zaman": "2027-01-01T16:12+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Mehmet Şimşek: Emeklilerin alım gücünü iyileştireceğiz, kazanımlar refaha yansıyacak",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/mehmet-simsek-emeklilerin-alim-gucunu-iyilestirecegiz-kazanimlar-refaha-yansiyacak-968791.html",
+    "zaman": "2027-01-01T16:07+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Bakan Şimşek: 2027'de önceliklerimiz yatırımı, istihdamı, üretimi ve ihracatı desteklemek",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/bakan-simsek-2027de-onceliklerimiz-yatirimi-istihdami-uretimi-ve-ihracati-desteklemek/4178046",
+    "zaman": "2027-01-01T16:04+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Kırsal kalkınma hamlesi yeni destek koşullarıyla güçlenecek",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/kirsal-kalkinma-hamlesi-yeni-destek-kosullariyla-guclenecek-968749.html",
+    "zaman": "2027-01-01T11:49+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Türkiye'nin kırsal kalkınma hamlesi yeni destek koşullarıyla güçlenecek",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/turkiyenin-kirsal-kalkinma-hamlesi-yeni-destek-kosullariyla-guclenecek/4177736",
+    "zaman": "2027-01-01T11:08+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Gıdada yeni dönem başladı: Etiketten menüye birçok kural değişti",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/gidada-yeni-donem-basladi-etiketten-menuye-bircok-kural-degisti-968738.html",
+    "zaman": "2027-01-01T10:16+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Güncel altın fiyatları: 1 Ocak 2027 Cuma gram ve çeyrek altın ne kadar oldu?",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/guncel-altin-fiyatlari-1-ocak-2027-cuma-gram-ve-ceyrek-altin-ne-kadar-oldu-pkh1-3799416",
+    "zaman": "2027-01-01T10:01+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Dolar ne kadar oldu? 1 Ocak 2027, Dolar kurunda son durum ne?",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/dolar-ne-kadar-oldu-1-ocak-2027-dolar-kurunda-son-durum-ne-pkh2-3799414",
+    "zaman": "2027-01-01T09:30+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "SPK'dan gayrimenkul değerleme ücretlerine yeni tarife",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/spk-dan-gayrimenkul-degerleme-ucretlerine-yeni-tarife-3799410",
+    "zaman": "2026-12-31T23:07+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "İran'dan petrolün 130 dolara yükseleceği açıklaması",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/iran-dan-petrolun-130-dolara-yukselecegi-aciklamasi-3799454",
+    "zaman": "2027-01-02T20:46+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "İran Meclis Başkanı, küresel petrol taban fiyatının 130 dolar seviyesine çıkacağını öne sürdü",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/iran-meclis-baskani-kuresel-petrol-taban-fiyatinin-130-dolar-seviyesine-cikacagini-one-surdu/4180694",
+    "zaman": "2027-01-02T20:41+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "Tesla'nın araç teslimatları 2026'da rekor seviyeye ulaştı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/teslanin-arac-teslimatlari-2026da-rekor-seviyeye-ulasti/4180490",
+    "zaman": "2027-01-02T18:55+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Küresel hisse senetlerinde yapay zekâ damgası",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/kuresel-hisse-senetlerinde-yapay-zek-damgasi-3799448",
+    "zaman": "2027-01-02T17:19+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "Aralık ayında fiyatı en çok artan ürün salatalık, en çok düşen ise uçak bileti oldu",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/aralik-ayinda-fiyati-en-cok-artan-urun-salatalik-en-cok-dusen-ise-ucak-bileti-oldu/4179625",
+    "zaman": "2027-01-02T12:47+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "MTVde ilk taksit ödemeleri başladı: Son gün 1 Şubat",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/mtvde-ilk-taksit-odemeleri-basladi-son-gun-1-subat-968933.html",
+    "zaman": "2027-01-02T12:25+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "MTV'nin bu yıla ait ilk taksit ödeme dönemi başladı",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/mtv-nin-bu-yila-ait-ilk-taksit-odeme-donemi-basladi-3799441",
+    "zaman": "2027-01-02T12:23+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "MTV'nin bu yıla ait ilk taksit ödeme dönemi başladı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/mtvnin-bu-yila-ait-ilk-taksit-odeme-donemi-basladi/4179572",
+    "zaman": "2027-01-02T12:23+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "İstanbul'daki gıda toptancıları ramazanda temel gıda fiyatlarını sabitledi",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/istanbuldaki-gida-toptancilari-ramazanda-temel-gida-fiyatlarini-sabitledi-968921.html",
+    "zaman": "2027-01-02T11:40+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Bloomberg analizi: Savaş tırmanırsa petrol 130 doları görebilir",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/bloomberg-analizi-savas-tirmanirsa-petrol-130-dolari-gorebilir-3799439",
+    "zaman": "2027-01-02T11:40+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "TKDKdan hayvancılığa dev kaynak",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/tkdkdan-hayvanciliga-dev-kaynak-968916.html",
+    "zaman": "2027-01-02T11:31+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Küresel piyasalar jeopolitik gerilimlerin gölgesinde verilere odaklandı",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/kuresel-piyasalar-jeopolitik-gerilimlerin-golgesinde-verilere-odaklandi-968902.html",
+    "zaman": "2027-01-02T11:08+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "Küresel piyasalarda gözler ABD'de açıklanacak tarım dışı istihdam verisine çevrildi",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/kuresel-piyasalarda-gozler-abdde-aciklanacak-tarim-disi-istihdam-verisine-cevrildi/4179369",
+    "zaman": "2027-01-02T11:04+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "İstanbul'daki gıda toptancıları ramazan ayı boyunca fiyatları sabitledi",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/istanbuldaki-gida-toptancilari-ramazan-ayi-boyunca-fiyatlari-sabitledi/4179365",
+    "zaman": "2027-01-02T11:03+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Elektrik santrallerine kasımda 1,09 milyar liralık destek",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/elektrik-santrallerine-kasimda-109-milyar-liralik-destek-968784.html",
+    "zaman": "2027-01-01T15:07+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Elektrik santrallerine kasımda 1,09 milyar liralık kapasite mekanizması desteği",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/elektrik-santrallerine-kasimda-1-09-milyar-liralik-kapasite-mekanizmasi-destegi/4177973",
+    "zaman": "2027-01-01T14:33+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "İstanbul enflasyonu Aralık'ta yüzde 1,73 arttı",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/istanbul-enflasyonu-aylik-yuzde-1-73-artti-3799419",
+    "zaman": "2027-01-01T12:29+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Bakan Bayraktar, Türkiye'nin petrol ve doğal gaz aramalarında kararlılık mesajı verdi",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/bakan-bayraktar-turkiyenin-petrol-ve-dogal-gaz-aramalarinda-kararlilik-mesaji-verdi/4177859",
+    "zaman": "2027-01-01T12:27+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Aralık ayı enflasyonu pazartesi günü açıklanacak",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/aralik-ayi-enflasyonu-pazartesi-gunu-aciklanacak-968754.html",
+    "zaman": "2027-01-01T11:53+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Demir yollarında 2026'da yaklaşık 294 milyon yolcu seyahat etti",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/demir-yollarinda-2026da-yaklasik-294-milyon-yolcu-seyahat-etti/4177782",
+    "zaman": "2027-01-01T11:29+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "ABD borsaları 2026'yı son dört yılın en zayıf artışlarıyla tamamladı",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/abd-borsalari-2026-yi-son-dort-yilin-en-zayif-artislariyla-tamamladi-3799418",
+    "zaman": "2027-01-01T11:26+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Türkiye'nin euroyla dış ticareti yaklaşık 5 yılda 1 trilyon euroyu aştı",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/ekonomi/turkiyenin-euroyla-dis-ticareti-yaklasik-5-yilda-1-trilyon-euroyu-asti-968743.html",
+    "zaman": "2027-01-01T11:19+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Avrupa havacılık sektöründe küçük taşıyıcılar zorlanırken büyükler avantajını koruyor",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/avrupa-havacilik-sektorunde-kucuk-tasiyicilar-zorlanirken-buyukler-avantajini-koruyor/4177754",
+    "zaman": "2027-01-01T11:14+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Avrupa havacılık sektöründe küçük taşıyıcılar zorlanırken büyükler avantajını koruyor",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/avrupa-havacilik-sektorunde-kucuk-tasiyicilar-zorlanirken-buyukler-avantajini-koruyor/4177756",
+    "zaman": "2027-01-01T11:14+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Otoyol ve köprü geçiş ücretlerine zam",
+    "kaynak": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/otoyol-ve-kopru-gecis-ucretlerine-zam-3799415",
+    "zaman": "2027-01-01T10:00+03:00",
+    "ilgi": 1
+   }
+  ],
+  "karar": [
+   {
+    "baslik": "Yurttaş 2027'ye zam yağmuruyla girdi",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/yurttas-2027-ye-zam-yagmuruyla-girdi-755249",
+    "zaman": "2027-01-02T05:00+03:00",
+    "ilgi": 5
+   },
+   {
+    "baslik": "SGK uzmanından emekli zammı için dikkat çeken hesap",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/sgk-uzmanindan-emekli-zammi-icin-dikkat-ceken-hesap-755278",
+    "zaman": "2027-01-02T08:55+03:00",
+    "ilgi": 4
+   },
+   {
+    "baslik": "Emek düşmanı politikalar uzaylı istilasından hallice: Şimşek programının 2026 bilançosu",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/emek-dusmani-politikalar-uzayli-istilasindan-hallice-simsek-programinin-2026-bilancosu-755256",
+    "zaman": "2027-01-02T05:00+03:00",
+    "ilgi": 4
+   },
+   {
+    "baslik": "Emekli maaşlarına ek zam için kritik takvim belli oldu",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/gundem/emekli-maaslarina-ek-zam-icin-kritik-takvim-belli-oldu-968697.html",
+    "zaman": "2026-12-31T23:39+03:00",
+    "ilgi": 4,
+    "dikkat": [
+     "siyaset"
+    ]
+   },
+   {
+    "baslik": "Almanya: İran'daki savaş akaryakıt fiyatlarını daha da artırabilir",
+    "kaynak": "DW Türkçe",
+    "url": "https://www.dw.com/tr/almanya-i̇ran-daki-savaş-akaryakıt-fiyatlarını-daha-da-artırabilir/a-80335577?maca=tur-rss-tur-all-1495-rdf",
+    "zaman": "2027-01-02T17:53+03:00",
+    "ilgi": 3,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "Fenerbahçe-Beşiktaş maçı saat kaçta, hangi kanalda?",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/fenerbahce-besiktas-maci-saat-kacta-hangi-kanalda-754903",
+    "zaman": "2027-01-02T17:35+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Meclis'in gündemi yoğun: Milyonları ilgilendiren düzenlemeler görüşülecek",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/meclis-in-gundemi-yogun-milyonlari-ilgilendiren-duzenlemeler-gorusulecek-755331",
+    "zaman": "2027-01-02T13:06+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "YENİ Parti, 2027 bütçesinin 'faiz' yükünü açıkladı: Emekli ve öğrenci için dikkat çeken hesap",
+    "kaynak": "Cumhuriyet",
+    "url": "https://www.cumhuriyet.com.tr/siyaset/yeni-parti-2027-butcesinin-faiz-yukunu-acikladi-emekli-ve-ogrenci-icin-dikkat-ceken-hesap-2570051",
+    "zaman": "2027-01-02T12:59+03:00",
+    "ilgi": 3,
+    "dikkat": [
+     "siyaset"
+    ]
+   },
+   {
+    "baslik": "Süper Kupa'da yarı final maçlarının hakemleri belli oldu",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/super-kupa-da-yari-final-maclarinin-hakemleri-belli-oldu-755316",
+    "zaman": "2027-01-02T12:09+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Fransa’da fırtına alarmı: Yüz binlerce hanede elektrik kesintisi, 5 yaralı",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/fransada-firtina-alarmi-yuz-binlerce-hanede-elektrik-kesintisi-5-yarali-755306",
+    "zaman": "2027-01-02T11:07+03:00",
+    "ilgi": 3,
+    "dikkat": [
+     "can kaybı ve afet"
+    ]
+   },
+   {
+    "baslik": "Süper Kupa'da basın toplantılarının programı açıklandı",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/super-kupa-da-basin-toplantilarinin-programi-aciklandi-755296",
+    "zaman": "2027-01-02T10:28+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Emekçinin zammı vergiyle eriyecek",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/emekcinin-zammi-vergiyle-eriyecek-755248",
+    "zaman": "2027-01-02T05:00+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "10 veriyle 2026 yılında ekonomi",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/makale/10-veriyle-2026-yilinda-ekonomi-755239",
+    "zaman": "2027-01-02T05:00+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Almanya'da 2027: Benzin, toplu taşıma ve sigaraya zam",
+    "kaynak": "DW Türkçe",
+    "url": "https://www.dw.com/tr/almanya-da-2027-benzin-toplu-taşıma-ve-sigaraya-zam/a-80311849?maca=tur-rss-tur-all-1495-rdf",
+    "zaman": "2027-01-01T18:08+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Yeni yıl zamlarla geldi: Vergi ve harçlar ne kadar arttı?",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/yeni-yil-zamlarla-geldi-vergi-ve-harclar-ne-kadar-artti-755202",
+    "zaman": "2027-01-01T13:26+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Bugün başladı: Kredi kartlarında ve bankalarda yeni dönem",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/bugun-basladi-kredi-kartlarinda-ve-bankalarda-yeni-donem-755196",
+    "zaman": "2027-01-01T13:04+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Basketbolda derbinin galibi Fenerbahçe",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/basketbolda-derbinin-galibi-fenerbahce-755361",
+    "zaman": "2027-01-02T17:35+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Fenerbahçe-Galatasaray maçı saat kaçta, hangi kanalda?",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/fenerbahce-galatasaray-maci-saat-kacta-hangi-kanalda-754895",
+    "zaman": "2027-01-02T14:20+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Fenerbahçe'den 120. yıla özel piyango: 3 milyar liralık satış potansiyeli",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/fenerbahce-den-120-yila-ozel-piyango-3-milyar-liralik-satis-potansiyeli-755342",
+    "zaman": "2027-01-02T14:18+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "İstanbul’da aralık ayının zam ve indirim şampiyonu belli oldu",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/istanbulda-aralik-ayinin-zam-ve-indirim-sampiyonu-belli-oldu-755325",
+    "zaman": "2027-01-02T12:54+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Saldırılar piyasaları vurdu: Petrole dayalı hafta sonu işlemler yükseldi, Bitcoin geriledi",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/saldirilar-piyasalari-vurdu-petrole-dayali-hafta-sonu-islemler-yukseldi-bitcoin-geriledi-755314",
+    "zaman": "2027-01-02T11:58+03:00",
+    "ilgi": 2,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "Melissa Vargas'ın hedefi Fenerbahçe ile kupalar kazanmak",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/melissa-vargas-in-hedefi-fenerbahce-ile-kupalar-kazanmak-755313",
+    "zaman": "2027-01-02T11:40+03:00",
+    "ilgi": 2,
+    "dikkat": [
+     "inanç, köken, göç"
+    ]
+   },
+   {
+    "baslik": "Trabzonspor'a Chibuike Nwaiwu için 40 milyon euroluk teklif iddiası",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/trabzonspor-a-chibuike-nwaiwu-icin-40-milyon-euroluk-teklif-iddiasi-755307",
+    "zaman": "2027-01-02T10:50+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Amir Rrahmani için Beşiktaş'a Fenerbahçe rakip oldu iddiası",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/amir-rrahmani-icin-besiktas-a-fenerbahce-rakip-oldu-iddiasi-755293",
+    "zaman": "2027-01-02T10:20+03:00",
+    "ilgi": 2,
+    "dikkat": [
+     "inanç, köken, göç"
+    ]
+   },
+   {
+    "baslik": "Galatasaray ve Fenerbahçe'ye 5'er maç seyircisiz oynama cezası",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/gundem/galatasaray-ve-fenerbahceye-5er-mac-seyircisiz-oynama-cezasi-968811.html",
+    "zaman": "2027-01-01T21:42+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Filenin Sultanları 'dünyanın en iyi 9. takımı'",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/gundem/filenin-sultanlari-dunyanin-en-iyi-9-takimi-968806.html",
+    "zaman": "2027-01-01T20:19+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Enflasyon rakamları açıklanacak: Beklentiler ne yönde?",
+    "kaynak": "BBC Türkçe",
+    "url": "https://www.bbc.com/turkce/articles/c5pvvkmzmjedo?at_medium=RSS&at_campaign=rss",
+    "zaman": "2027-01-01T17:00+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "TFF, kulüplerin devre arası transfer dönemindeki harcama limitlerini açıkladı",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/tff-kuluplerin-devre-arasi-transfer-donemindeki-harcama-limitlerini-acikladi-755211",
+    "zaman": "2027-01-01T15:47+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Dev banka 2027 tahminini paylaştı: Faiz ve enflasyon yıl sonunda kaç olacak?",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/dev-banka-2027-tahminini-paylasti-faiz-ve-enflasyon-yil-sonunda-kac-olacak-755199",
+    "zaman": "2027-01-01T13:32+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "İran Meclis Başkanı, küresel petrol taban fiyatının 130 dolar seviyesine çıkacağını öne sürdü",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/ekonomi/iran-meclis-baskani-kuresel-petrol-taban-fiyatinin-130-dolar-seviyesine-cikacagini-one-surdu/4180694",
+    "zaman": "2027-01-02T20:41+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "YENİ Parti Lideri Özgür Özel'den İran'a saldırı açıklaması: \"ABD ve İsrail'in komşumuz İran'a saldırılarını kınıyoruz\"",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/yeni-parti-lideri-ozgur-ozel-den-iran-a-saldiri-aciklamasi-abd-ve-israil-in-komsumuz-iran-a-saldirilarini-kiniyoruz-755374",
+    "zaman": "2027-01-02T20:29+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik",
+     "siyaset"
+    ]
+   },
+   {
+    "baslik": "Fenerbahçe Teknik Direktörü Belözoğlu: Süper Kupa bizim için net bir hedef",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/fenerbahce-teknik-direktoru-belozoglu-super-kupa-bizim-icin-net-bir-hedef/4180588",
+    "zaman": "2027-01-02T20:03+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Bakan Memişoğlu: Türkiye sağlık hizmetlerinde dünyaya örnek olmuş durumda",
+    "kaynak": "Hürriyet",
+    "url": "https://www.hurriyet.com.tr/gundem/bakan-memisoglu-turkiye-saglik-hizmetlerinde-dunyaya-ornek-olmus-durumda-43435475",
+    "zaman": "2027-01-02T19:23+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Türkiye’nin Körfez ülkelerindeki büyükelçiliklerinden Türk vatandaşlarına güvenlik uyarısı",
+    "kaynak": "Hürriyet",
+    "url": "https://www.hurriyet.com.tr/gundem/turkiyenin-korfez-ulkelerindeki-buyukelciliklerinden-turk-vatandaslarina-guvenlik-uyarisi-43435469",
+    "zaman": "2027-01-02T19:22+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "Türkiye'nin Bağdat Büyükelçiliğinden seyahat uyarısı",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/turkiye-nin-bagdat-buyukelciliginden-seyahat-uyarisi-755359",
+    "zaman": "2027-01-02T17:24+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Cumartesi Anneleri'nden 2027'nin ilk haftasında adalet çağrısı: 'Vazgeçmedik, vazgeçmeyeceğiz'",
+    "kaynak": "Cumhuriyet",
+    "url": "https://www.cumhuriyet.com.tr/siyaset/cumartesi-anneleri-nden-2027-nin-ilk-haftasinda-adalet-cagrisi-vazgecmedik-vazgecmeyecegiz-2570122",
+    "zaman": "2027-01-02T17:13+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "BAE ve Kuveyt'te uzaktan eğitim kararı",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/bae-ve-kuveyt-te-uzaktan-egitim-karari-755358",
+    "zaman": "2027-01-02T17:13+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "İran uzmanı Ezgi Uzun-Teker: ABD saldırılarının amacı İran'ı ablukaya alarak müzakereye zorlamak",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/iran-uzmani-ezgi-uzun-teker-abd-saldirilarinin-amaci-iran-i-ablukaya-alarak-muzakereye-zorlamak-755354",
+    "zaman": "2027-01-02T16:07+03:00",
+    "ilgi": 1,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "Suriye'de M5 karayolundaki 3 bomba imha edildi",
+    "kaynak": "BirGün",
+    "url": "https://www.birgun.net/haber/suriye-de-m5-karayolundaki-3-bomba-imha-edildi-755352",
+    "zaman": "2027-01-02T16:01+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "ABD ve İsrail yeniden İran'ı vurdu: Hamaney öldü mü?",
+    "kaynak": "DW Türkçe",
+    "url": "https://www.dw.com/tr/abd-ve-i̇srail-yeniden-i̇ran-ı-vurdu-hamaney-öldü-mü/a-80334560?maca=tur-rss-tur-all-1495-rdf",
+    "zaman": "2027-01-02T15:31+03:00",
+    "ilgi": 1
+   }
+  ],
+  "spor": [
+   {
+    "baslik": "Süper Kupa'da basın toplantıları ortak düzenlenecek",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/super-kupada-basin-toplantilari-ortak-duzenlenecek/4178316",
+    "zaman": "2027-01-01T23:04+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Voleybol Vodafone Sultanlar Ligi'nde bugün derbi heyecanı yaşanacak",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/voleybol-vodafone-sultanlar-liginde-bugun-derbi-heyecani-yasanacak/4177984",
+    "zaman": "2027-01-01T14:48+03:00",
+    "ilgi": 3
+   },
+   {
+    "baslik": "Kadın basketbol derbisindeki olayların \"cezaları\" açıklandı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/kadin-basketbol-derbisindeki-olaylarin-cezalari-aciklandi/4178264",
+    "zaman": "2027-01-01T21:40+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Basketbol Süper Ligi'nde yılın ilk derbisi bugün oynanacak",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-yilin-ilk-derbisi-bugun-oynanacak/4177989",
+    "zaman": "2027-01-01T14:51+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Melissa Vargas'ın \"evi\" İstanbul, \"ailesi\" Fenerbahçe",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/melissa-vargasin-evi-istanbul-ailesi-fenerbahce/4177759",
+    "zaman": "2027-01-01T11:14+03:00",
+    "ilgi": 2
+   },
+   {
+    "baslik": "Fenerbahçe Teknik Direktörü Belözoğlu: Süper Kupa bizim için net bir hedef",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/fenerbahce-teknik-direktoru-belozoglu-super-kupa-bizim-icin-net-bir-hedef/4180588",
+    "zaman": "2027-01-02T20:03+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Trabzonspor, Richarlison ile sözleşme imzaladı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/trabzonspor-richarlison-ile-sozlesme-imzaladi/4180428",
+    "zaman": "2027-01-02T18:29+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "İstanbul Başakşehir, stoper Arda Ünyay'ı kadrosuna kattı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-stoper-arda-unyayi-kadrosuna-katti/4179806",
+    "zaman": "2027-01-02T14:12+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Galatasaray, Barış Alper Yılmaz ile ilgili Keçiörengücü yönetimiyle görüştü",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/galatasaray-baris-alper-yilmaz-ile-ilgili-keciorengucu-yonetimiyle-gorustu/4179383",
+    "zaman": "2027-01-02T11:09+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "A Milli Kadın Voleybol Takımı \"dünyanın en iyi 9. takımı\"",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/a-milli-kadin-voleybol-takimi-dunyanin-en-iyi-9-takimi/4178231",
+    "zaman": "2027-01-01T20:18+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Trabzonspor'un yeni transferi Richarlison, Trabzon'da",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/trabzonsporun-yeni-transferi-richarlison-trabzonda/4178065",
+    "zaman": "2027-01-01T16:24+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Spor camiası, Filistin için Galata Köprüsü'nde buluştu",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/spor-camiasi-filistin-icin-galata-koprusunde-bulustu/4177844",
+    "zaman": "2027-01-01T12:14+03:00",
+    "ilgi": 1
+   },
+   {
+    "baslik": "Kasımpaşa'da teknik direktörlük görevine Nicky Hayen getirildi",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/kasimpasada-teknik-direktorluk-gorevine-nicky-hayen-getirildi/4180431",
+    "zaman": "2027-01-02T18:30+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971",
+    "zaman": "2027-01-02T15:15+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Real Madrid'de sakatlanan Endrick, sezonu kapattı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/real-madridde-sakatlanan-endrick-sezonu-kapatti/4179727",
+    "zaman": "2027-01-02T13:35+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Turkcell Süper Kupa'da yarı final maçlarını yönetecek hakemler açıklandı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/turkcell-super-kupada-yari-final-maclarini-yonetecek-hakemler-aciklandi/4179552",
+    "zaman": "2027-01-02T12:14+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "NBA'de Rockets, Alperen Şengün'ün 21 sayı attığı maçta Mavericks'e yenildi",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-21-sayi-attigi-macta-maverickse-yenildi-/4179291",
+    "zaman": "2027-01-02T10:29+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Abdullah Avcı'nın babası Muhsin Avcı vefat etti",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/abdullah-avcinin-babasi-muhsin-avci-vefat-etti/4178299",
+    "zaman": "2027-01-01T22:46+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Genç milli satranççılar dünya sıralamasında 1 ve 2 numaraya yükseldi",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/genc-milli-satranccilar-dunya-siralamasinda-1-ve-2-numaraya-yukseldi/4178176",
+    "zaman": "2027-01-01T18:47+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121",
+    "zaman": "2027-01-01T17:33+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "1920 Koşusu'nun kayıtları başladı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/1920-kosusunun-kayitlari-basladi/4177893",
+    "zaman": "2027-01-01T13:02+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "ABD'li eski basketbolcu Josh Childress'tan Hidayet Türkoğlu'na övgü",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/abdli-eski-basketbolcu-josh-childresstan-hidayet-turkogluna-ovgu/4177806",
+    "zaman": "2027-01-01T11:43+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Antalya'da kış döneminde 1650 futbol takımının kamp yapması bekleniyor",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/antalyada-kis-doneminde-1650-futbol-takiminin-kamp-yapmasi-bekleniyor/4177762",
+    "zaman": "2027-01-01T11:16+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Futbolda ara transfer dönemi başladı",
+    "kaynak": "TRT Haber",
+    "url": "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html",
+    "zaman": "2027-01-01T10:55+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Futbolda ara transfer dönemi başladı",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/futbolda-ara-transfer-donemi-basladi/4177695",
+    "zaman": "2027-01-01T10:09+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "NBA'de Spurs'tan üst üste 7. galibiyet",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/nbade-spurstan-ust-uste-7-galibiyet-/4177692",
+    "zaman": "2027-01-01T10:08+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Türkiye Sigorta Basketbol Süper Ligi'nde 14. hafta karşılaşmaları oynanacak",
+    "kaynak": "Anadolu Ajansı",
+    "url": "https://www.aa.com.tr/tr/spor/turkiye-sigorta-basketbol-super-liginde-14-hafta-karsilasmalari-oynanacak/4177653",
+    "zaman": "2027-01-01T09:11+03:00",
+    "ilgi": 0
+   }
+  ],
+  "dunya": [
+   {
+    "baslik": "Turkish Investment Funds Collapse Creates a Headache for Erdogan",
+    "kaynak": "New York Times",
+    "url": "https://www.nytimes.com/2027/01/02/world/europe/turkey-investment-funds-tera-erdogan.html",
+    "zaman": "2027-01-02T13:00+03:00",
+    "ilgi": 0,
+    "dikkat": [
+     "siyaset"
+    ]
+   },
+   {
+    "baslik": "Family killed as Israeli strikes on Gaza continue",
+    "kaynak": "Deutsche Welle",
+    "url": "https://www.dw.com/en/family-killed-as-israeli-strikes-on-gaza-continue/a-80331052?maca=en-rss-en-all-1573-rdf",
+    "zaman": "2027-01-01T15:49+03:00",
+    "ilgi": 0,
+    "dikkat": [
+     "can kaybı ve afet",
+     "siyaset"
+    ]
+   },
+   {
+    "baslik": "Turkey: LGBTQ+ community under pressure expects worse in 2027",
+    "kaynak": "Deutsche Welle",
+    "url": "https://www.dw.com/en/turkey-lgbtq-community-under-pressure-expects-worse-in-2027/a-80066324?maca=en-rss-en-all-1573-rdf",
+    "zaman": "2027-01-01T09:00+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Tour bus crashes in Turkey, killing 23 and injuring 25",
+    "kaynak": "BBC",
+    "url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&at_campaign=rss",
+    "zaman": "2026-12-31T14:08+03:00",
+    "ilgi": 0,
+    "dikkat": [
+     "can kaybı ve afet"
+    ]
+   },
+   {
+    "baslik": "Turkey removes Russian missiles in push to secure US F-35 jets",
+    "kaynak": "Financial Times",
+    "url": "https://www.ft.com/content/dbfcb8c8-cc6e-4e2b-8559-e4dfa7d7841e?syn-25a6b1a6=1",
+    "zaman": "2026-12-30T15:36+03:00",
+    "ilgi": 0,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "Turkey removes Russian S-400s in major step towards ending US dispute",
+    "kaynak": "France 24",
+    "url": "https://www.france24.com/en/europe/20261230-turkey-removes-russian-s-400s-in-major-step-towards-ending-us-dispute",
+    "zaman": "2026-12-30T13:57+03:00",
+    "ilgi": 0,
+    "dikkat": [
+     "savaş ve güvenlik"
+    ]
+   },
+   {
+    "baslik": "Rare Votive Stele Depicting Mesopotamian Moon God Identified in Turkey",
+    "kaynak": "Archaeology Magazine",
+    "url": "https://archaeology.org/news/2026/12/29/rare-votive-stele-depicting-mesopotamian-moon-god-identified-in-turkey/",
+    "zaman": "2026-12-29T21:30+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "More than just doner: 65 years of Turkish cuisine in Germany",
+    "kaynak": "Deutsche Welle",
+    "url": "https://www.dw.com/en/more-than-just-doner-65-years-of-turkish-cuisine-in-germany/a-80135254?maca=en-rss-en-all-1573-rdf",
+    "zaman": "2026-12-29T20:19+03:00",
+    "ilgi": 0
+   },
+   {
+    "baslik": "Turkey: Building collapses onto highway",
+    "kaynak": "France 24",
+    "url": "https://www.france24.com/en/turkey-building-collapses-onto-highway",
+    "zaman": "2026-12-29T14:55+03:00",
+    "ilgi": 0,
+    "dikkat": [
+     "can kaybı ve afet"
+    ]
+   }
+  ]
+ }
+}
