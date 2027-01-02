@@ -1,0 +1,94 @@
+{
+ "dizi": "rakam",
+ "baslik": "MTV ilk taksit başladı: Hangi araç ne kadar ödeyecek?",
+ "ozet": "Motorlu Taşıtlar Vergisi'nin 2027 ilk taksiti için son gün 1 Şubat. Resmî Gazete'deki tarifeden 1.301-1.600 santimetreküp otomobil örnekleri ve ödeme yolları.",
+ "etiketler": [
+  "MTV",
+  "motorlu taşıtlar vergisi",
+  "2027",
+  "araç",
+  "vergi",
+  "ilk taksit"
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Resmî Gazete",
+   "ulke": "Türkiye",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-15.pdf",
+   "tarih": "2026-12-31",
+   "baslik": "Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 59)",
+   "kanit": "Artış %27,83. Yıllık vergi, 1301-1600 cm3 otomobil: 1-3 yaş ve taşıt değeri 692.100 TL'yi aşan 15.375 TL; 31/12/2017 ve öncesinde tescilli (I/A tarifesi) 12-15 yaş 3.933 TL, 16 ve yukarı yaş 1.509 TL; 1,6 litre = 1600 cm3"
+  },
+  {
+   "ad": "TRT Haber",
+   "ulke": "Türkiye",
+   "url": "https://www.trthaber.com/haber/ekonomi/mtvde-ilk-taksit-odemeleri-basladi-son-gun-1-subat-968933.html",
+   "tarih": "2027-01-02",
+   "baslik": "MTV’de ilk taksit ödemeleri başladı: Son gün 1 Şubat",
+   "kanit": "Gelir İdaresi Başkanlığı açıklaması: son gün 1 Şubat Pazartesi; Dijital Vergi Dairesi, GİB Mobil, bankalar, vergi dairesi ve PTT; adres gib.gov.tr"
+  },
+  {
+   "ad": "Cumhuriyet",
+   "ulke": "Türkiye",
+   "url": "https://www.cumhuriyet.com.tr/siyaset/2027-yilinin-mtv-zammi-belli-oldu-hangi-araca-ne-kadar-vergi-odenecek-2569693",
+   "tarih": "2026-12-31",
+   "baslik": "2027 yılının MTV zammı belli oldu: Hangi araca ne kadar vergi ödenecek?",
+   "kanit": "MTV ocak ve temmuzda 2 eşit taksitte ödenir"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "kapak",
+   "baslik": "MTV'de ilk taksit: son gün 1 Şubat",
+   "vurgu": "1 Şubat",
+   "buyuk": "%27,83",
+   "alt": "2027 tarifesindeki artış",
+   "soz": "Arabanız varsa bu tarihi not edin: 1 Şubat. Motorlu taşıtlar vergisinde ilk taksitin son günü."
+  },
+  {
+   "tip": "cubuk",
+   "etiket": "Yıllık vergi, 1.301-1.600 cm3 otomobil",
+   "satirlar": [
+    [
+     "1-3 yaş, 692.100 TL üstü",
+     15375,
+     "15.375 TL"
+    ],
+    [
+     "12-15 yaş",
+     3933,
+     "3.933 TL"
+    ],
+    [
+     "16 yaş ve üstü",
+     1509,
+     "1.509 TL"
+    ]
+   ],
+   "soz": "Aynı motor, çok farklı vergi. 1,6 motorlu, yeni ve değeri 692.100 lirayı aşan otomobil yılda 15.375 lira ödüyor. 16 yaş ve üstü ise 1.509 lira."
+  },
+  {
+   "tip": "sayi",
+   "etiket": "Ödeme, eşit tutarda",
+   "deger": "2",
+   "birim": "taksit",
+   "alt": "Biri ocakta, öteki temmuzda",
+   "soz": "Bu tutarın yarısı şimdi, yarısı temmuzda."
+  },
+  {
+   "tip": "haber",
+   "kaynak": 1,
+   "baslik": "Ödeme internetten, bankadan ya da PTT'den yapılabiliyor",
+   "vurgu": "PTT'den",
+   "not": "Adresi kendiniz yazın: gib.gov.tr",
+   "soz": "Nereden ödenir? TRT Haber'in aktardığına göre Dijital Vergi Dairesi, bankalar, vergi daireleri ve PTT açık."
+  },
+  {
+   "tip": "baglam",
+   "baslik": "Linke tıklamadan önce bir dakika",
+   "vurgu": "Linke",
+   "metin": "Gelir İdaresi, mağdur olmamak için adresin tarayıcıya elle yazılmasını öneriyor.",
+   "soz": "Bir de uyarı var: Gelir İdaresi, adresi tarayıcıya kendinizin yazmasını öneriyor. Sizin aracınıza ne kadar çıktı?"
+  }
+ ]
+}
